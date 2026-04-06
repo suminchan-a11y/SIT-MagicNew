@@ -1,0 +1,12 @@
+{
+  "colors": {
+    "sit-red": "#E4002B",
+    "slate-dark": "#0c0c0e",
+    "surface": "rgba(255,255,255,0.03)",
+    "surface-border": "rgba(255,255,255,0.08)"
+  },
+  "fonts": {
+    "sans": "IBM Plex Sans",
+    "mono": "IBM Plex Mono"
+  }
+}

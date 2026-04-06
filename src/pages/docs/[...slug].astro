@@ -1,0 +1,73 @@
+---
+export const prerender = false;
+
+import { readFile } from 'node:fs/promises';
+import { join } from 'node:path';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const { slug } = Astro.params;
+
+// Resolve the requested path under the docs/ directory
+const docsRoot = join(process.cwd(), 'docs');
+const filePath = slug ? join(docsRoot, slug) : join(docsRoot, 'llms.txt');
+
+let content: string | null = null;
+let notFound = false;
+
+try {
+  content = await readFile(filePath, 'utf-8');
+} catch {
+  notFound = true;
+}
+
+if (notFound) {
+  return new Response(null, { status: 404, statusText: 'Not found' });
+}
+
+const ext = filePath.split('.').pop() ?? '';
+const isJson = ext === 'json';
+const title = slug ? slug.replace(/\//g, ' / ') : 'llms.txt';
+---
+
+<BaseLayout title={`${title} — SIT Magic Docs`}>
+  <div class="docs-viewer">
+    <div class="docs-path">/{slug ?? 'docs/llms.txt'}</div>
+    <pre class="docs-content"><code>{content}</code></pre>
+  </div>
+</BaseLayout>
+
+<style>
+  .docs-viewer {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 48px 24px 96px;
+  }
+
+  .docs-path {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    color: rgba(255, 255, 255, 0.3);
+    letter-spacing: 0.06em;
+    text-transform: lowercase;
+    margin-bottom: 24px;
+  }
+
+  .docs-content {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 13px;
+    line-height: 1.7;
+    color: rgba(255, 255, 255, 0.75);
+    white-space: pre-wrap;
+    word-break: break-word;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 6px;
+    padding: 32px;
+    margin: 0;
+  }
+
+  code {
+    font-family: inherit;
+    font-size: inherit;
+  }
+</style>

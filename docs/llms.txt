@@ -1,0 +1,31 @@
+# SIT Magic — by Aleph
+
+> Brand, strategy, and AI tools for Singapore Institute of Technology.
+
+Magic is a pure knowledge layer. No API keys, no compute. Agents download instruction sets and execute with their own LLM.
+
+## Knowledge
+
+- [University for Industry](/docs/u4i.md): Brand strategy and positioning
+- [Future of Communications](/docs/foc.md): Discovery findings and strategy
+- [Future of Communications — Findings](/docs/foc/findings.md): Detailed research findings
+- [Our Brand](/docs/brand.md): Brand identity overview
+- [Brand Voice](/docs/brand/voice.md): Voice guidelines and tone spectrum
+- [Terminology](/docs/brand/terminology.md): Approved terms, naming conventions, banned terms
+
+## Tools — Validation Instruction Sets
+
+- [Voice Checker](/docs/tools/voice-checker.md): Rules and rubric for checking copy against SIT's brand voice
+- [Tone Calibrator](/docs/tools/tone-calibrator.md): Formal ↔ conversational scale with anchors
+- [Compliance Checker](/docs/tools/compliance-checker.md): Naming rules, mandatory disclaimers, banned terms
+
+## Tools — Persona Blueprints
+
+- [Persona Catalogue](/docs/tools/personas/index.md): All available synthetic personas
+- [PET Persona 1](/docs/tools/personas/pet-1.md): Prospective student persona
+- [CET Persona 1](/docs/tools/personas/cet-1.md): Continuing education persona
+
+## Tools — Design System
+
+- [Design System](/docs/tools/design-system.md): Component specs, usage guidelines
+- [Design Tokens](/docs/tools/design-tokens.json): Raw token values
