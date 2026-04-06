@@ -1,0 +1,13 @@
+@import "tailwindcss";
+
+@theme {
+  /* SIT brand colors */
+  --color-sit-red: #E4002B;
+  --color-slate-dark: #0c0c0e;
+  --color-surface: rgba(255, 255, 255, 0.03);
+  --color-surface-border: rgba(255, 255, 255, 0.08);
+
+  /* Typography */
+  --font-sans: "IBM Plex Sans", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", monospace;
+}
