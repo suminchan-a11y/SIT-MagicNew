@@ -1,0 +1,114 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Connect Your Agent — SIT Magic">
+  <!-- Human mode -->
+  <div class="human-content">
+    <div class="page-wrapper">
+      <div class="page-header">
+        <h1 class="text-5xl font-semibold tracking-tight" style="color: #e5e5e5; line-height: 1.1; margin: 0 0 16px;">Connect Your Agent</h1>
+        <p class="text-lg" style="color: rgba(229,229,229,0.5); margin: 0;">How to plug your AI into SIT Magic.</p>
+      </div>
+
+      <div class="steps">
+        <!-- Step 1 -->
+        <div class="card">
+          <div class="step-number">01</div>
+          <h2 style="color: #e5e5e5; font-size: 1.125rem; font-weight: 600; margin: 0 0 8px;">Read the index</h2>
+          <p style="color: rgba(229,229,229,0.55); font-size: 0.9rem; line-height: 1.6; margin: 0 0 12px;">Point your agent at <code class="font-mono text-sm" style="color: rgba(229,229,229,0.4);">/llms.txt</code> — it lists every available doc and its purpose.</p>
+          <a href="/llms.txt" class="font-mono text-sm" style="color: #E4002B;">/llms.txt &rarr;</a>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="card">
+          <div class="step-number">02</div>
+          <h2 style="color: #e5e5e5; font-size: 1.125rem; font-weight: 600; margin: 0 0 8px;">Download what you need</h2>
+          <p style="color: rgba(229,229,229,0.55); font-size: 0.9rem; line-height: 1.6; margin: 0;">All documentation is plain markdown — fetch individual files or the full index and drop them into your agent's context.</p>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="card">
+          <div class="step-number">03</div>
+          <h2 style="color: #e5e5e5; font-size: 1.125rem; font-weight: 600; margin: 0 0 8px;">Use the workflow</h2>
+          <p style="color: rgba(229,229,229,0.55); font-size: 0.9rem; line-height: 1.6; margin: 0 0 12px;">Follow the four-stage loop:</p>
+          <p class="font-mono text-sm" style="color: rgba(229,229,229,0.4);">Learn &rarr; Create &rarr; Validate &rarr; Simulate</p>
+        </div>
+      </div>
+
+      <!-- Compatible With -->
+      <div class="compat-section">
+        <p class="font-mono text-sm" style="color: rgba(229,229,229,0.35); margin: 0 0 16px; text-transform: uppercase; letter-spacing: 0.08em;">Compatible With</p>
+        <div class="pill-row">
+          <span class="pill">Claude Code</span>
+          <span class="pill">Cursor</span>
+          <span class="pill">Codex</span>
+          <span class="pill">Any MCP client</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Agent mode -->
+  <div class="agent-content" style="max-width: 48rem; margin: 0 auto; padding: 5rem 1.5rem; font-family: 'IBM Plex Mono', monospace; font-size: 0.875rem; color: rgba(229,229,229,0.6);">
+    <p style="margin: 0 0 8px;"># sit-magic / tools / connect</p>
+    <p style="margin: 0 0 8px;">Fetch /llms.txt for the full index.</p>
+    <br />
+    <p style="margin: 0;">→ <a href="/llms.txt" style="color: #E4002B;">/llms.txt</a></p>
+  </div>
+</BaseLayout>
+
+<style>
+  .page-wrapper {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 80px 24px;
+  }
+
+  .page-header {
+    margin-bottom: 48px;
+  }
+
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 16px;
+    margin-bottom: 48px;
+  }
+
+  .card {
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    background: rgba(255, 255, 255, 0.03);
+    padding: 24px;
+  }
+
+  .step-number {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.75rem;
+    color: rgba(229, 229, 229, 0.25);
+    margin-bottom: 12px;
+    letter-spacing: 0.05em;
+  }
+
+  .compat-section {
+    padding-top: 32px;
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+  }
+
+  .pill-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .pill {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.8rem;
+    color: rgba(229, 229, 229, 0.55);
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 999px;
+    padding: 4px 14px;
+  }
+</style>
