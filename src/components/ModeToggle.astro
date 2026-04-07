@@ -1,0 +1,87 @@
+---
+---
+
+<div class="mode-toggle" role="radiogroup" aria-label="View mode">
+  <button
+    class="toggle-option"
+    data-mode="human"
+    role="radio"
+    aria-checked="true"
+    id="toggle-human"
+  >
+    human
+  </button>
+  <button
+    class="toggle-option"
+    data-mode="agent"
+    role="radio"
+    aria-checked="false"
+    id="toggle-agent"
+  >
+    agent
+  </button>
+</div>
+
+<style>
+  .mode-toggle {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 6px;
+    padding: 3px;
+  }
+
+  .toggle-option {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    font-weight: 400;
+    letter-spacing: 0.05em;
+    padding: 4px 10px;
+    border-radius: 4px;
+    border: none;
+    background: transparent;
+    color: rgba(229, 229, 229, 0.5);
+    cursor: pointer;
+    transition: background 0.15s ease, color 0.15s ease;
+    line-height: 1;
+  }
+
+  .toggle-option:hover {
+    color: rgba(229, 229, 229, 0.8);
+  }
+
+  .toggle-option[aria-checked="true"] {
+    background: rgba(255, 255, 255, 0.1);
+    color: #e5e5e5;
+  }
+</style>
+
+<script>
+  function initModeToggle() {
+    const stored = sessionStorage.getItem('sit-view-mode') ?? 'human';
+    applyMode(stored);
+
+    document.querySelectorAll<HTMLButtonElement>('.toggle-option').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const mode = btn.dataset.mode!;
+        applyMode(mode);
+        sessionStorage.setItem('sit-view-mode', mode);
+      });
+    });
+  }
+
+  function applyMode(mode: string) {
+    document.documentElement.setAttribute('data-view-mode', mode);
+    document.querySelectorAll<HTMLButtonElement>('.toggle-option').forEach((btn) => {
+      btn.setAttribute('aria-checked', String(btn.dataset.mode === mode));
+    });
+  }
+
+  // Init on load
+  initModeToggle();
+
+  // Re-init after Astro view transitions swap
+  document.addEventListener('astro:after-swap', initModeToggle);
+</script>

@@ -1,0 +1,121 @@
+---
+import ModeToggle from './ModeToggle.astro';
+
+const currentPath = Astro.url.pathname;
+
+const navLinks = [
+  { href: '/', label: 'U4I' },
+  { href: '/foc', label: 'FoC' },
+  { href: '/brand', label: 'Brand' },
+  { href: '/tools', label: 'Tools' },
+];
+
+function isActive(href: string) {
+  if (href === '/') return currentPath === '/';
+  return currentPath.startsWith(href);
+}
+---
+
+<nav class="nav">
+  <div class="nav-inner">
+    <!-- Logo -->
+    <a href="/" class="nav-logo" aria-label="SIT Magic home">
+      SIT Magic
+    </a>
+
+    <!-- Section links -->
+    <ul class="nav-links" role="list">
+      {navLinks.map(({ href, label }) => (
+        <li>
+          <a
+            href={href}
+            class:list={['nav-link', { 'nav-link--active': isActive(href) }]}
+            aria-current={isActive(href) ? 'page' : undefined}
+          >
+            {label}
+          </a>
+        </li>
+      ))}
+    </ul>
+
+    <!-- Mode toggle -->
+    <div class="nav-toggle">
+      <ModeToggle />
+    </div>
+  </div>
+</nav>
+
+<style>
+  .nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 50;
+    background: rgba(12, 12, 14, 0.85);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .nav-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 24px;
+    height: 52px;
+    display: flex;
+    align-items: center;
+    gap: 32px;
+  }
+
+  .nav-logo {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 13px;
+    font-weight: 600;
+    color: #e5e5e5;
+    text-decoration: none;
+    letter-spacing: 0.02em;
+    flex-shrink: 0;
+    transition: color 0.15s ease;
+  }
+
+  .nav-logo:hover {
+    color: #E4002B;
+  }
+
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    flex: 1;
+    justify-content: center;
+  }
+
+  .nav-link {
+    font-family: 'IBM Plex Sans', system-ui, sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    color: rgba(229, 229, 229, 0.5);
+    text-decoration: none;
+    padding: 5px 12px;
+    border-radius: 5px;
+    transition: color 0.15s ease, background 0.15s ease;
+  }
+
+  .nav-link:hover {
+    color: rgba(229, 229, 229, 0.9);
+    background: rgba(255, 255, 255, 0.05);
+  }
+
+  .nav-link--active {
+    color: #e5e5e5;
+    background: rgba(255, 255, 255, 0.07);
+  }
+
+  .nav-toggle {
+    flex-shrink: 0;
+  }
+</style>
