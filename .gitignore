@@ -26,3 +26,4 @@ pnpm-debug.log*
 # Research materials — not committed to repo
 research/transcripts/
 research/deliverables/
+.wrangler/
