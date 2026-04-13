@@ -155,67 +155,40 @@
   }
   .agent-toggle-inline.active svg { opacity: 0.8; }
 
-  /* ── AGENT MODE TOGGLE — micro pill (sub-pages only) ── */
+  /* ── AGENT MODE TOGGLE — matches minimize button style ── */
   .agent-toggle {
     position: fixed;
-    top: 24px;
-    right: 28px;
+    top: 52px;
+    right: 52px;
     z-index: 500;
-    display: none;       /* hidden by default — only shown inside zoomed sections */
+    display: none;
     align-items: center;
-    gap: 8px;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    border: none;
     cursor: pointer;
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 10px;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: rgba(255,255,255,0.55);
-    transition: color 0.25s ease, background 0.25s ease, border-color 0.25s ease;
+    background: rgba(255,255,255,0.1);
+    transition: transform 0.2s ease, opacity 0.3s ease;
     user-select: none;
-    padding: 7px 12px 7px 10px;
-    border-radius: 999px;
-    background: rgba(255,255,255,0.05);
-    border: 1px solid rgba(255,255,255,0.1);
-    backdrop-filter: blur(6px);
   }
   .agent-toggle.in-section { display: flex; }
-
-  .agent-toggle:hover {
-    color: rgba(255,255,255,0.85);
-    background: rgba(255,255,255,0.08);
-    border-color: rgba(255,255,255,0.18);
-  }
-  .agent-toggle.active {
-    color: #fff;
-    background: rgba(255,255,255,0.1);
-    border-color: rgba(255,255,255,0.22);
-  }
+  .agent-toggle:hover { transform: scale(1.1); }
 
   .agent-toggle svg {
-    width: 12px;
-    height: 12px;
-    opacity: 0.7;
+    width: 14px;
+    height: 14px;
+    stroke: #fff;
     transition: opacity 0.25s ease;
   }
-
   .agent-toggle.active svg { opacity: 1; }
 
-  /* On light surfaces (white editorial sections), invert */
+  /* On light surfaces, match minimize-btn--light */
   .agent-toggle.on-light {
-    color: rgba(0,0,0,0.55);
-    background: rgba(0,0,0,0.04);
-    border-color: rgba(0,0,0,0.12);
-  }
-  .agent-toggle.on-light:hover {
-    color: #000;
-    background: rgba(0,0,0,0.07);
-    border-color: rgba(0,0,0,0.2);
-  }
-  .agent-toggle.on-light.active {
-    color: #000;
     background: rgba(0,0,0,0.08);
-    border-color: rgba(0,0,0,0.22);
   }
+  .agent-toggle.on-light svg { stroke: #000; }
 
   /* ── ZOOM OVERLAY (black bg fades in behind) ── */
   .zoom-overlay {
@@ -1344,7 +1317,6 @@
     <circle cx="15" cy="14" r="1.5" fill="currentColor" stroke="none"></circle>
     <path d="M8 8V6a4 4 0 0 1 8 0v2"></path>
   </svg>
-  <span id="agentLabel">Agent</span>
 </div>
 
 <!-- ════════════════ ZOOM OVERLAY ════════════════ -->
@@ -2180,7 +2152,6 @@
     const toggle = document.getElementById('agentToggle');
     const toggleInline = document.getElementById('agentToggleInline');
     const title = document.getElementById('indexTitle');
-    const labelMicro = document.getElementById('agentLabel');
     const labelInline = document.getElementById('agentLabelInline');
     const screens = document.querySelectorAll('.screen');
 
@@ -2190,13 +2161,11 @@
     if (agentMode) {
       title.classList.add('agent-mode');
       title.innerHTML = '<a href="#" onclick="event.preventDefault(); openFileViewer(\'/llms.txt\')">/llms.txt</a>';
-      labelMicro.textContent = 'Agent · ON';
       labelInline.textContent = 'disable agent mode';
       screens.forEach(s => s.classList.add('agent-mode'));
     } else {
       title.classList.remove('agent-mode');
       title.innerHTML = 'INDEX';
-      labelMicro.textContent = 'Agent';
       labelInline.textContent = 'enable agent mode';
       screens.forEach(s => s.classList.remove('agent-mode'));
     }
