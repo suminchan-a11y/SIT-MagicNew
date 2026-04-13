@@ -170,19 +170,19 @@
     border: none;
     cursor: pointer;
     background: rgba(255,255,255,0.1);
-    transition: transform 0.2s ease, opacity 0.3s ease;
+    transition: transform 0.2s ease, opacity 0.3s ease, top 0.5s cubic-bezier(0.4,0,0.2,1), right 0.5s cubic-bezier(0.4,0,0.2,1);
     user-select: none;
+    opacity: 0;
+    pointer-events: none;
   }
-  .agent-toggle.in-section { display: flex; }
+  .agent-toggle.in-section { display: flex; opacity: 1; pointer-events: all; }
   .agent-toggle:hover { transform: scale(1.1); }
 
   .agent-toggle svg {
     width: 14px;
     height: 14px;
     stroke: #fff;
-    transition: opacity 0.25s ease;
   }
-  .agent-toggle.active svg { opacity: 1; }
 
   /* On light surfaces, match minimize-btn--light */
   .agent-toggle.on-light {
@@ -2159,6 +2159,12 @@
   };
 
   function toggleAgentMode() {
+    // Inside a zoomed section: open/close a floating agent window, don't touch the page
+    if (zoomedSection) {
+      toggleSectionAgentWindow();
+      return;
+    }
+
     agentMode = !agentMode;
     const toggle = document.getElementById('agentToggle');
     const toggleInline = document.getElementById('agentToggleInline');
@@ -2180,15 +2186,59 @@
       labelInline.textContent = 'enable agent mode';
       screens.forEach(s => s.classList.remove('agent-mode'));
     }
+  }
 
-    // If we're inside a zoomed section, swap layers in place
-    if (zoomedSection) {
-      populateZoomedSection(zoomedSection, agentMode);
-      snakeControlled = (zoomedSection === 'brand' && !agentMode);
-      // Reset scroll so the new layer reads from the top
-      document.getElementById('zoomedContent').scrollTop = 0;
-      requestAnimationFrame(() => renderZoomedCanvas());
+  function toggleSectionAgentWindow() {
+    const path = SECTION_FILE[zoomedSection];
+    if (!path || !FILES[path]) return;
+
+    const toggle = document.getElementById('agentToggle');
+
+    // If already open, close it
+    if (openWindows.has(path)) {
+      const win = openWindows.get(path);
+      closeFileWindow(win.id, path);
+      toggle.classList.remove('active');
+      return;
     }
+
+    // Open floating window centred over the zoomed panel
+    const w = 700, h = 520;
+    const startX = Math.max(20, (window.innerWidth - w) / 2);
+    const startY = Math.max(80, (window.innerHeight - h) / 2);
+
+    windowCount++;
+    const id = 'fw-' + windowCount;
+    const file = FILES[path];
+
+    const win = document.createElement('div');
+    win.className = 'file-window';
+    win.id = id;
+    win.dataset.path = path;
+    win.style.left = startX + 'px';
+    win.style.top = startY + 'px';
+    win.style.width = w + 'px';
+    win.style.height = h + 'px';
+    win.innerHTML = `
+      <div class="file-window__titlebar" onmousedown="startDrag(event, '${id}')">
+        <button class="file-window__close" onclick="closeSectionAgentWindow('${id}', '${path}')"></button>
+        <span class="file-window__filename">${file.name}</span>
+        <button class="file-window__copy" onclick="copyFileContent('${path}', this)">Copy all</button>
+      </div>
+      <div class="file-window__body">${file.content}</div>
+    `;
+
+    win.addEventListener('mousedown', () => focusWindow(win));
+    document.getElementById('fileWindowsContainer').appendChild(win);
+    openWindows.set(path, win);
+
+    requestAnimationFrame(() => { win.classList.add('visible'); focusWindow(win); });
+    toggle.classList.add('active');
+  }
+
+  function closeSectionAgentWindow(id, path) {
+    closeFileWindow(id, path);
+    document.getElementById('agentToggle').classList.remove('active');
   }
 
   // Match the toggle's color palette to whatever is behind it
@@ -2995,9 +3045,16 @@ We are building a future we can call our own.
     content.classList.remove('brand-body');
     content.classList.remove('editorial-body');
     setToggleSurface(false);
+    // Close any floating section agent window
+    const sectionPath = SECTION_FILE[zoomedSection];
+    if (sectionPath && openWindows.has(sectionPath)) {
+      const sw = openWindows.get(sectionPath);
+      closeFileWindow(sw.id, sectionPath);
+    }
     const agentToggleEl = document.getElementById('agentToggle');
     agentToggleEl.classList.remove('in-section');
     agentToggleEl.classList.remove('flush');
+    agentToggleEl.classList.remove('active');
     btn.classList.remove('visible');
 
     // Slide down and out
