@@ -1,0 +1,2785 @@
+<!DOCTYPE html>
+<!-- saved from url=(0140)file:///Users/poon/Library/Containers/net.whatsapp.WhatsApp/Data/tmp/documents/DB0DEA77-E6B1-4B90-A7E6-3D687A00A295/sit-magic-prototype.html -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SIT Magic — Index Prototype</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: #000;
+    font-family: 'IBM Plex Mono', monospace;
+    color: #fff;
+    overflow-x: hidden;
+    min-height: 100vh;
+  }
+
+  /* ── INDEX VIEW ── */
+  .index-view {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 48px 40px;
+    transition: opacity 0.4s ease;
+  }
+
+  .index-view.hidden { opacity: 0; pointer-events: none; position: absolute; }
+
+  .index-title {
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.4);
+    margin-bottom: 48px;
+    transition: all 0.3s ease;
+  }
+
+  .index-title a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .index-title.agent-mode {
+    color: rgba(255,255,255,0.6);
+  }
+
+  .index-title.agent-mode a {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    cursor: pointer;
+  }
+
+  /* ── SCREENS GRID ── */
+  .screens-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    width: 100%;
+    max-width: 1200px;
+    justify-content: center;
+  }
+
+  /* ── INDIVIDUAL SCREEN ── */
+  .screen {
+    width: min(260px, calc(50% - 12px));
+    height: 180px;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.4s ease, opacity 0.3s ease;
+    flex-shrink: 0;
+  }
+
+  .screen canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+  }
+
+  .screen:hover {
+    transform: scale(1.03);
+    box-shadow: 0 8px 32px rgba(255,255,255,0.06);
+  }
+
+  /* Color schemes */
+  .screen--u4i { background: #fff; color: #000; }
+  .screen--foc { background: #1a1a1a; color: #fff; }
+  .screen--brand { background: #E4002B; color: #000; }
+  .screen--tools { background: #111; color: #E4002B; }
+
+  .screen__label {
+    font-family: 'IBM Plex Sans', -apple-system, system-ui, sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: -0.028em;
+    text-transform: none;
+    text-align: center;
+    line-height: 0.92;
+    z-index: 4;
+    padding: 20px;
+    transition: opacity 0.3s ease;
+  }
+
+  .screen__label--agent {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    opacity: 0;
+    position: absolute;
+    z-index: 5;
+    transition: opacity 0.3s ease;
+  }
+
+  .screen.agent-mode .screen__label { opacity: 0; }
+  .screen.agent-mode .screen__label--agent { opacity: 1; color: #fff; }
+  .screen.agent-mode canvas { opacity: 0; transition: opacity 0.4s ease; }
+
+  .screen.agent-mode {
+    background: transparent !important;
+    border: none;
+    box-shadow: none;
+  }
+
+  /* ── AGENT MODE TOGGLE — original inline (index page) ── */
+  .agent-toggle-inline {
+    margin-top: 48px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    color: rgba(255,255,255,0.35);
+    transition: color 0.3s ease;
+    user-select: none;
+  }
+  .agent-toggle-inline:hover { color: rgba(255,255,255,0.6); }
+  .agent-toggle-inline.active { color: rgba(255,255,255,0.7); }
+  .agent-toggle-inline svg {
+    width: 16px;
+    height: 16px;
+    opacity: 0.5;
+    transition: opacity 0.3s ease;
+  }
+  .agent-toggle-inline.active svg { opacity: 0.8; }
+
+  /* ── AGENT MODE TOGGLE — micro pill (sub-pages only) ── */
+  .agent-toggle {
+    position: fixed;
+    top: 24px;
+    right: 28px;
+    z-index: 500;
+    display: none;       /* hidden by default — only shown inside zoomed sections */
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.55);
+    transition: color 0.25s ease, background 0.25s ease, border-color 0.25s ease;
+    user-select: none;
+    padding: 7px 12px 7px 10px;
+    border-radius: 999px;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    backdrop-filter: blur(6px);
+  }
+  .agent-toggle.in-section { display: flex; }
+
+  .agent-toggle:hover {
+    color: rgba(255,255,255,0.85);
+    background: rgba(255,255,255,0.08);
+    border-color: rgba(255,255,255,0.18);
+  }
+  .agent-toggle.active {
+    color: #fff;
+    background: rgba(255,255,255,0.1);
+    border-color: rgba(255,255,255,0.22);
+  }
+
+  .agent-toggle svg {
+    width: 12px;
+    height: 12px;
+    opacity: 0.7;
+    transition: opacity 0.25s ease;
+  }
+
+  .agent-toggle.active svg { opacity: 1; }
+
+  /* On light surfaces (white editorial sections), invert */
+  .agent-toggle.on-light {
+    color: rgba(0,0,0,0.55);
+    background: rgba(0,0,0,0.04);
+    border-color: rgba(0,0,0,0.12);
+  }
+  .agent-toggle.on-light:hover {
+    color: #000;
+    background: rgba(0,0,0,0.07);
+    border-color: rgba(0,0,0,0.2);
+  }
+  .agent-toggle.on-light.active {
+    color: #000;
+    background: rgba(0,0,0,0.08);
+    border-color: rgba(0,0,0,0.22);
+  }
+
+  /* ── ZOOM OVERLAY (black bg fades in behind) ── */
+  .zoom-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    background: #000;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.5s ease;
+  }
+  .zoom-overlay.active { opacity: 1; pointer-events: all; }
+
+  /* ── FLYING SCREEN (animates from card position to padded rect) ── */
+  .flying-screen {
+    position: fixed;
+    z-index: 101;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+    overflow: hidden;
+    transition: top 0.6s cubic-bezier(0.4, 0, 0.2, 1),
+                left 0.6s cubic-bezier(0.4, 0, 0.2, 1),
+                width 0.6s cubic-bezier(0.4, 0, 0.2, 1),
+                height 0.6s cubic-bezier(0.4, 0, 0.2, 1),
+                border-radius 0.6s cubic-bezier(0.4, 0, 0.2, 1),
+                opacity 0.3s ease;
+  }
+  .flying-screen .screen__label {
+    font-family: 'IBM Plex Sans', -apple-system, system-ui, sans-serif;
+    font-weight: 700;
+    letter-spacing: -0.028em;
+    text-transform: none;
+    text-align: center;
+    line-height: 0.92;
+    transition: font-size 0.6s cubic-bezier(0.4, 0, 0.2, 1),
+                letter-spacing 0.6s cubic-bezier(0.4, 0, 0.2, 1),
+                line-height 0.6s cubic-bezier(0.4, 0, 0.2, 1),
+                opacity 0.3s ease;
+    /* Ends at exactly the same metrics as the hero h1 so the crossfade is seamless */
+  }
+
+  /* ── ZOOMED VIEW ── */
+  .zoomed-view {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: flex;
+    flex-direction: column;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+  }
+
+  .zoomed-view.active {
+    opacity: 1;
+    pointer-events: all;
+  }
+
+  .zoomed-chrome {
+    position: relative;
+    flex: 1;
+    margin: 40px;
+    border-radius: 16px;
+    overflow: hidden;
+    transition: margin 0.5s cubic-bezier(0.4, 0, 0.2, 1), border-radius 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .zoomed-chrome.flush {
+    margin: 0;
+    border-radius: 0;
+  }
+
+  .zoomed-content {
+    position: absolute;
+    inset: 0;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* Minimize button */
+  .minimize-btn {
+    position: fixed;
+    top: 52px;
+    left: 52px;
+    z-index: 200;
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.2s ease, opacity 0.3s ease, top 0.5s cubic-bezier(0.4,0,0.2,1), left 0.5s cubic-bezier(0.4,0,0.2,1);
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .minimize-btn.visible {
+    opacity: 1;
+    pointer-events: all;
+  }
+
+  .minimize-btn.flush {
+    top: 12px;
+    left: 12px;
+  }
+
+  .minimize-btn:hover { transform: scale(1.1); }
+
+  .minimize-btn svg {
+    width: 14px;
+    height: 14px;
+  }
+
+  /* Minimize button color variants */
+  .minimize-btn--light { background: rgba(0,0,0,0.08); }
+  .minimize-btn--light svg { stroke: #000; }
+  .minimize-btn--dark { background: rgba(255,255,255,0.1); }
+  .minimize-btn--dark svg { stroke: #fff; }
+  .minimize-btn--red { background: rgba(0,0,0,0.15); }
+  .minimize-btn--red svg { stroke: #000; }
+  .minimize-btn--redark { background: rgba(228,0,43,0.2); }
+  .minimize-btn--redark svg { stroke: #E4002B; }
+
+  /* ── SECTION CONTENT (placeholder) ── */
+  .section-hero {
+    min-height: calc(100vh - 80px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 0 clamp(20px, 4vw, 48px);
+  }
+
+  .section-hero h1 {
+    font-family: 'IBM Plex Sans', -apple-system, system-ui, sans-serif;
+    font-size: clamp(36px, 8vw, 104px);
+    font-weight: 700;
+    letter-spacing: -0.028em;
+    text-transform: none;
+    text-align: center;
+    line-height: 0.92;
+    margin: 0;
+  }
+
+  .section-hero p {
+    font-family: 'IBM Plex Mono', monospace;
+    margin-top: 20px;
+    font-size: 13px;
+    letter-spacing: 0.05em;
+    opacity: 0.5;
+    text-align: center;
+    max-width: 560px;
+    line-height: 1.75;
+  }
+
+  .section-scroll-content {
+    min-height: 200vh;
+    padding: 80px 48px;
+    display: flex;
+    flex-direction: column;
+    gap: 48px;
+  }
+
+  .section-scroll-content h2 {
+    font-size: 14px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    font-weight: 500;
+  }
+
+  .section-scroll-content p {
+    font-size: 13px;
+    line-height: 1.8;
+    opacity: 0.6;
+    max-width: 560px;
+  }
+
+  /* ── AGENT FILE WINDOWS ── */
+  .file-window {
+    position: fixed;
+    z-index: 300;
+    width: 640px;
+    height: 480px;
+    background: #1a1a1a;
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 10px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 24px 80px rgba(0,0,0,0.6), 0 0 0 0.5px rgba(255,255,255,0.06);
+    opacity: 0;
+    transform: scale(0.95);
+    transition: opacity 0.25s ease, transform 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .file-window.visible {
+    opacity: 1;
+    transform: scale(1);
+  }
+  .file-window.focused {
+    z-index: 310;
+    box-shadow: 0 24px 80px rgba(0,0,0,0.7), 0 0 0 0.5px rgba(255,255,255,0.1);
+  }
+
+  .file-window__titlebar {
+    display: flex;
+    align-items: center;
+    padding: 0 16px;
+    height: 40px;
+    background: #0d0d0d;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    flex-shrink: 0;
+    cursor: grab;
+    user-select: none;
+  }
+  .file-window__titlebar:active { cursor: grabbing; }
+
+  .file-window__close {
+    width: 13px;
+    height: 13px;
+    border-radius: 50%;
+    background: #E4002B;
+    border: none;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: background 0.15s ease;
+    position: relative;
+  }
+  .file-window__close:hover { background: #ff1a3d; }
+  .file-window__close::before,
+  .file-window__close::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 7px;
+    height: 1.2px;
+    background: rgba(0,0,0,0.6);
+    border-radius: 1px;
+    opacity: 0;
+    transition: opacity 0.15s ease;
+  }
+  .file-window__close:hover::before,
+  .file-window__close:hover::after { opacity: 1; }
+  .file-window__close::before { transform: translate(-50%, -50%) rotate(45deg); }
+  .file-window__close::after { transform: translate(-50%, -50%) rotate(-45deg); }
+
+  .file-window__filename {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    color: rgba(255,255,255,0.45);
+    letter-spacing: 0.02em;
+    margin-left: 12px;
+    flex: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .file-window__copy {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.06em;
+    color: rgba(255,255,255,0.35);
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 5px;
+    padding: 4px 10px;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: all 0.15s ease;
+  }
+  .file-window__copy:hover {
+    color: rgba(255,255,255,0.6);
+    background: rgba(255,255,255,0.1);
+    border-color: rgba(255,255,255,0.15);
+  }
+  .file-window__copy.copied {
+    color: #4ade80;
+    border-color: rgba(74,222,128,0.3);
+  }
+
+  .file-window__body {
+    padding: 20px 24px;
+    overflow-y: auto;
+    flex: 1;
+    font-family: 'IBM Plex Mono', monospace;
+  }
+
+  .file-window__body .md-h1 { color: #fff; font-weight: 700; font-size: 15px; margin-bottom: 8px; }
+  .file-window__body .md-h2 { color: #fff; font-weight: 600; font-size: 13px; margin-top: 20px; margin-bottom: 6px; }
+  .file-window__body .md-h3 { color: rgba(255,255,255,0.8); font-weight: 600; font-size: 12px; margin-top: 16px; margin-bottom: 4px; }
+  .file-window__body .md-p { color: rgba(255,255,255,0.5); font-size: 12px; line-height: 1.8; margin-bottom: 8px; }
+  .file-window__body .md-link { color: #E4002B; cursor: pointer; }
+  .file-window__body .md-link:hover { text-decoration: underline; }
+  .file-window__body .md-hr { border: none; border-top: 1px solid rgba(255,255,255,0.06); margin: 16px 0; }
+  .file-window__body .md-list { color: rgba(255,255,255,0.5); font-size: 12px; line-height: 1.8; padding-left: 20px; margin-bottom: 8px; }
+
+  /* ══════════ BRAND PLAYBOOK — STRIPE PRESS STYLE ══════════ */
+  @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap');
+
+  .brand-body {
+    font-family: 'IBM Plex Sans', -apple-system, system-ui, sans-serif;
+    background: #fafaf8;
+  }
+
+  /* ── HERO (red, first fold) ── */
+  .brand-body .section-hero {
+    min-height: calc(100vh - 80px);
+    background: #E4002B;
+    padding: 0 clamp(20px, 4vw, 48px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+  }
+
+  .brand-body .section-hero h1 {
+    font-family: 'IBM Plex Sans', -apple-system, system-ui, sans-serif;
+    font-size: clamp(36px, 8vw, 104px);
+    font-weight: 700;
+    letter-spacing: -0.028em;
+    text-transform: none;
+    line-height: 0.92;
+    color: #000;
+    text-align: center;
+    margin: 0;
+  }
+
+  .brand-body .hero-sub {
+    margin-top: 36px;
+    font-size: 13px;
+    letter-spacing: 0.05em;
+    opacity: 0.78;
+    text-align: center;
+    max-width: 560px;
+    line-height: 1.75;
+    font-family: 'IBM Plex Mono', monospace;
+    position: relative;
+    z-index: 1;
+    color: #000;
+  }
+
+  .brand-body .hero-scroll {
+    position: absolute;
+    bottom: 44px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: rgba(0,0,0,0.55);
+    z-index: 2;
+    animation: pulse 2.6s ease-in-out infinite;
+  }
+  @keyframes pulse { 0%,100% {opacity: 0.4;} 50% {opacity: 0.85;} }
+
+  /* ── INTRO (white, second fold) ── */
+  .brand-intro {
+    padding: clamp(80px, 12vw, 160px) clamp(20px, 4vw, 48px) clamp(60px, 10vw, 140px);
+    background: #fafaf8;
+    color: #1a1a1a;
+  }
+
+  .brand-intro__inner {
+    max-width: 1120px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    gap: 100px;
+    align-items: start;
+  }
+
+  .brand-intro__label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #E4002B;
+    margin-bottom: 24px;
+    font-weight: 500;
+  }
+
+  .brand-intro h2 {
+    font-family: 'IBM Plex Sans', sans-serif;
+    font-size: clamp(32px, 5vw, 56px);
+    font-weight: 600;
+    line-height: 1.02;
+    letter-spacing: -0.025em;
+    margin: 0;
+    color: #1a1a1a;
+  }
+
+  .brand-intro h2 .focus-mark {
+    display: inline-block;
+    background: #E4002B;
+    color: #fff;
+    padding: 0 14px 4px;
+    transform: rotate(-1deg);
+    margin: 0 2px;
+  }
+
+  .brand-intro__copy p {
+    font-size: 19px;
+    line-height: 1.62;
+    color: rgba(26,26,26,0.78);
+    margin-bottom: 24px;
+    max-width: 620px;
+    font-weight: 400;
+  }
+
+  .brand-intro__copy p strong { font-weight: 600; color: #1a1a1a; }
+
+  .brand-intro__copy p:last-child { margin-bottom: 0; }
+
+  /* ── PDF PAGES 2-COL GRID (white, no header) ── */
+  .brand-pages {
+    padding: clamp(32px, 5vw, 60px) clamp(16px, 3vw, 48px) clamp(80px, 14vw, 180px);
+    background: #fafaf8;
+    perspective: 3600px;
+    perspective-origin: 50% 50%;
+    position: relative;
+  }
+
+  .brand-pages__grid {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 60px 48px;
+    transform-style: preserve-3d;
+  }
+
+  .brand-page {
+    --rx: 0deg;
+    --ry: 0deg;
+    --tz: 0px;
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1920 / 1080;
+    background: #fff;
+    border-radius: 3px;
+    overflow: hidden;
+    box-shadow:
+      0 1px 2px rgba(0,0,0,0.06),
+      0 12px 32px rgba(0,0,0,0.10),
+      0 32px 80px rgba(0,0,0,0.06);
+    transform-style: preserve-3d;
+    transform: translateZ(var(--tz)) rotateX(var(--rx)) rotateY(var(--ry));
+    transition: transform 0.55s cubic-bezier(0.2, 0.9, 0.3, 1), box-shadow 0.55s ease;
+    will-change: transform;
+  }
+
+  .brand-page:hover {
+    box-shadow:
+      0 1px 2px rgba(0,0,0,0.08),
+      0 20px 40px rgba(0,0,0,0.16),
+      0 50px 100px rgba(0,0,0,0.10);
+  }
+
+  .brand-page img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  .brand-page__tag {
+    position: absolute;
+    bottom: 12px;
+    right: 14px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: rgba(0,0,0,0.55);
+    background: rgba(255,255,255,0.92);
+    padding: 4px 9px;
+    border-radius: 2px;
+    pointer-events: none;
+    transform: translateZ(14px);
+    box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+  }
+
+  /* ── FOOTER (white) ── */
+  .brand-footer {
+    padding: clamp(80px, 12vw, 160px) clamp(20px, 4vw, 48px) clamp(80px, 14vw, 180px);
+    background: #fafaf8;
+    color: #1a1a1a;
+    text-align: center;
+    border-top: 1px solid rgba(0,0,0,0.08);
+  }
+
+  .brand-footer .big {
+    font-family: 'IBM Plex Sans', sans-serif;
+    font-size: clamp(36px, 8vw, 104px);
+    font-weight: 600;
+    line-height: 0.95;
+    letter-spacing: -0.035em;
+    max-width: 1080px;
+    margin: 0 auto;
+    color: #1a1a1a;
+  }
+
+  .brand-footer .big .soft { color: rgba(26,26,26,0.32); }
+  .brand-footer .big .accent { color: #E4002B; }
+
+  .brand-footer .meta {
+    margin-top: 56px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(26,26,26,0.5);
+  }
+
+  @media (max-width: 768px) {
+    .brand-intro__inner { grid-template-columns: 1fr; gap: 40px; }
+    .brand-pages__grid { grid-template-columns: 1fr; gap: 32px; }
+  }
+
+  @media (max-width: 480px) {
+    .brand-intro__copy p { font-size: 16px; }
+  }
+
+  /* ══════════ EDITORIAL SECTIONS (u4i, foc, tools) — shared Stripe Press style ══════════ */
+  .editorial-body {
+    font-family: 'IBM Plex Sans', -apple-system, system-ui, sans-serif;
+    background: #fafaf8;
+  }
+
+  .editorial-body .section-hero {
+    min-height: calc(100vh - 80px);
+    padding: 0 clamp(20px, 4vw, 48px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    /* hero background set inline per section */
+  }
+
+  .editorial-body .section-hero h1 {
+    font-family: 'IBM Plex Sans', -apple-system, system-ui, sans-serif;
+    font-size: clamp(36px, 8vw, 104px);
+    font-weight: 700;
+    letter-spacing: -0.028em;
+    text-transform: none;
+    line-height: 0.92;
+    text-align: center;
+    max-width: 1100px;
+    margin: 0;
+  }
+
+  .editorial-body .hero-sub {
+    margin-top: 36px;
+    font-size: 13px;
+    letter-spacing: 0.05em;
+    opacity: 0.75;
+    text-align: center;
+    max-width: 560px;
+    line-height: 1.75;
+    font-family: 'IBM Plex Mono', monospace;
+    position: relative;
+    z-index: 1;
+  }
+
+  .editorial-body .hero-scroll {
+    position: absolute;
+    bottom: 44px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    opacity: 0.55;
+    z-index: 2;
+    animation: pulse 2.6s ease-in-out infinite;
+  }
+
+  /* Shared intro slab — white background */
+  .editorial-intro {
+    padding: clamp(80px, 12vw, 160px) clamp(20px, 4vw, 48px) clamp(60px, 10vw, 140px);
+    background: #fafaf8;
+    color: #1a1a1a;
+  }
+
+  .editorial-intro__inner {
+    max-width: 1120px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    gap: 100px;
+    align-items: start;
+  }
+
+  .editorial-intro__label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #E4002B;
+    margin-bottom: 24px;
+    font-weight: 500;
+  }
+
+  .editorial-intro h2 {
+    font-family: 'IBM Plex Sans', sans-serif;
+    font-size: clamp(32px, 5vw, 56px);
+    font-weight: 600;
+    line-height: 1.02;
+    letter-spacing: -0.025em;
+    margin: 0;
+    color: #1a1a1a;
+  }
+
+  .editorial-intro h2 .focus-mark {
+    display: inline-block;
+    background: #E4002B;
+    color: #fff;
+    padding: 0 14px 4px;
+    transform: rotate(-1deg);
+    margin: 0 2px;
+  }
+
+  .editorial-intro__copy p {
+    font-size: 19px;
+    line-height: 1.62;
+    color: rgba(26,26,26,0.78);
+    margin-bottom: 24px;
+    max-width: 620px;
+    font-weight: 400;
+  }
+
+  .editorial-intro__copy p strong { font-weight: 600; color: #1a1a1a; }
+  .editorial-intro__copy p:last-child { margin-bottom: 0; }
+
+  /* Shared footer — big closing line */
+  .editorial-footer {
+    padding: clamp(80px, 12vw, 160px) clamp(20px, 4vw, 48px) clamp(80px, 14vw, 180px);
+    background: #fafaf8;
+    color: #1a1a1a;
+    text-align: center;
+    border-top: 1px solid rgba(0,0,0,0.08);
+  }
+
+  .editorial-footer .big {
+    font-family: 'IBM Plex Sans', sans-serif;
+    font-size: clamp(36px, 8vw, 104px);
+    font-weight: 600;
+    line-height: 0.95;
+    letter-spacing: -0.035em;
+    max-width: 1080px;
+    margin: 0 auto;
+    color: #1a1a1a;
+  }
+
+  .editorial-footer .big .soft { color: rgba(26,26,26,0.32); }
+  .editorial-footer .big .accent { color: #E4002B; }
+
+  .editorial-footer .meta {
+    margin-top: 56px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(26,26,26,0.5);
+  }
+
+  /* ── U4I — manifesto block ── */
+  .editorial-manifesto {
+    padding: 40px clamp(20px, 4vw, 48px) clamp(80px, 14vw, 200px);
+    background: #fafaf8;
+    color: #1a1a1a;
+  }
+
+  .editorial-manifesto__inner {
+    max-width: 1120px;
+    margin: 0 auto;
+  }
+
+  .editorial-manifesto__column {
+    max-width: 720px;
+    /* Anchored to the left edge of the 1120px container so it lines up with
+       the "Building our future, together." headline above. */
+  }
+
+  .editorial-manifesto .stanza {
+    font-family: 'IBM Plex Sans', sans-serif;
+    font-size: clamp(20px, 3vw, 28px);
+    font-weight: 500;
+    line-height: 1.4;
+    letter-spacing: -0.01em;
+    color: rgba(26,26,26,0.58);
+    margin-bottom: 56px;
+  }
+
+  .editorial-manifesto .stanza:last-child { margin-bottom: 0; }
+  .editorial-manifesto .stanza em { color: #E4002B; font-style: normal; font-weight: 500; }
+  .editorial-manifesto .stanza .lead {
+    color: #1a1a1a;
+    font-weight: 600;
+    display: block;
+    margin-bottom: 12px;
+    letter-spacing: -0.018em;
+  }
+  .editorial-manifesto .stanza .soft { color: rgba(26,26,26,0.58); display: block; }
+
+  /* ── FOC — pillars + dimensions ── */
+  .editorial-pillars {
+    padding: 60px clamp(20px, 4vw, 48px) clamp(60px, 8vw, 120px);
+    background: #fafaf8;
+  }
+
+  .editorial-pillars__inner {
+    max-width: 1120px;
+    margin: 0 auto;
+  }
+
+  .editorial-pillars__eyebrow {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #E4002B;
+    margin-bottom: 16px;
+    font-weight: 500;
+  }
+
+  .editorial-pillars h3 {
+    font-family: 'IBM Plex Sans', sans-serif;
+    font-size: clamp(28px, 4vw, 44px);
+    font-weight: 600;
+    letter-spacing: -0.022em;
+    line-height: 1.05;
+    margin: 0 0 60px;
+    color: #1a1a1a;
+    max-width: 720px;
+  }
+
+  .editorial-pillars__grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 40px;
+  }
+
+  .editorial-pillar {
+    border-top: 1px solid rgba(0,0,0,0.18);
+    padding-top: 24px;
+  }
+
+  .editorial-pillar__num {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    color: #E4002B;
+    margin-bottom: 16px;
+  }
+
+  .editorial-pillar h4 {
+    font-family: 'IBM Plex Sans', sans-serif;
+    font-size: 26px;
+    font-weight: 600;
+    line-height: 1.18;
+    letter-spacing: -0.012em;
+    color: #1a1a1a;
+    margin: 0 0 16px;
+  }
+
+  .editorial-pillar p {
+    font-size: 15px;
+    line-height: 1.62;
+    color: rgba(26,26,26,0.7);
+    margin: 0;
+  }
+
+  .editorial-dimensions {
+    padding: clamp(60px, 8vw, 100px) clamp(20px, 4vw, 48px) clamp(80px, 10vw, 140px);
+    background: #fafaf8;
+    border-top: 1px solid rgba(0,0,0,0.06);
+  }
+
+  .editorial-dimensions__inner {
+    max-width: 1120px;
+    margin: 0 auto;
+  }
+
+  .editorial-dimensions h3 {
+    font-family: 'IBM Plex Sans', sans-serif;
+    font-size: clamp(28px, 4vw, 44px);
+    font-weight: 600;
+    letter-spacing: -0.022em;
+    line-height: 1.05;
+    margin: 0 0 16px;
+    color: #1a1a1a;
+    max-width: 680px;
+  }
+
+  .editorial-dimensions__sub {
+    font-family: 'IBM Plex Sans', sans-serif;
+    font-size: 17px;
+    line-height: 1.62;
+    color: rgba(26,26,26,0.65);
+    margin: 0 0 60px;
+    max-width: 620px;
+  }
+
+  .editorial-dimension {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    gap: 60px;
+    padding: 40px 0;
+    border-top: 1px solid rgba(0,0,0,0.1);
+  }
+
+  .editorial-dimension:last-child { border-bottom: 1px solid rgba(0,0,0,0.1); }
+
+  .editorial-dimension__name {
+    font-family: 'IBM Plex Sans', sans-serif;
+    font-size: 24px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: #1a1a1a;
+  }
+
+  .editorial-dimension__name span {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.16em;
+    color: rgba(26,26,26,0.4);
+    display: block;
+    margin-top: 6px;
+    font-weight: 400;
+  }
+
+  .editorial-dimension__copy .q {
+    font-family: 'IBM Plex Sans', sans-serif;
+    font-size: 19px;
+    font-weight: 500;
+    line-height: 1.4;
+    color: #1a1a1a;
+    margin: 0 0 10px;
+  }
+
+  .editorial-dimension__copy p {
+    font-size: 15px;
+    line-height: 1.62;
+    color: rgba(26,26,26,0.62);
+    margin: 0;
+    max-width: 640px;
+  }
+
+  /* ── TOOLKITS — 2x2 grid ── */
+  .editorial-toolkits {
+    padding: 60px clamp(20px, 4vw, 48px) clamp(80px, 14vw, 180px);
+    background: #fafaf8;
+  }
+
+  .editorial-toolkits__inner {
+    max-width: 1120px;
+    margin: 0 auto;
+  }
+
+  .editorial-toolkits__grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+  }
+
+  .editorial-toolkit {
+    background: #fff;
+    padding: 48px 44px 44px;
+    border-radius: 4px;
+    border: 1px solid rgba(0,0,0,0.06);
+    box-shadow:
+      0 1px 2px rgba(0,0,0,0.04),
+      0 12px 32px rgba(0,0,0,0.06);
+    transition: transform 0.35s cubic-bezier(0.2, 0.9, 0.3, 1), box-shadow 0.35s ease;
+    cursor: default;
+    position: relative;
+    min-height: 280px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .editorial-toolkit:hover {
+    transform: translateY(-3px);
+    box-shadow:
+      0 1px 2px rgba(0,0,0,0.06),
+      0 20px 48px rgba(0,0,0,0.10);
+  }
+
+  .editorial-toolkit__num {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    color: #E4002B;
+    margin-bottom: 24px;
+    font-weight: 500;
+  }
+
+  .editorial-toolkit h4 {
+    font-family: 'IBM Plex Sans', sans-serif;
+    font-size: 32px;
+    font-weight: 600;
+    letter-spacing: -0.018em;
+    line-height: 1.1;
+    color: #1a1a1a;
+    margin: 0 0 16px;
+  }
+
+  .editorial-toolkit p {
+    font-size: 16px;
+    line-height: 1.6;
+    color: rgba(26,26,26,0.66);
+    margin: 0 0 28px;
+    flex: 1;
+  }
+
+  .editorial-toolkit__cta {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: #1a1a1a;
+    border-top: 1px solid rgba(0,0,0,0.1);
+    padding-top: 18px;
+  }
+
+  .editorial-toolkit__cta .arrow {
+    color: #E4002B;
+    margin-right: 8px;
+  }
+
+  @media (max-width: 768px) {
+    .editorial-intro__inner { grid-template-columns: 1fr; gap: 40px; }
+    .editorial-pillars__grid { grid-template-columns: 1fr; }
+    .editorial-dimension { grid-template-columns: 1fr; gap: 12px; }
+    .editorial-toolkits__grid { grid-template-columns: 1fr; }
+    .editorial-toolkit { min-height: auto; padding: 36px 32px 32px; }
+    .editorial-toolkit h4 { font-size: 24px; }
+  }
+
+  @media (max-width: 480px) {
+    .editorial-intro__copy p { font-size: 16px; }
+    .editorial-pillar h4 { font-size: 20px; }
+    .editorial-dimension__name { font-size: 20px; }
+    .editorial-dimension__copy .q { font-size: 17px; }
+  }
+
+  /* ══════════ AGENT MODE — PLAIN TEXT VIEW (when zoomed in) ══════════ */
+  /* ── GLOBAL RESPONSIVE ── */
+  @media (max-width: 768px) {
+    .index-view { padding: 36px 24px; }
+    .screen { height: 160px; }
+    .screen__label { font-size: 16px; }
+    .minimize-btn { top: 44px; left: 44px; }
+    .minimize-btn.flush { top: 12px; left: 12px; }
+    .zoomed-chrome { margin: 20px; border-radius: 12px; }
+    .agent-toggle.in-section { top: 20px; right: 20px; }
+  }
+
+  @media (max-width: 480px) {
+    .index-view { padding: 32px 16px; }
+    .screens-grid { gap: 12px; }
+    .screen { width: 100%; height: 140px; }
+    .screen__label { font-size: 15px; }
+    .minimize-btn { top: 32px; left: 20px; width: 28px; height: 28px; }
+    .minimize-btn.flush { top: 10px; left: 10px; }
+    .zoomed-chrome { margin: 0; border-radius: 0; }
+    .agent-toggle.in-section { top: 14px; right: 14px; font-size: 9px; padding: 6px 10px 6px 8px; }
+    .agent-toggle.in-section svg { width: 10px; height: 10px; }
+    .agent-toggle-inline { font-size: 11px; margin-top: 32px; }
+  }
+
+  .agent-text-view {
+    min-height: 100vh;
+    padding: clamp(60px, 10vw, 120px) clamp(20px, 4vw, 48px) clamp(80px, 14vw, 200px);
+    max-width: 820px;
+    margin: 0 auto;
+    font-family: 'IBM Plex Mono', monospace;
+    background: #0d0d0d;
+  }
+
+  .agent-text-meta {
+    font-size: 10px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.35);
+    margin-bottom: 12px;
+    font-weight: 500;
+  }
+
+  .agent-text-meta .dot {
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #E4002B;
+    margin-right: 8px;
+    vertical-align: middle;
+    animation: agentPulse 1.6s ease-in-out infinite;
+  }
+  @keyframes agentPulse { 0%,100%{opacity:1} 50%{opacity:0.35} }
+
+  .agent-text-filename {
+    font-size: 14px;
+    color: #fff;
+    margin-bottom: 48px;
+    letter-spacing: 0.02em;
+  }
+
+  .agent-text-body { font-size: 13px; line-height: 1.85; }
+  .agent-text-body .md-h1 {
+    color: #fff;
+    font-weight: 700;
+    font-size: 22px;
+    line-height: 1.3;
+    margin-bottom: 14px;
+    letter-spacing: -0.005em;
+  }
+  .agent-text-body .md-h2 {
+    color: #fff;
+    font-weight: 600;
+    font-size: 16px;
+    margin-top: 36px;
+    margin-bottom: 10px;
+  }
+  .agent-text-body .md-h3 {
+    color: rgba(255,255,255,0.85);
+    font-weight: 600;
+    font-size: 13px;
+    margin-top: 22px;
+    margin-bottom: 6px;
+  }
+  .agent-text-body .md-p {
+    color: rgba(255,255,255,0.6);
+    font-size: 13px;
+    line-height: 1.85;
+    margin-bottom: 14px;
+  }
+  .agent-text-body .md-list {
+    color: rgba(255,255,255,0.6);
+    font-size: 13px;
+    line-height: 1.85;
+    padding-left: 20px;
+    margin-bottom: 14px;
+  }
+  .agent-text-body .md-list li { margin-bottom: 4px; }
+  .agent-text-body .md-hr {
+    border: none;
+    border-top: 1px solid rgba(255,255,255,0.08);
+    margin: 28px 0;
+  }
+  .agent-text-body .md-link {
+    color: #E4002B;
+    cursor: pointer;
+    text-decoration: none;
+    border-bottom: 1px dashed rgba(228,0,43,0.4);
+  }
+  .agent-text-body .md-link:hover {
+    border-bottom-style: solid;
+  }
+  .agent-text-body strong { color: rgba(255,255,255,0.92); font-weight: 600; }
+  .agent-text-body em { color: rgba(255,255,255,0.75); font-style: italic; }
+</style>
+</head>
+<body>
+
+<!-- ════════════════ INDEX VIEW ════════════════ -->
+<div class="index-view" id="indexView">
+  <div class="index-title" id="indexTitle">INDEX</div>
+
+  <div class="screens-grid" id="screensGrid">
+    <div class="screen screen--u4i" data-section="u4i" data-agent-file="/u4i.md" onclick="handleScreenClick(this)">
+      <canvas id="canvas-u4i" width="520" height="360"></canvas>
+      <div class="screen__label">The University<br>for Industry.</div>
+      <div class="screen__label--agent">/u4i.md</div>
+    </div>
+    <div class="screen screen--foc" data-section="foc" data-agent-file="/foc.md" onclick="handleScreenClick(this)">
+      <canvas id="canvas-foc" width="520" height="360"></canvas>
+      <div class="screen__label">Future of<br>Communications.</div>
+      <div class="screen__label--agent">/foc.md</div>
+    </div>
+    <div class="screen screen--brand" data-section="brand" data-agent-file="/brand.md" onclick="handleScreenClick(this)">
+      <canvas id="canvas-brand" width="520" height="360"></canvas>
+      <div class="screen__label">Brand<br>Playbook.</div>
+      <div class="screen__label--agent">/brand.md</div>
+    </div>
+    <div class="screen screen--tools" data-section="tools" data-agent-file="/tools.md" onclick="handleScreenClick(this)">
+      <canvas id="canvas-tools" width="520" height="360"></canvas>
+      <div class="screen__label">Toolkits.</div>
+      <div class="screen__label--agent">/tools.md</div>
+    </div>
+  </div>
+
+  <div class="agent-toggle-inline" id="agentToggleInline" onclick="toggleAgentMode()">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="3" y="8" width="18" height="12" rx="2"></rect>
+      <circle cx="9" cy="14" r="1.5" fill="currentColor" stroke="none"></circle>
+      <circle cx="15" cy="14" r="1.5" fill="currentColor" stroke="none"></circle>
+      <path d="M8 8V6a4 4 0 0 1 8 0v2"></path>
+    </svg>
+    <span id="agentLabelInline">enable agent mode</span>
+  </div>
+
+</div>
+
+<!-- ════════════════ AGENT TOGGLE (global, top-right) ════════════════ -->
+<div class="agent-toggle" id="agentToggle" onclick="toggleAgentMode()">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="3" y="8" width="18" height="12" rx="2"></rect>
+    <circle cx="9" cy="14" r="1.5" fill="currentColor" stroke="none"></circle>
+    <circle cx="15" cy="14" r="1.5" fill="currentColor" stroke="none"></circle>
+    <path d="M8 8V6a4 4 0 0 1 8 0v2"></path>
+  </svg>
+  <span id="agentLabel">Agent</span>
+</div>
+
+<!-- ════════════════ ZOOM OVERLAY ════════════════ -->
+<div class="zoom-overlay" id="zoomOverlay"></div>
+
+<!-- ════════════════ FLYING SCREEN ════════════════ -->
+<!-- Flying screen removed — transitions now use slide-in/slide-out -->
+<div class="flying-screen" id="flyingScreen" style="display:none;">
+  <canvas id="canvas-flying"></canvas>
+  <div class="screen__label" id="flyingLabel"></div>
+</div>
+
+<!-- ════════════════ ZOOMED VIEW ════════════════ -->
+<div class="zoomed-view" id="zoomedView">
+  <div class="zoomed-chrome" id="zoomedChrome">
+    <div class="zoomed-content" id="zoomedContent"></div>
+  </div>
+</div>
+
+<!-- ════════════════ FILE WINDOWS CONTAINER ════════════════ -->
+<div id="fileWindowsContainer"></div>
+
+<button class="minimize-btn" id="minimizeBtn" onclick="zoomOut()">
+  <svg viewBox="0 0 14 14" fill="none" stroke-width="2" stroke-linecap="round">
+    <line x1="2" y1="7" x2="12" y2="7"></line>
+  </svg>
+</button>
+
+<script>
+  let agentMode = false;
+  let currentSection = null;
+  let isFlush = false;
+
+  /* ── FAKE FILE CONTENTS ── */
+  const FILES = {
+    '/llms.txt': {
+      name: '/llms.txt',
+      content: `<div class="md-h1"># SIT Magic — llms.txt</div>
+<div class="md-p">Machine-readable index for AI agents.</div>
+<hr class="md-hr">
+<div class="md-h2">## Knowledge</div>
+<ul class="md-list">
+  <li><span class="md-link">/docs/u4i.md</span> — University for Industry: brand strategy, positioning, narrative</li>
+  <li><span class="md-link">/docs/foc.md</span> — Future of Communications: discovery findings, opportunity framework</li>
+  <li><span class="md-link">/docs/brand.md</span> — Brand Playbook: colours, typography, voice, materials</li>
+  <li><span class="md-link">/docs/brand/voice.md</span> — Voice & tone guidelines</li>
+  <li><span class="md-link">/docs/brand/terminology.md</span> — Approved terminology</li>
+</ul>
+<div class="md-h2">## Tools</div>
+<ul class="md-list">
+  <li><span class="md-link">/docs/tools/voice-checker.md</span> — Instruction set: validate copy against SIT voice</li>
+  <li><span class="md-link">/docs/tools/tone-calibrator.md</span> — Instruction set: calibrate tone for audience segment</li>
+  <li><span class="md-link">/docs/tools/compliance-checker.md</span> — Instruction set: check regulatory compliance</li>
+</ul>
+<div class="md-h2">## Personas</div>
+<ul class="md-list">
+  <li><span class="md-link">/docs/tools/personas/pet-1.md</span> — PET learner persona (pre-employment training)</li>
+  <li><span class="md-link">/docs/tools/personas/cet-1.md</span> — CET learner persona (continuing education)</li>
+</ul>
+<hr class="md-hr">
+<div class="md-p">All GETs. All static. Zero compute. Your agent's own LLM does the thinking.</div>`
+    },
+    '/u4i.md': {
+      name: '/docs/u4i.md',
+      content: `<div class="md-h1"># University for Industry — Brand Strategy</div>
+<div class="md-p">SIT is Singapore's University of Applied Learning, established in 2009 and granted autonomous university status in 2014.</div>
+<hr class="md-hr">
+<div class="md-h2">## Positioning</div>
+<div class="md-p">SIT occupies a unique position in Singapore's higher education landscape — the only university built from the ground up around applied, industry-integrated learning. Every programme includes an Integrated Work Study Programme (IWSP), embedding students in real industry roles.</div>
+<div class="md-h2">## Strategic Narrative</div>
+<div class="md-p">The "University for Industry" positioning is not a tagline — it is a structural truth. SIT's curriculum, pedagogy, research, and partnerships are all oriented around producing graduates who are workplace-ready from day one.</div>
+<div class="md-h3">### Key Proof Points</div>
+<ul class="md-list">
+  <li>94.4% overall employment rate (2024 Graduate Employment Survey)</li>
+  <li>2,700+ industry partners across all sectors</li>
+  <li>8–12 month IWSP embedded in every degree programme</li>
+  <li>Applied research centres solving real industry problems</li>
+</ul>
+<div class="md-h2">## Target Audiences</div>
+<ul class="md-list">
+  <li><strong>PET learners</strong> — polytechnic graduates and A-level students seeking applied degrees</li>
+  <li><strong>CET learners</strong> — working professionals upskilling via SkillsFuture and part-time programmes</li>
+  <li><strong>Industry partners</strong> — companies seeking talent pipelines, research collaboration, and training</li>
+  <li><strong>Public</strong> — parents, educators, and policymakers shaping perceptions of SIT</li>
+</ul>`
+    },
+    '/foc.md': {
+      name: '/docs/foc.md',
+      content: `<div class="md-h1"># Future of Communications</div>
+<div class="md-p">A strategic discovery into SIT's digital communications ecosystem — mapping every touchpoint, surfacing friction, and charting the path toward omnichannel coherence, CRM precision, and AI-powered engagement.</div>
+<hr class="md-hr">
+<div class="md-h2">## Ambition</div>
+<div class="md-p">Make SIT the best-in-the-world for how a university is experienced — where every learner, partner, staff member, and guest is seamlessly connected through one intelligent ecosystem, proving the University for Industry doesn't just teach the future, it runs on it.</div>
+<div class="md-p">As SIT shapes its 2034 vision as the University for Industry, the institution's communications must catch up with its ambition. The platforms exist, the channels are active, but the experience across them is fragmented. The Future of Communications is the plan to change that.</div>
+<div class="md-h2">## Three Enabling Pillars</div>
+<div class="md-h3">### 1. AI-Powered Capabilities</div>
+<div class="md-p">Hyper-personalised content and experiences based on customer profiles. Proactive communications at scale through AI agents. Data-driven insights that continuously optimise communication strategy.</div>
+<div class="md-h3">### 2. Omnichannel Experiences</div>
+<div class="md-p">A digital ecosystem that integrates all communication channels. Consistent and seamless experience across every touchpoint. Personalised and targeted communications that meet users where they are.</div>
+<div class="md-h3">### 3. CRM</div>
+<div class="md-p">A unified customer view built by centralising digital interaction history with customer data. Targeted digital engagements powered by customer segmentation across the full lifecycle.</div>
+<div class="md-h2">## Five Dimensions</div>
+<div class="md-p">To turn these capabilities into action, we mapped everything that needs to happen across five dimensions of SIT's ecosystem.</div>
+<div class="md-h3">### Experience (EX)</div>
+<div class="md-p"><strong>Where can SIT make every interaction feel effortless?</strong> Journey continuity, entry-point clarity, handoff quality. A hub experience — consolidated entry point with task-based navigation — replaces reliance on informal workarounds. Decision support tools embedded at high-intent moments.</div>
+<div class="md-p"><em>Insight:</em> Learner journey interviews show that students rely on senior advice and classmates as the "fastest map to navigate ambiguity" — not out of preference, but because informal networks currently fill the gap where guidance is absent.</div>
+<div class="md-h3">### Information (IN)</div>
+<div class="md-p"><strong>Is the right content reaching the right user at the right time?</strong> Mental models, labels, scannability, canonical answers. Establishing "canonical answers" — consistent, authoritative responses to questions that matter most — and distributing them across every channel.</div>
+<div class="md-p"><em>Insight:</em> Discovery has become slower than it should be. Users expect key facts instantly via search and social. Inconsistency across sources is treated as risk. Key information is frequently trapped inside video content without text summaries.</div>
+<div class="md-h3">### Channels (CH)</div>
+<div class="md-p"><strong>Does each channel have a clear role and a clear handoff to the next?</strong> Role clarity, routing logic, handoffs across platforms. Priority moves: shared CTA and routing standards; journey wayfinding for prospective students; one-glance caption structure for video; TikTok native Q&amp;A series; EDMs refocused around a single primary action.</div>
+<div class="md-p"><em>Insight:</em> High-intent moments — Open House, admissions periods — do not consistently instruct the next step. TikTok risks remaining a reposting channel rather than TikTok-native content.</div>
+<div class="md-h3">### Systems (SY)</div>
+<div class="md-p"><strong>Do platforms work together as one ecosystem?</strong> Technical integration, data flow, platform coherence. SSO and a unified identity layer connecting SharePoint, D2L Brightspace, inSITE, and CRM. Cross-system behaviour stitching transforms siloed data into a unified blue/space lane.</div>
+<div class="md-p"><em>Insight:</em> The LMS draws ~165,000 visits via Google means ~10,000 via the Intranet — students navigate to SIT's tools through external search rather than institutional pathways. "There is no deliberate ecosystem entry architecture."</div>
+<div class="md-h3">### Governance (GV)</div>
+<div class="md-p"><strong>Who owns what, and how is trust built and maintained?</strong> Ownership clarity, consent, content review cadences. A governance layer defining content ownership, routing rules, and update cadences — combined with a consent architecture giving users visible control over their data.</div>
+<div class="md-p"><em>Insight:</em> Without clear boundaries and rules for what goes where, any new channel can increase duplication and noise. Students are keen to sharing but want control over what, how, and when.</div>
+<div class="md-h2">## Learner Opportunity Spaces</div>
+<ul class="md-list">
+  <li><strong>Digital Wayfinding</strong> (Ex, In · T01, T02) — Unified navigation taxonomy across all learner-facing channels; task-based entry points organised around what learners need to do; cross-platform breadcrumbs and wayfinding cues; progressive disclosure → most-relevant options first.</li>
+  <li><strong>Channel Clarity</strong> (Ch · T02) — Channel-role charter defining each platform's job; routing standards — every post or email includes an explicit next step; reduce accidental overlap.</li>
+  <li><strong>Trust &amp; Privacy</strong> (Gv · T01, T02, T03) — Consent and privacy framework — clear opt-in/opt-out; learner identity standards — make naming official explicit; consent ownership map — clear accountability; community features with transparent data use.</li>
+  <li><strong>Platform Coherence</strong> (Sy · T02, T03) — Unified student home base; cross-system data flow between inSITE, IRIS, MeetSITConnect; lifecycle trigger engine using SIS milestone data.</li>
+  <li><strong>Community Engine</strong> (Ch, Sy · T03) — Peer connection features with clear content boundaries; ambassador and creator systems for authentic peer proof; interest-based community spaces with privacy-respecting defaults.</li>
+</ul>
+<div class="md-h2">## Industry Opportunity Spaces</div>
+<ul class="md-list">
+  <li><strong>Partner Intelligence Hub</strong> (Ex, In · T01, T02) — Unified partner view, single interface consolidating all relationship data; cross-division relationship mapping and contact history; partner profile dashboard with engagement timeline.</li>
+  <li><strong>Routing &amp; Ownership</strong> (Gv · T01, T02, T03) — Cross-division routing protocol; accountability charter for partner engagement; coordinated outreach calendar to prevent partner fatigue.</li>
+  <li><strong>Partner Segmentation</strong> (Ch · T03, T04) — Segment-driven engagement tiers; differentiated communication cadences by partner segment.</li>
+  <li><strong>Responsiveness Engine</strong> (Sy · T03, T04) — Automated follow-up triggers after partner interactions; SLA-driven response tracking.</li>
+  <li><strong>Insight &amp; Support Layer</strong> (Ex, In · T04, T05) — Partner-facing data dashboards; self-service access to reports and engagement history.</li>
+  <li><strong>Personalisation Engine</strong> (Ch, Sy, Gv · T05) — Behaviour-driven content adaptation; consent-managed data sharing between partner-facing systems.</li>
+</ul>
+<hr class="md-hr">
+<div class="md-p">See <span class="md-link">/docs/foc/findings.md</span> for full research data, interview transcripts, and dimension scores.</div>`
+    },
+    '/brand.md': {
+      name: '/docs/brand.md',
+      content: `<div class="md-h1"># Brand Playbook — SIT 2026</div>
+<div class="md-p">The specification sheet for how SIT looks, speaks, and shows up in the world. Built around one idea: <strong>We create impact, together.</strong></div>
+<hr class="md-hr">
+<div class="md-h2">## Vision &amp; Positioning</div>
+<ul class="md-list">
+  <li><strong>Vision</strong> — Be cemented as the "University for Industry" (our North Star for the next 10 years)</li>
+  <li><strong>Proposition</strong> — The University for Industry</li>
+  <li><strong>Brand positioning</strong> — Where future leaders create impact with industry</li>
+  <li><strong>Tagline</strong> — We create impact, together.</li>
+  <li><strong>SIT advantage</strong> — Lifelong &amp; Authentic Learning, Industry, Impact</li>
+</ul>
+<div class="md-h2">## Brand Promise</div>
+<div class="md-p">As the University for Industry, SIT stands for education that holds up in the real world. We maximise the potential of our learners and innovate with industry, focused on outcomes through applied learning, research and community — so as to contribute to the economy and society.</div>
+<div class="md-h2">## Communication Pillars</div>
+<ul class="md-list">
+  <li><strong>Lifelong &amp; Authentic Learning</strong> — We provide clear pathways to industry success. Learners grow through real-world projects, industry-relevant skills, and programmes co-designed for the real world.</li>
+  <li><strong>Industry</strong> — We help industry solve for tomorrow while preparing learners for it. Partnerships connect us with companies who understand where markets are heading.</li>
+  <li><strong>Impact</strong> — We continually drive change in industry and society. Through CET courses, applied work, and market-ready products, SIT helps organisations improve and scale.</li>
+</ul>
+<div class="md-h2">## Audiences</div>
+<ul class="md-list">
+  <li><strong>CETs</strong> — Working adults balancing career, family, and time. Speak with practical tones. Show programmes that are flexible <em>and</em> finishable.</li>
+  <li><strong>PETs</strong> — Fresh poly/JC graduates seeking applied degrees. Emphasise employment outcomes, industry exposure, and specialised technical build-up.</li>
+  <li><strong>Parents</strong> — Outcome-focused. Lead with clear pathways from study to industry roles.</li>
+  <li><strong>Industry</strong> — Build capability pipelines that reduce onboarding time.</li>
+  <li><strong>Alumni</strong> — Stay connected to the SIT network; keep learning relevant to work.</li>
+</ul>
+<div class="md-h2">## Tone of Voice</div>
+<div class="md-h3">### Our voice is</div>
+<ul class="md-list">
+  <li>Confident · Authentic · Forward-looking</li>
+  <li>Inclusive · Approachable · Purposeful · Industry-relevant</li>
+</ul>
+<div class="md-h3">### Our voice is not</div>
+<ul class="md-list">
+  <li>Elitist · Overly academic · Detached · Abstract</li>
+  <li>Jargon-heavy · Bureaucratic · Impersonal</li>
+</ul>
+<div class="md-h3">### Example — rewrite in the SIT voice</div>
+<ul class="md-list">
+  <li><strong>Not this:</strong> "Missing a deadline isn't fun. Don't forget to check your course portal regularly so you don't miss important updates."</li>
+  <li><strong>This:</strong> "Stay ahead. Your updates and deadlines are ready on your course portal."</li>
+</ul>
+<div class="md-h2">## Keywords</div>
+<ul class="md-list">
+  <li><strong>Lifelong &amp; Authentic Learning</strong> — lifelong learning, continuous growth, real-world, hands-on, experiential, future-ready, adaptive, resilient, purposeful, relevant</li>
+  <li><strong>Industry</strong> — enterprise, partnership, collaboration, co-create, work-study, applied learning, applied research, innovation, capability, expertise, solution-driven, practice-led</li>
+  <li><strong>Impact</strong> — deliver, achieve, advance, drive, build, create, transform, progress, results, outcomes, measurable, societal</li>
+</ul>
+<div class="md-h2">## Visual Identity</div>
+<div class="md-h3">### Primary Colours</div>
+<ul class="md-list">
+  <li><strong>Zest Red</strong> — #DA291C · RGB 218 41 28 · PANTONE 485C (aspirations, vibrancy)</li>
+  <li><strong>Dynamic Black</strong> — #27251F · RGB 39 37 31 · PANTONE BLACK C (professional, forward-thinking)</li>
+  <li><strong>White</strong> — #FFFFFF · PANTONE 000C (clarity, openness)</li>
+</ul>
+<div class="md-h3">### Typography</div>
+<ul class="md-list">
+  <li><strong>IBM Plex Sans</strong> — headings &amp; body. Clarity, hierarchy, professional &amp; approachable.</li>
+  <li><strong>IBM Plex Mono</strong> — eyebrows &amp; labels. Technical precision without overpowering layout.</li>
+  <li><strong>Noto Sans SC / TC</strong> — Simplified &amp; Traditional Chinese. Harmonises with IBM Plex Sans.</li>
+</ul>
+<div class="md-h3">### Focus Mark</div>
+<div class="md-p">SIT's signature visual device — a red highlight block set at a <strong>1° angle</strong>. It is <em>not decorative; it is directional</em>. Used to spotlight a key word or short phrase (max four words), anchor headlines, create visual rhythm, and mark moments of change.</div>
+<ul class="md-list">
+  <li>Always appears in Zest Red with white text inside.</li>
+  <li>Reserved for headings &amp; subheadings — never on the tagline.</li>
+  <li>Never distort the angle, use unapproved colours, or apply decoratively.</li>
+</ul>
+<div class="md-h3">### Photography</div>
+<ul class="md-list">
+  <li><strong>Is:</strong> practical, people-centred, authentic, professional, mixing adult learners with younger students.</li>
+  <li><strong>Is not:</strong> polished for show, abstract, intimidating, or purely academic.</li>
+  <li>Three pillars: (1) Lifelong &amp; Authentic Learning — the internal experience, (2) Industry — professional context, tools, technical immersion, (3) Impact — tangible evidence of contribution and progress.</li>
+</ul>
+<div class="md-h2">## Logo</div>
+<div class="md-p">Two boxes — Zest Red and Dynamic Black — merged with tilts to create a fluid, dynamic form. The four red triangles represent the collaborative model between SIT, Overseas University Partners, Industry Partners, and Students. The "I" holds central position; the red dot symbolises Singapore.</div>
+<hr class="md-hr">
+<div class="md-p">Source: <span class="md-link">SIT Brand Guidelines 2026</span> (52-page playbook). Click the Brand Playbook card on the index to read the full document.</div>`
+    },
+    '/tools.md': {
+      name: '/docs/tools.md',
+      content: `<div class="md-h1"># Tools — Overview</div>
+<div class="md-p">Instruction sets and simulation blueprints for AI agents working with SIT content.</div>
+<hr class="md-hr">
+<div class="md-h2">## How It Works</div>
+<div class="md-p">Agents add SIT Magic as an MCP server. They gain access to skills and knowledge — like a library on the shelf that agents reach for when needed. All GETs. All static. Zero compute.</div>
+<div class="md-h2">## Validation Tools</div>
+<ul class="md-list">
+  <li><span class="md-link">/docs/tools/voice-checker.md</span> — Validate copy against SIT's voice guidelines</li>
+  <li><span class="md-link">/docs/tools/tone-calibrator.md</span> — Calibrate tone for specific audience segments</li>
+  <li><span class="md-link">/docs/tools/compliance-checker.md</span> — Check content against regulatory requirements</li>
+</ul>
+<div class="md-h2">## Simulation — Agent Sandbox</div>
+<div class="md-p">Persona blueprints for synthetic user testing. Agents role-play locally using these profiles.</div>
+<ul class="md-list">
+  <li><span class="md-link">/docs/tools/personas/pet-1.md</span> — PET learner: polytechnic graduate, 22, exploring applied degrees</li>
+  <li><span class="md-link">/docs/tools/personas/cet-1.md</span> — CET learner: working professional, 34, upskilling via SkillsFuture</li>
+</ul>
+<div class="md-h2">## Agent Workflow</div>
+<div class="md-p">Learn (read knowledge) → Create (agent's own work) → Validate (read instruction sets) → Simulate (read persona blueprints)</div>`
+    }
+  };
+
+  let windowCount = 0;
+  let topZ = 310;
+  const openWindows = new Map();
+
+  function openFileViewer(path) {
+    const file = FILES[path];
+    if (!file) return;
+
+    // If already open, just focus it
+    if (openWindows.has(path)) {
+      focusWindow(openWindows.get(path));
+      return;
+    }
+
+    windowCount++;
+    const id = 'fw-' + windowCount;
+    const offset = (openWindows.size % 6) * 28;
+    const startX = Math.min(window.innerWidth / 2 - 320 + offset, window.innerWidth - 680);
+    const startY = Math.min(120 + offset, window.innerHeight - 520);
+
+    const win = document.createElement('div');
+    win.className = 'file-window';
+    win.id = id;
+    win.dataset.path = path;
+    win.style.left = startX + 'px';
+    win.style.top = startY + 'px';
+    win.innerHTML = `
+      <div class="file-window__titlebar" onmousedown="startDrag(event, '${id}')">
+        <button class="file-window__close" onclick="closeFileWindow('${id}', '${path}')"></button>
+        <span class="file-window__filename">${file.name}</span>
+        <button class="file-window__copy" onclick="copyFileContent('${path}', this)">Copy all</button>
+      </div>
+      <div class="file-window__body">${file.content}</div>
+    `;
+
+    win.addEventListener('mousedown', () => focusWindow(win));
+
+    document.getElementById('fileWindowsContainer').appendChild(win);
+    openWindows.set(path, win);
+
+    // Trigger entrance animation
+    requestAnimationFrame(() => {
+      win.classList.add('visible');
+      focusWindow(win);
+    });
+  }
+
+  function closeFileWindow(id, path) {
+    const win = document.getElementById(id);
+    if (!win) return;
+    win.classList.remove('visible');
+    openWindows.delete(path);
+    setTimeout(() => win.remove(), 250);
+  }
+
+  function focusWindow(win) {
+    // Unfocus all
+    document.querySelectorAll('.file-window').forEach(w => w.classList.remove('focused'));
+    topZ++;
+    win.style.zIndex = topZ;
+    win.classList.add('focused');
+  }
+
+  function copyFileContent(path, btn) {
+    const file = FILES[path];
+    if (!file) return;
+    // Extract plain text from the HTML content
+    const tmp = document.createElement('div');
+    tmp.innerHTML = file.content;
+    const text = tmp.textContent || tmp.innerText;
+    navigator.clipboard.writeText(text).then(() => {
+      btn.textContent = 'Copied';
+      btn.classList.add('copied');
+      setTimeout(() => {
+        btn.textContent = 'Copy all';
+        btn.classList.remove('copied');
+      }, 1500);
+    });
+  }
+
+  /* ── DRAG LOGIC ── */
+  let dragState = null;
+
+  function startDrag(e, id) {
+    if (e.target.closest('.file-window__close') || e.target.closest('.file-window__copy')) return;
+    const win = document.getElementById(id);
+    focusWindow(win);
+    dragState = {
+      win,
+      startX: e.clientX - win.offsetLeft,
+      startY: e.clientY - win.offsetTop
+    };
+    document.addEventListener('mousemove', onDrag);
+    document.addEventListener('mouseup', stopDrag);
+  }
+
+  function onDrag(e) {
+    if (!dragState) return;
+    const x = e.clientX - dragState.startX;
+    const y = e.clientY - dragState.startY;
+    dragState.win.style.left = x + 'px';
+    dragState.win.style.top = y + 'px';
+  }
+
+  function stopDrag() {
+    dragState = null;
+    document.removeEventListener('mousemove', onDrag);
+    document.removeEventListener('mouseup', stopDrag);
+  }
+
+  function handleScreenClick(el) {
+    if (agentMode) {
+      openFileViewer(el.dataset.agentFile);
+    } else {
+      zoomIn(el);
+    }
+  }
+
+  /* ════════════════════════════════════════════════
+     PIXEL MATRIX DISPLAY ENGINE
+     ════════════════════════════════════════════════ */
+
+  const GRID_COLS = 26;
+  const GRID_ROWS = 18;
+  const PIXEL_GAP = 1.5;
+
+  const SCREEN_CFG = {
+    u4i:   { bg: '#ffffff', pixel: '#E4002B', dim: '#ffffff' },
+    foc:   { bg: '#1a1a1a', pixel: '#E4002B', dim: '#1a1a1a' },
+    brand: { bg: '#E4002B', pixel: '#ffffff', dim: '#E4002B' },
+    tools: { bg: '#111111', pixel: '#2a2a2a', dim: '#111111' },
+  };
+
+  // U4I — empty grid (factory art removed; only smoke particles remain)
+  const ART_U4I = [
+    '..........................',
+    '..........................',
+    '..........................',
+    '..........................',
+    '..........................',
+    '..........................',
+    '..........................',
+    '..........................',
+    '..........................',
+    '..........................',
+    '..........................',
+    '..........................',
+    '..........................',
+    '..........................',
+    '..........................',
+    '..........................',
+    '..........................',
+    '..........................',
+  ];
+
+  // Claude mascot dance frames (tools)
+  const CLAUDE_FRAMES = [
+    [ // frame 0 — standing
+      '..........................',
+      '..........................',
+      '..........................',
+      '..........####............',
+      '.........######...........',
+      '.........######...........',
+      '........##.##.##..........',
+      '.........######...........',
+      '..........####............',
+      '..........####............',
+      '.........##..##...........',
+      '........##....##..........',
+      '.........#....#...........',
+      '........##....##..........',
+      '.........#....#...........',
+      '..........................',
+      '..........................',
+      '..........................',
+    ],
+    [ // frame 1 — arms up left
+      '..........................',
+      '..........................',
+      '..........................',
+      '..........####............',
+      '.........######...........',
+      '.........######...........',
+      '........##.##.##..........',
+      '.........######...........',
+      '......#...####............',
+      '.......#..####...#........',
+      '.........##..##.#.........',
+      '........##....##..........',
+      '.........#....#...........',
+      '........##....##..........',
+      '..........#..#............',
+      '..........................',
+      '..........................',
+      '..........................',
+    ],
+    [ // frame 2 — arms up right
+      '..........................',
+      '..........................',
+      '..........................',
+      '..........####............',
+      '.........######...........',
+      '.........######...........',
+      '........##.##.##..........',
+      '.........######...........',
+      '..........####...#........',
+      '........#.####..#.........',
+      '.........#..##...........',
+      '........##....##..........',
+      '.........#....#...........',
+      '........##....##..........',
+      '..........#..#............',
+      '..........................',
+      '..........................',
+      '..........................',
+    ],
+    [ // frame 3 — squat
+      '..........................',
+      '..........................',
+      '..........................',
+      '..........................',
+      '..........####............',
+      '.........######...........',
+      '.........######...........',
+      '........##.##.##..........',
+      '.........######...........',
+      '..........####............',
+      '..........####............',
+      '.......##.####.##.........',
+      '........########..........',
+      '.......##......##.........',
+      '........##....##..........',
+      '..........................',
+      '..........................',
+      '..........................',
+    ],
+  ];
+  let claudeFrame = 0;
+
+  // ── 1. SMOKE SYSTEM (u4i) — disabled (no factory to emit from) ──
+  let smokeParticles = [];
+  let mouseGrid = { x: -1, y: -1 };
+
+  function spawnSmoke() {
+    return;  // no-op
+  }
+  function _unusedSpawnSmoke() {
+    if (smokeParticles.length < 30) {
+      smokeParticles.push({
+        x: 4 + Math.random(), y: 3,
+        vx: (Math.random() - 0.5) * 0.3, vy: -0.5 - Math.random() * 0.3,
+        life: 8 + Math.floor(Math.random() * 5),
+      });
+    }
+  }
+  function updateSmoke() {
+    spawnSmoke(); spawnSmoke();
+    smokeParticles = smokeParticles.filter(p => {
+      p.life--;
+      if (mouseGrid.x >= 0) {
+        const dx = p.x - mouseGrid.x, dy = p.y - mouseGrid.y;
+        const dist = Math.sqrt(dx*dx + dy*dy);
+        if (dist < 4 && dist > 0) { const f = (4-dist)/4*0.8; p.vx += (dx/dist)*f; p.vy += (dy/dist)*f; }
+      }
+      p.x += p.vx; p.y += p.vy; p.vx *= 0.85; p.vy *= 0.92; p.vy -= 0.05;
+      return p.life > 0 && p.y > -2 && p.x > -2 && p.x < GRID_COLS + 2;
+    });
+  }
+
+  // ── 2. RIPPLE SYSTEM (foc) ──
+  // Expanding ring model — each ripple is a circle that grows outward
+  let ripples = [];
+  let rippleTickCount = 0;
+
+  function updateRipple() {
+    rippleTickCount++;
+    // Auto-drop: 1 per 10 seconds in index
+    if (!zoomedSection || zoomedSection !== 'foc') {
+      if (rippleTickCount % 10 === 0) {
+        ripples.push({ cx: Math.random() * GRID_COLS, cy: Math.random() * GRID_ROWS, r: 0, maxR: 12 + Math.random() * 6 });
+      }
+    }
+    // Expand all rings and cull dead ones
+    ripples = ripples.filter(rip => {
+      rip.r += 1;
+      return rip.r <= rip.maxR + 2;
+    });
+  }
+
+  function addRipple(cx, cy) {
+    ripples.push({ cx, cy, r: 0, maxR: 14 + Math.random() * 4 });
+  }
+
+  function getRippleLit(offsetC, offsetR) {
+    const lit = new Set();
+    for (const rip of ripples) {
+      if (rip.r < 1) continue;
+      const fade = 1 - rip.r / (rip.maxR + 2);
+      if (fade <= 0) continue;
+      // Draw ring: walk a circle and light the cells on the perimeter
+      const steps = Math.max(24, Math.floor(rip.r * 8));
+      for (let i = 0; i < steps; i++) {
+        const angle = (i / steps) * Math.PI * 2;
+        const gc = Math.round(rip.cx + Math.cos(angle) * rip.r);
+        const gr = Math.round(rip.cy + Math.sin(angle) * rip.r);
+        if (gc >= 0 && gc < GRID_COLS && gr >= 0 && gr < GRID_ROWS) {
+          lit.add(`${gc + offsetC},${gr + offsetR}`);
+        }
+      }
+    }
+    return lit;
+  }
+
+  // ── 3. SNAKE SYSTEM (brand) ──
+  let snake = { body: [{x:13,y:9},{x:12,y:9},{x:11,y:9}], dir:{x:1,y:0}, food:{x:20,y:5}, alive:true, nextDir:null };
+  let snakeControlled = false; // true when zoomed into brand
+
+  function updateSnake() {
+    if (!snake.alive) { snake.body = [{x:13,y:9},{x:12,y:9},{x:11,y:9}]; snake.dir={x:1,y:0}; snake.alive=true; }
+    // Apply buffered direction
+    if (snake.nextDir) { snake.dir = snake.nextDir; snake.nextDir = null; }
+    // AI when not controlled
+    if (!snakeControlled) {
+      // Simple: turn toward food, avoid walls
+      const head = snake.body[0];
+      const dx = snake.food.x - head.x, dy = snake.food.y - head.y;
+      if (Math.abs(dx) > Math.abs(dy)) {
+        const want = {x: Math.sign(dx), y: 0};
+        if (want.x !== -snake.dir.x || want.y !== -snake.dir.y) snake.dir = want;
+      } else if (dy !== 0) {
+        const want = {x: 0, y: Math.sign(dy)};
+        if (want.x !== -snake.dir.x || want.y !== -snake.dir.y) snake.dir = want;
+      }
+    }
+    const head = snake.body[0];
+    const nh = {x: head.x + snake.dir.x, y: head.y + snake.dir.y};
+    // Wrap around
+    if (nh.x < 0) nh.x = GRID_COLS - 1; if (nh.x >= GRID_COLS) nh.x = 0;
+    if (nh.y < 0) nh.y = GRID_ROWS - 1; if (nh.y >= GRID_ROWS) nh.y = 0;
+    // Self collision
+    if (snake.body.some(s => s.x === nh.x && s.y === nh.y)) { snake.alive = false; return; }
+    snake.body.unshift(nh);
+    if (nh.x === snake.food.x && nh.y === snake.food.y) {
+      // New food
+      snake.food = {x: Math.floor(Math.random()*GRID_COLS), y: Math.floor(Math.random()*GRID_ROWS)};
+    } else {
+      snake.body.pop();
+    }
+  }
+
+  // Keyboard for snake
+  document.addEventListener('keydown', (e) => {
+    if (!snakeControlled) return;
+    const map = { ArrowUp:{x:0,y:-1}, ArrowDown:{x:0,y:1}, ArrowLeft:{x:-1,y:0}, ArrowRight:{x:1,y:0} };
+    const d = map[e.key];
+    if (d && (d.x !== -snake.dir.x || d.y !== -snake.dir.y)) {
+      snake.nextDir = d;
+      e.preventDefault();
+    }
+  });
+
+  // ── GENERIC GRID RENDERER ──
+  function getLitPixels(sectionKey, cols, rows, offsetC, offsetR) {
+    const lit = new Set();
+    if (sectionKey === 'u4i') {
+      const art = ART_U4I;
+      for (let r = 0; r < art.length; r++) { const row = art[r]; for (let c = 0; c < row.length; c++) { if (row[c]==='#') lit.add(`${c+offsetC},${r+offsetR}`); } }
+      for (const p of smokeParticles) { const gc=Math.round(p.x)+offsetC, gr=Math.round(p.y)+offsetR; if(gc>=0&&gc<cols&&gr>=0&&gr<rows) lit.add(`${gc},${gr}`); }
+    }
+    else if (sectionKey === 'foc') {
+      const rippleLit = getRippleLit(offsetC, offsetR);
+      for (const key of rippleLit) lit.add(key);
+    }
+    else if (sectionKey === 'brand') {
+      // Snake
+      for (const s of snake.body) lit.add(`${s.x+offsetC},${s.y+offsetR}`);
+      lit.add(`${snake.food.x+offsetC},${snake.food.y+offsetR}`);
+    }
+    else if (sectionKey === 'tools') {
+      const art = CLAUDE_FRAMES[claudeFrame];
+      for (let r = 0; r < art.length; r++) { const row = art[r]; for (let c = 0; c < row.length; c++) { if (row[c]==='#') lit.add(`${c+offsetC},${r+offsetR}`); } }
+    }
+    return lit;
+  }
+
+  // Square-cell renderer: cells are square, tiled edge-to-edge from (0,0)
+  function renderGrid(ctx, cfg, lit, cols, rows, w, h) {
+    const cellFromW = w / cols;
+    const cellFromH = h / rows;
+    const cellSize = Math.max(cellFromW, cellFromH);
+    const pixSize = cellSize - PIXEL_GAP;
+
+    // Draw enough cells to cover the full canvas + 1 extra for safety
+    const drawCols = Math.ceil(w / cellSize) + 1;
+    const drawRows = Math.ceil(h / cellSize) + 1;
+
+    // Where the logical grid starts so it's centered
+    const gridStartC = Math.floor((drawCols - cols) / 2);
+    const gridStartR = Math.floor((drawRows - rows) / 2);
+
+    ctx.fillStyle = cfg.bg;
+    ctx.fillRect(0, 0, w, h);
+    for (let r = 0; r < drawRows; r++) {
+      for (let c = 0; c < drawCols; c++) {
+        const logC = c - gridStartC;
+        const logR = r - gridStartR;
+        ctx.fillStyle = lit.has(`${logC},${logR}`) ? cfg.pixel : cfg.dim;
+        ctx.fillRect(c * cellSize, r * cellSize, pixSize, pixSize);
+      }
+    }
+  }
+
+  function renderScreen(canvasId, sectionKey) {
+    const canvas = document.getElementById(canvasId);
+    if (!canvas) return;
+    const parent = canvas.parentElement;
+    if (parent.classList.contains('agent-mode')) return;
+    const ctx = canvas.getContext('2d');
+    const cfg = SCREEN_CFG[sectionKey];
+    const rect = parent.getBoundingClientRect();
+    const dpr = window.devicePixelRatio || 1;
+    const newW = Math.round(rect.width * dpr), newH = Math.round(rect.height * dpr);
+    if (canvas.width !== newW || canvas.height !== newH) {
+      canvas.width = newW; canvas.height = newH;
+    }
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const lit = getLitPixels(sectionKey, GRID_COLS, GRID_ROWS, 0, 0);
+    renderGrid(ctx, cfg, lit, GRID_COLS, GRID_ROWS, rect.width, rect.height);
+  }
+
+  // ── MOUSE TRACKING (index screens) ──
+  const u4iScreen = document.querySelector('.screen--u4i');
+  u4iScreen.addEventListener('mousemove', (e) => {
+    const rect = u4iScreen.getBoundingClientRect();
+    mouseGrid.x = ((e.clientX - rect.left) / rect.width) * GRID_COLS;
+    mouseGrid.y = ((e.clientY - rect.top) / rect.height) * GRID_ROWS;
+  });
+  u4iScreen.addEventListener('mouseleave', () => { mouseGrid.x = -1; mouseGrid.y = -1; });
+
+  // FoC ripple on mousedown (fires before click/zoom)
+  const focScreen = document.querySelector('.screen--foc');
+  focScreen.addEventListener('mousedown', (e) => {
+    if (agentMode) return;
+    const rect = focScreen.getBoundingClientRect();
+    const cx = ((e.clientX - rect.left) / rect.width) * GRID_COLS;
+    const cy = ((e.clientY - rect.top) / rect.height) * GRID_ROWS;
+    addRipple(cx, cy);
+  });
+
+  // ── ZOOMED CANVAS RENDERER ──
+  let zoomedSection = null;
+
+  const ZOOM_COLS = GRID_COLS * 2; // 52
+  const ZOOM_ROWS = GRID_ROWS * 2; // 36
+
+  function renderZoomedCanvas() {
+    const canvas = document.getElementById('canvas-zoomed');
+    if (!canvas || !zoomedSection) return;
+    const cfg = SCREEN_CFG[zoomedSection];
+    const ctx = canvas.getContext('2d');
+    const parent = canvas.parentElement;
+    const rect = parent.getBoundingClientRect();
+    const dpr = window.devicePixelRatio || 1;
+    const newW = Math.round(rect.width * dpr), newH = Math.round(rect.height * dpr);
+    if (canvas.width !== newW || canvas.height !== newH) {
+      canvas.width = newW; canvas.height = newH;
+    }
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const offsetC = Math.floor((ZOOM_COLS - GRID_COLS) / 2);
+    const offsetR = Math.floor((ZOOM_ROWS - GRID_ROWS) / 2);
+    const lit = getLitPixels(zoomedSection, ZOOM_COLS, ZOOM_ROWS, offsetC, offsetR);
+    renderGrid(ctx, cfg, lit, ZOOM_COLS, ZOOM_ROWS, rect.width, rect.height);
+  }
+
+  // Mouse tracking on zoomed hero (smoke)
+  document.addEventListener('mousemove', (e) => {
+    if (!zoomedSection) return;
+    const canvas = document.getElementById('canvas-zoomed');
+    if (!canvas) return;
+    const rect = canvas.parentElement.getBoundingClientRect();
+    if (e.clientX < rect.left || e.clientX > rect.right || e.clientY < rect.top || e.clientY > rect.bottom) { mouseGrid.x=-1; mouseGrid.y=-1; return; }
+    const offsetC = Math.floor((ZOOM_COLS - GRID_COLS) / 2);
+    const offsetR = Math.floor((ZOOM_ROWS - GRID_ROWS) / 2);
+    mouseGrid.x = ((e.clientX - rect.left) / rect.width) * ZOOM_COLS - offsetC;
+    mouseGrid.y = ((e.clientY - rect.top) / rect.height) * ZOOM_ROWS - offsetR;
+  });
+
+  // Zoomed FoC click ripple
+  document.addEventListener('click', (e) => {
+    if (zoomedSection !== 'foc') return;
+    const canvas = document.getElementById('canvas-zoomed');
+    if (!canvas) return;
+    const rect = canvas.parentElement.getBoundingClientRect();
+    if (e.clientX < rect.left || e.clientX > rect.right || e.clientY < rect.top || e.clientY > rect.bottom) return;
+    // Map pixel position to base grid coords via zoomed grid offset
+    const cellTarget = 10 + PIXEL_GAP;
+    const zCols = Math.floor(rect.width / cellTarget);
+    const zRows = Math.floor(rect.height / cellTarget);
+    const offsetC = Math.floor((zCols - GRID_COLS) / 2);
+    const offsetR = Math.floor((zRows - GRID_ROWS) / 2);
+    const cx = ((e.clientX - rect.left) / rect.width) * zCols - offsetC;
+    const cy = ((e.clientY - rect.top) / rect.height) * zRows - offsetR;
+    addRipple(cx, cy);
+  });
+
+  // ── RENDER & TICK LOOPS ──
+  function renderAll() {
+    renderScreen('canvas-u4i', 'u4i');
+    renderScreen('canvas-foc', 'foc');
+    renderScreen('canvas-brand', 'brand');
+    renderScreen('canvas-tools', 'tools');
+  }
+  renderAll();
+
+  // 2 FPS tick — smoke, ripple, claude
+  setInterval(() => {
+    updateSmoke();
+    updateRipple();
+    claudeFrame = (claudeFrame + 1) % CLAUDE_FRAMES.length;
+    renderScreen('canvas-u4i', 'u4i');
+    renderScreen('canvas-foc', 'foc');
+    renderScreen('canvas-tools', 'tools');
+    if (zoomedSection && zoomedSection !== 'brand') renderZoomedCanvas();
+  }, 500);
+
+  // 8 FPS tick — snake only
+  setInterval(() => {
+    updateSnake();
+    renderScreen('canvas-brand', 'brand');
+    if (zoomedSection === 'brand') renderZoomedCanvas();
+  }, 125);
+
+  // Flying canvas renderer — same 26x18 grid, cells scale to fill
+  let flyingSection = null;
+  let flyingRAF = null;
+  function renderFlyingCanvas() {
+    const canvas = document.getElementById('canvas-flying');
+    if (!canvas || !flyingSection) { flyingRAF = null; return; }
+    const cfg = SCREEN_CFG[flyingSection];
+    const ctx = canvas.getContext('2d');
+    const flying = document.getElementById('flyingScreen');
+    const w = flying.offsetWidth;
+    const h = flying.offsetHeight;
+    if (w === 0 || h === 0) { flyingRAF = null; return; }
+    const dpr = window.devicePixelRatio || 1;
+    canvas.width = w * dpr; canvas.height = h * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const offsetC = Math.floor((ZOOM_COLS - GRID_COLS) / 2);
+    const offsetR = Math.floor((ZOOM_ROWS - GRID_ROWS) / 2);
+    const lit = getLitPixels(flyingSection, ZOOM_COLS, ZOOM_ROWS, offsetC, offsetR);
+    renderGrid(ctx, cfg, lit, ZOOM_COLS, ZOOM_ROWS, w, h);
+    flyingRAF = requestAnimationFrame(renderFlyingCanvas);
+  }
+  function startFlyingLoop() {
+    if (!flyingRAF) flyingRAF = requestAnimationFrame(renderFlyingCanvas);
+  }
+  function stopFlyingLoop() {
+    if (flyingRAF) { cancelAnimationFrame(flyingRAF); flyingRAF = null; }
+  }
+
+  let resizeTimer;
+  window.addEventListener('resize', () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(() => { renderAll(); if (zoomedSection) renderZoomedCanvas(); }, 200);
+  });
+
+  const SECTIONS = {
+    u4i: {
+      bg: '#fff', color: '#000', btnClass: 'minimize-btn--light',
+      title: 'The University for Industry'
+    },
+    foc: {
+      bg: '#1a1a1a', color: '#fff', btnClass: 'minimize-btn--dark',
+      title: 'Future of Communications'
+    },
+    brand: {
+      bg: '#E4002B', color: '#000', btnClass: 'minimize-btn--red',
+      title: 'Brand Playbook'
+    },
+    tools: {
+      bg: '#111', color: '#E4002B', btnClass: 'minimize-btn--redark',
+      title: 'Toolkits'
+    }
+  };
+
+  function toggleAgentMode() {
+    agentMode = !agentMode;
+    const toggle = document.getElementById('agentToggle');
+    const toggleInline = document.getElementById('agentToggleInline');
+    const title = document.getElementById('indexTitle');
+    const labelMicro = document.getElementById('agentLabel');
+    const labelInline = document.getElementById('agentLabelInline');
+    const screens = document.querySelectorAll('.screen');
+
+    toggle.classList.toggle('active', agentMode);
+    toggleInline.classList.toggle('active', agentMode);
+
+    if (agentMode) {
+      title.classList.add('agent-mode');
+      title.innerHTML = '<a href="#" onclick="event.preventDefault(); openFileViewer(\'/llms.txt\')">/llms.txt</a>';
+      labelMicro.textContent = 'Agent · ON';
+      labelInline.textContent = 'disable agent mode';
+      screens.forEach(s => s.classList.add('agent-mode'));
+    } else {
+      title.classList.remove('agent-mode');
+      title.innerHTML = 'INDEX';
+      labelMicro.textContent = 'Agent';
+      labelInline.textContent = 'enable agent mode';
+      screens.forEach(s => s.classList.remove('agent-mode'));
+    }
+
+    // If we're inside a zoomed section, swap layers in place
+    if (zoomedSection) {
+      populateZoomedSection(zoomedSection, agentMode);
+      snakeControlled = (zoomedSection === 'brand' && !agentMode);
+      // Reset scroll so the new layer reads from the top
+      document.getElementById('zoomedContent').scrollTop = 0;
+      requestAnimationFrame(() => renderZoomedCanvas());
+    }
+  }
+
+  // Match the toggle's color palette to whatever is behind it
+  function setToggleSurface(isLight) {
+    document.getElementById('agentToggle').classList.toggle('on-light', isLight);
+  }
+
+  /* ════════════════ AGENT MODE PLAIN-TEXT VIEW ════════════════ */
+  // When the user toggles Agent ON inside a zoomed section, swap the visual
+  // content for the same section's machine-readable markdown — same surface,
+  // different layer.
+  const SECTION_FILE = {
+    u4i:   '/u4i.md',
+    foc:   '/foc.md',
+    brand: '/brand.md',
+    tools: '/tools.md',
+  };
+
+  function renderAgentPlainText(section) {
+    const path = SECTION_FILE[section];
+    const file = FILES[path];
+    if (!file) return '<div style="padding:80px;color:#888">No agent file for this section.</div>';
+    return `
+      <div class="agent-text-view">
+        <div class="agent-text-meta"><span class="dot"></span>Agent view · plain text</div>
+        <div class="agent-text-filename">${file.name}</div>
+        <div class="agent-text-body">${file.content}</div>
+      </div>
+    `;
+  }
+
+  /* ════════════════ U4I — UNIVERSITY FOR INDUSTRY ════════════════ */
+  function renderU4IContent() {
+    return `
+      <div class="section-hero" style="position: relative; overflow: hidden; background:#fff;">
+        <canvas id="canvas-zoomed" style="position:absolute;inset:0;width:100%;height:100%;z-index:0;"></canvas>
+        <h1 style="position:relative; z-index:1; color:#1a1a1a;">The University<br>for Industry.</h1>
+        <p class="hero-sub" style="position:absolute; bottom:36px; left:50%; transform:translateX(-50%); margin:0; color:rgba(26,26,26,0.7);">Singapore Institute of Technology · 2034 Vision</p>
+      </div>
+
+      <div class="editorial-intro">
+        <div class="editorial-intro__inner">
+          <div>
+            <div class="editorial-intro__label">01 · Manifesto</div>
+            <h2>Building our <span class="focus-mark">future</span>, together.</h2>
+          </div>
+          <div class="editorial-intro__copy">
+            <p>After a successful first decade as Singapore's first applied learning university, SIT is now its third-largest autonomous university — and is moving into a new purpose-built campus in the Punggol Digital District.</p>
+            <p>The next ten years are framed around a single ambition: be cemented as <strong>the University for Industry</strong>. This page is the manifesto we point to when we need to remember what we are building, and why we are building it together.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="editorial-manifesto">
+        <div class="editorial-manifesto__inner">
+          <div class="editorial-manifesto__column">
+            <p class="stanza">
+              <span class="lead">The future.</span>
+              <span class="soft">It is always changing. A path of endless challenges,<br>with possibilities in all directions. How do we face it?</span>
+            </p>
+            <p class="stanza">
+              <span class="lead">Together.</span>
+              <span class="soft">Partnering the best in industry,<br>the real world becomes our classroom;<br>as the world changes, we innovate.<br>Through every collaboration,<br>visionaries build; strategists execute.<br>And every learner becomes a practitioner.</span>
+            </p>
+            <p class="stanza">
+              <span class="lead">This is the Singapore Institute of Technology.</span>
+              <span class="soft">Where every lab, every project, is a launchpad.</span>
+            </p>
+            <p class="stanza">
+              <span class="lead">We don't just study challenges.</span>
+              <span class="soft">We co-create solutions.<br>Action-oriented. Market-tested.<br><em>This is where visionaries bring their ideas to life.</em></span>
+            </p>
+            <p class="stanza">
+              <span class="lead">We are the University for Industry.</span>
+              <span class="soft">Moving forward at the cutting edge.<br>We put theories into action.<br>And turn possibilities into reality.</span>
+            </p>
+            <p class="stanza">
+              <span class="lead">The future. It is always changing,</span>
+              <span class="soft">but we don't just wait for it.<br>We chase it. Uniting industry trailblazers<br>with hands-on learners,<br><em>we are building a future we can call our own.<br>Together.</em></span>
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="editorial-footer">
+        <div class="big">We create impact, <span class="accent">together.</span></div>
+        <div class="meta">SIT 2034 · The University for Industry</div>
+      </div>
+    `;
+  }
+
+  /* ════════════════ FOC — FUTURE OF COMMUNICATIONS ════════════════ */
+  const FOC_PILLARS = [
+    {
+      num: '01',
+      title: 'AI-Powered Capabilities',
+      body: 'Hyper-personalised content and experiences based on customer profiles. Proactive communications at scale through AI agents. Data-driven insights that continuously optimise communication strategy.'
+    },
+    {
+      num: '02',
+      title: 'Omnichannel Experiences',
+      body: 'A digital ecosystem that integrates all communication channels. Consistent and seamless experience across every touchpoint. Personalised and targeted communications that meet users where they are.'
+    },
+    {
+      num: '03',
+      title: 'CRM',
+      body: 'A unified customer view built by centralising digital interaction history with customer data. Targeted digital engagements powered by customer segmentation across the full lifecycle.'
+    },
+  ];
+
+  const FOC_DIMENSIONS = [
+    { code: 'EX', name: 'Experience', q: 'Where can SIT make every interaction feel effortless?', body: 'Journey continuity, entry-point clarity, handoff quality. Decision support tools embedded at high-intent moments — replacing reliance on informal workarounds.' },
+    { code: 'IN', name: 'Information', q: 'Is the right content reaching the right user at the right time?', body: 'Mental models, labels, scannability, canonical answers. Establishing consistent, authoritative responses to questions that matter most — distributed across every channel.' },
+    { code: 'CH', name: 'Channels', q: 'Does each channel have a clear role and a clear handoff to the next?', body: 'Role clarity, routing logic, handoffs across platforms. Shared CTA standards, journey wayfinding for prospective students, native content for each surface — instead of cross-posting.' },
+    { code: 'SY', name: 'Systems', q: 'Do platforms work together as one ecosystem?', body: 'Technical integration, data flow, platform coherence. SSO and a unified identity layer across SharePoint, Brightspace, inSITE and CRM — turning siloed pathways into a shared lane.' },
+    { code: 'GV', name: 'Governance', q: 'Who owns what, and how is trust built and maintained?', body: 'Ownership clarity, consent, content review cadences. A governance layer that pairs clear content ownership with a consent architecture giving users visible control over their data.' },
+  ];
+
+  function renderFOCContent() {
+    const pillarsHTML = FOC_PILLARS.map(p => `
+      <div class="editorial-pillar">
+        <div class="editorial-pillar__num">${p.num}</div>
+        <h4>${p.title}</h4>
+        <p>${p.body}</p>
+      </div>
+    `).join('');
+
+    const dimensionsHTML = FOC_DIMENSIONS.map(d => `
+      <div class="editorial-dimension">
+        <div class="editorial-dimension__name">${d.name}<span>${d.code}</span></div>
+        <div class="editorial-dimension__copy">
+          <p class="q">${d.q}</p>
+          <p>${d.body}</p>
+        </div>
+      </div>
+    `).join('');
+
+    return `
+      <div class="section-hero" style="position: relative; overflow: hidden; background:#1a1a1a;">
+        <canvas id="canvas-zoomed" style="position:absolute;inset:0;width:100%;height:100%;z-index:0;"></canvas>
+        <h1 style="position:relative; z-index:1; color:#fff;">Future of<br>Communications.</h1>
+        <p class="hero-sub" style="position:absolute; bottom:36px; left:50%; transform:translateX(-50%); margin:0; color:rgba(255,255,255,0.55);">A strategic discovery into SIT's communications ecosystem</p>
+      </div>
+
+      <div class="editorial-intro">
+        <div class="editorial-intro__inner">
+          <div>
+            <div class="editorial-intro__label">01 · The ambition</div>
+            <h2>Make every interaction feel <span class="focus-mark">effortless</span>.</h2>
+          </div>
+          <div class="editorial-intro__copy">
+            <p>Make SIT the best-in-the-world for how a university is experienced — where every learner, partner, staff member and guest is seamlessly connected through one intelligent ecosystem, proving the University for Industry doesn't just teach the future, <strong>it runs on it.</strong></p>
+            <p>As SIT shapes its 2034 vision as the University for Industry, the institution's communications must catch up with its ambition. The platforms exist. The channels are active. But the experience across them is fragmented. The Future of Communications is the plan to change that.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="editorial-pillars">
+        <div class="editorial-pillars__inner">
+          <div class="editorial-pillars__eyebrow">02 · Three enabling pillars</div>
+          <h3>The capabilities<br>the next decade is built on.</h3>
+          <div class="editorial-pillars__grid">
+            ${pillarsHTML}
+          </div>
+        </div>
+      </div>
+
+      <div class="editorial-dimensions">
+        <div class="editorial-dimensions__inner">
+          <div class="editorial-pillars__eyebrow">03 · Five dimensions</div>
+          <h3>Five questions we asked<br>of every system, every channel.</h3>
+          <p class="editorial-dimensions__sub">To turn these capabilities into action, we mapped everything that needs to happen across five dimensions of SIT's ecosystem.</p>
+          ${dimensionsHTML}
+        </div>
+      </div>
+
+      <div class="editorial-footer">
+        <div class="big">One coherent <span class="accent">conversation.</span></div>
+        <div class="meta">Future of Communications · Discovery v1 · 2026</div>
+      </div>
+    `;
+  }
+
+  /* ════════════════ TOOLKITS ════════════════ */
+  const TOOLKITS = [
+    {
+      num: '01',
+      title: 'Brand Playbook',
+      body: 'Our brand identity, values, voice and visual language — the specification sheet for how SIT looks, speaks and shows up in the world.',
+      cta: 'Open the playbook',
+    },
+    {
+      num: '02',
+      title: 'Synthetic Personas',
+      body: 'AI archetypes that simulate real CET and PET user responses. Test copy, journeys and product decisions against grounded synthetic learners before they reach a real one.',
+      cta: 'Browse personas',
+    },
+    {
+      num: '03',
+      title: 'SIT MCP',
+      body: 'A Model Context Protocol server that gives AI agents structured access to the SIT knowledge base. Read-only, static, composable — your agent\'s own LLM does the thinking.',
+      cta: 'Connect an agent',
+    },
+    {
+      num: '04',
+      title: 'Design Systems',
+      body: 'Reusable blocks, UI components, tokens and patterns. Everything needed to ship anything that feels coherently SIT, on any surface, in any framework.',
+      cta: 'Open the system',
+    },
+  ];
+
+  function renderToolsContent() {
+    const cardsHTML = TOOLKITS.map(t => `
+      <div class="editorial-toolkit">
+        <div class="editorial-toolkit__num">${t.num}</div>
+        <h4>${t.title}</h4>
+        <p>${t.body}</p>
+        <div class="editorial-toolkit__cta"><span class="arrow">→</span>${t.cta}</div>
+      </div>
+    `).join('');
+
+    return `
+      <div class="section-hero" style="position: relative; overflow: hidden; background:#111;">
+        <canvas id="canvas-zoomed" style="position:absolute;inset:0;width:100%;height:100%;z-index:0;"></canvas>
+        <h1 style="position:relative; z-index:1; color:#E4002B;">Toolkits.</h1>
+        <p class="hero-sub" style="position:absolute; bottom:36px; left:50%; transform:translateX(-50%); margin:0; color:rgba(255,255,255,0.5);">Four building blocks for agents and humans</p>
+      </div>
+
+      <div class="editorial-intro">
+        <div class="editorial-intro__inner">
+          <div>
+            <div class="editorial-intro__label">01 · Built to be remixed</div>
+            <h2>Small parts. <span class="focus-mark">Coherent</span> whole.</h2>
+          </div>
+          <div class="editorial-intro__copy">
+            <p>Each toolkit is a small, focused capability — used alone or composed together to ship anything that feels coherently SIT. Together they form a single library: a library on the shelf that humans <em>and</em> agents reach for when they need it.</p>
+            <p>All four are designed around the same idea as the SIT MCP server: <strong>all GETs, all static, zero compute.</strong> Your agent's own LLM — or your own brain — does the thinking.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="editorial-toolkits">
+        <div class="editorial-toolkits__inner">
+          <div class="editorial-toolkits__grid">
+            ${cardsHTML}
+          </div>
+        </div>
+      </div>
+
+      <div class="editorial-footer">
+        <div class="big">Built to be <span class="accent">remixed.</span></div>
+        <div class="meta">SIT Magic · 4 toolkits · v1 · 2026</div>
+      </div>
+    `;
+  }
+
+  /* ════════════════ BRAND PLAYBOOK CONTENT ════════════════ */
+
+  const BRAND_CHAPTERS = [
+    { num: '01', title: 'Introduction', pages: 'p. 04–10' },
+    { num: '02', title: 'Strategy', pages: 'p. 11–16' },
+    { num: '03', title: 'Messaging', pages: 'p. 17–27' },
+    { num: '04', title: 'Identity', pages: 'p. 28–56' },
+    { num: '05', title: 'Governance', pages: 'p. 57–58' },
+  ];
+
+  function renderBrandContent() {
+    // PDF pages laid out as a 2-column grid with subtle tilt (page 9 removed)
+    const skipPages = new Set([9]);
+    const allPages = Array.from({ length: 52 }, (_, i) => i + 1).filter(p => !skipPages.has(p));
+    const totalPages = allPages.length;
+    const pagesHTML = allPages.map((pg, idx) => {
+      const n = String(pg).padStart(2, '0');
+      return `
+        <div class="brand-page" data-page="${pg}">
+          <img src="brand-pages/page-${n}.jpg" alt="Brand Playbook page ${pg}" loading="lazy" draggable="false">
+          <div class="brand-page__tag">${String(idx + 1).padStart(2, '0')} / ${totalPages}</div>
+        </div>
+      `;
+    }).join('');
+
+    return `
+      <div class="section-hero" style="position: relative; overflow: hidden;">
+        <canvas id="canvas-zoomed" style="position:absolute;inset:0;width:100%;height:100%;z-index:0;"></canvas>
+        <h1 style="position:relative; z-index:1;">Brand<br>Playbook.</h1>
+        <p class="hero-sub" style="position:absolute; bottom:36px; left:50%; transform:translateX(-50%); margin:0;">Singapore Institute of Technology · Brand Guidelines 2026</p>
+      </div>
+
+      <div class="brand-intro">
+        <div class="brand-intro__inner">
+          <div>
+            <div class="brand-intro__label">01 · The idea</div>
+            <h2>We create <span class="focus-mark">impact</span>, together.</h2>
+          </div>
+          <div class="brand-intro__copy">
+            <p>This playbook is the specification sheet for the SIT brand — a single place where our purpose, voice, and visual system live side by side.</p>
+            <p>It exists so that every poster, email, programme page, and partner deck speaks in the same voice and points in the same direction: toward <strong>The University for Industry</strong>.</p>
+            <p>Whether you are writing copy, designing an asset, briefing a partner, or training an agent, use this as your working reference. Everything here is built to hold up in the real world — the same standard we ask of our graduates.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="brand-pages" id="brandPages">
+        <div class="brand-pages__grid" id="brandStack">
+          ${pagesHTML}
+        </div>
+      </div>
+
+      <div class="brand-footer">
+        <div class="big">The University <span class="accent">for</span> Industry.</div>
+        <div class="meta">SIT Brand Playbook · v5 · 2026 · 52 pages</div>
+      </div>
+    `;
+  }
+
+  function initBrand3DTilt(scrollContainer) {
+    const stack = scrollContainer.querySelector('#brandStack');
+    if (!stack) return;
+    const pages = Array.from(stack.querySelectorAll('.brand-page'));
+
+    let mouseX = -9999, mouseY = -9999;
+    let rafPending = false;
+
+    function onMove(e) {
+      mouseX = e.clientX;
+      mouseY = e.clientY;
+      if (!rafPending) {
+        rafPending = true;
+        requestAnimationFrame(applyTilt);
+      }
+    }
+
+    function onLeave() {
+      mouseX = -9999; mouseY = -9999;
+      pages.forEach(p => {
+        p.style.setProperty('--rx', '0deg');
+        p.style.setProperty('--ry', '0deg');
+        p.style.setProperty('--tz', '0px');
+      });
+    }
+
+    function applyTilt() {
+      rafPending = false;
+      const vh = window.innerHeight;
+      // Very subtle tilt — just enough to feel the paper respond
+      for (const page of pages) {
+        const r = page.getBoundingClientRect();
+        if (r.bottom < -vh * 0.3 || r.top > vh * 1.3) {
+          page.style.setProperty('--rx', '0deg');
+          page.style.setProperty('--ry', '0deg');
+          page.style.setProperty('--tz', '0px');
+          continue;
+        }
+        const cx = r.left + r.width / 2;
+        const cy = r.top + r.height / 2;
+        const dx = Math.max(-1, Math.min(1, (mouseX - cx) / (r.width / 2)));
+        const dy = Math.max(-1, Math.min(1, (mouseY - cy) / (r.height / 2)));
+        // Only the card directly under the cursor should respond at all
+        const distNorm = Math.min(1, Math.hypot(dx, dy) / 1.1);
+        const strength = Math.max(0, 1 - distNorm);
+        // Max ~1.8° rotation, ~5px lift — feather-light
+        const ry = dx * 1.8 * strength;
+        const rx = -dy * 1.4 * strength;
+        const tz = strength * 5;
+        page.style.setProperty('--rx', rx.toFixed(2) + 'deg');
+        page.style.setProperty('--ry', ry.toFixed(2) + 'deg');
+        page.style.setProperty('--tz', tz.toFixed(1) + 'px');
+      }
+    }
+
+    // Bind on the scrolling container so positions stay correct during scroll
+    scrollContainer.addEventListener('mousemove', onMove);
+    scrollContainer.addEventListener('mouseleave', onLeave);
+    scrollContainer.addEventListener('scroll', () => {
+      if (mouseX > -9000 && !rafPending) {
+        rafPending = true;
+        requestAnimationFrame(applyTilt);
+      }
+    }, { passive: true });
+
+    // Store cleanup handle on the container so we can remove on zoomOut
+    scrollContainer._brandTiltCleanup = () => {
+      scrollContainer.removeEventListener('mousemove', onMove);
+      scrollContainer.removeEventListener('mouseleave', onLeave);
+    };
+  }
+
+  function zoomIn(screenEl) {
+    const section = screenEl.dataset.section;
+    const config = SECTIONS[section];
+    currentSection = section;
+
+    const overlay = document.getElementById('zoomOverlay');
+    const chrome = document.getElementById('zoomedChrome');
+    const content = document.getElementById('zoomedContent');
+    const zoomed = document.getElementById('zoomedView');
+    const index = document.getElementById('indexView');
+    const btn = document.getElementById('minimizeBtn');
+
+    // Populate content before showing (so hero is ready)
+    content.classList.toggle('brand-body', section === 'brand');
+    populateZoomedSection(section, agentMode);
+    content.scrollTop = 0;
+    chrome.classList.remove('flush');
+    isFlush = false;
+
+    // Position zoomed view off-screen (below) and make it visible
+    zoomed.style.transition = 'none';
+    zoomed.style.transform = 'translateY(100vh)';
+    zoomed.style.opacity = '1';
+    zoomed.classList.add('active');
+    overlay.classList.add('active');
+    index.style.pointerEvents = 'none';
+
+    // Force reflow
+    zoomed.offsetHeight;
+
+    // Slide up into place
+    zoomed.style.transition = 'transform 0.55s cubic-bezier(0.4, 0, 0.2, 1)';
+    zoomed.style.transform = 'translateY(0)';
+
+    // After slide completes, clean up and wire listeners
+    setTimeout(() => {
+      zoomed.style.transition = '';
+      zoomed.style.transform = '';
+      index.classList.add('hidden');
+
+      document.getElementById('agentToggle').classList.add('in-section');
+      zoomedSection = section;
+      snakeControlled = (section === 'brand' && !agentMode);
+      requestAnimationFrame(() => renderZoomedCanvas());
+      content.addEventListener('scroll', onZoomedScroll);
+    }, 560);
+  }
+
+  // Single source of truth for putting content into the zoomed shell.
+  // Toggles between visual and plain-text (agent) layers for the same section.
+  function populateZoomedSection(section, isAgent) {
+    const config = SECTIONS[section];
+    const content = document.getElementById('zoomedContent');
+    const chrome = document.getElementById('zoomedChrome');
+    const btn = document.getElementById('minimizeBtn');
+
+    // Always tear down any visual-mode listeners and classes before re-rendering
+    if (content._brandTiltCleanup) { content._brandTiltCleanup(); content._brandTiltCleanup = null; }
+    if (content._brandSurfaceCleanup) { content._brandSurfaceCleanup(); content._brandSurfaceCleanup = null; }
+    if (content._editorialSurfaceCleanup) { content._editorialSurfaceCleanup(); content._editorialSurfaceCleanup = null; }
+    content.classList.remove('brand-body');
+    content.classList.remove('editorial-body');
+
+    if (isAgent) {
+      // Plain text agent layer — same shell, dark terminal feel
+      chrome.style.background = '#0d0d0d';
+      content.style.color = '#fff';
+      content.innerHTML = renderAgentPlainText(section);
+      btn.className = 'minimize-btn minimize-btn--dark visible';
+      setToggleSurface(false);
+      return;
+    }
+
+    // Visual layer — all four sections use the editorial structure
+    chrome.style.background = '#fafaf8';
+    content.style.color = '#1a1a1a';
+    btn.className = `minimize-btn ${config.btnClass} visible`;
+
+    if (section === 'brand') {
+      content.classList.add('brand-body');
+      content.innerHTML = renderBrandContent();
+      initBrand3DTilt(content);
+    } else if (section === 'u4i') {
+      content.classList.add('editorial-body');
+      content.innerHTML = renderU4IContent();
+    } else if (section === 'foc') {
+      content.classList.add('editorial-body');
+      content.innerHTML = renderFOCContent();
+    } else if (section === 'tools') {
+      content.classList.add('editorial-body');
+      content.innerHTML = renderToolsContent();
+    }
+
+    // All visual layers share the same surface-aware toggle behaviour:
+    // hero is dark/light coloured, the rest is cream — invert toggle past hero.
+    setToggleSurface(false);
+    const onEditorialScroll = () => {
+      const heroH = window.innerHeight * 0.78;
+      // For light heroes (u4i is white), the toggle should already be on-light
+      const lightHero = (section === 'u4i');
+      const past = content.scrollTop > heroH;
+      setToggleSurface(lightHero || past);
+    };
+    setToggleSurface(section === 'u4i'); // u4i hero is white
+    content.addEventListener('scroll', onEditorialScroll, { passive: true });
+    content._editorialSurfaceCleanup = () => content.removeEventListener('scroll', onEditorialScroll);
+
+    if (section === 'brand') {
+      // Brand also wires its 3D tilt scroll handler — keep both
+      content._brandSurfaceCleanup = content._editorialSurfaceCleanup;
+    }
+  }
+
+  function onZoomedScroll() {
+    const content = document.getElementById('zoomedContent');
+    const chrome = document.getElementById('zoomedChrome');
+    const btn = document.getElementById('minimizeBtn');
+    const scrollY = content.scrollTop;
+    const threshold = 200;
+
+    if (scrollY > threshold && !isFlush) {
+      isFlush = true;
+      chrome.classList.add('flush');
+      btn.classList.add('flush');
+    } else if (scrollY <= threshold && isFlush) {
+      isFlush = false;
+      chrome.classList.remove('flush');
+      btn.classList.remove('flush');
+    }
+  }
+
+  function zoomOut() {
+    const zoomed = document.getElementById('zoomedView');
+    const overlay = document.getElementById('zoomOverlay');
+    const index = document.getElementById('indexView');
+    const btn = document.getElementById('minimizeBtn');
+    const content = document.getElementById('zoomedContent');
+
+    // Tear down listeners
+    content.removeEventListener('scroll', onZoomedScroll);
+    if (content._brandTiltCleanup) { content._brandTiltCleanup(); content._brandTiltCleanup = null; }
+    if (content._brandSurfaceCleanup) { content._brandSurfaceCleanup(); content._brandSurfaceCleanup = null; }
+    if (content._editorialSurfaceCleanup) { content._editorialSurfaceCleanup(); content._editorialSurfaceCleanup = null; }
+    content.classList.remove('brand-body');
+    content.classList.remove('editorial-body');
+    setToggleSurface(false);
+    document.getElementById('agentToggle').classList.remove('in-section');
+    btn.classList.remove('visible');
+
+    // Slide down and out
+    zoomed.style.transition = 'transform 0.5s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.4s ease';
+    zoomed.style.transform = 'translateY(100vh)';
+    zoomed.style.opacity = '0';
+
+    // Fade overlay out
+    overlay.style.transition = 'opacity 0.4s ease';
+    overlay.classList.remove('active');
+
+    // Reveal index
+    index.classList.remove('hidden');
+    index.style.opacity = '0';
+    index.style.pointerEvents = 'none';
+    index.offsetHeight;
+    index.style.transition = 'opacity 0.35s ease 0.15s';
+    index.style.opacity = '1';
+
+    // Clean up after animation
+    setTimeout(() => {
+      zoomed.classList.remove('active');
+      zoomed.style.opacity = '';
+      zoomed.style.transform = '';
+      zoomed.style.transition = '';
+      overlay.style.transition = '';
+      index.style.pointerEvents = '';
+      index.style.transition = '';
+      index.style.opacity = '';
+      currentSection = null;
+      zoomedSection = null;
+      snakeControlled = false;
+      isFlush = false;
+    }, 520);
+  }
+</script>
+
+
+
+</body></html>
