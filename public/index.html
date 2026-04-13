@@ -2281,6 +2281,52 @@
         .bp-fw-slider::-moz-range-thumb { width:16px; height:16px; border-radius:50%; background:#DA291C; cursor:pointer; border:none; }
         .bp-swatch { cursor:pointer; position:relative; }
         .bp-swatch:hover { filter:brightness(0.94); }
+
+        /* ── U4IHero word-by-word animation ── */
+        .u4i-word {
+          display: inline;
+          opacity: 0;
+          transition: opacity 0.45s ease;
+          transition-delay: calc(var(--i) * 90ms);
+        }
+        .u4i-hero-h1.is-visible .u4i-word { opacity: 1; }
+
+        .u4i-industry {
+          display: inline-block;
+          position: relative;
+          width: 553px;
+          height: 145px;
+          transform: rotate(-1deg);
+          transform-origin: left bottom;
+          vertical-align: middle;
+          overflow: hidden;
+          box-sizing: border-box;
+        }
+        .u4i-industry-bg {
+          position: absolute;
+          inset: 0;
+          background: #DA291C;
+          transform: scaleX(0);
+          transform-origin: left;
+          transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1) 780ms;
+        }
+        .u4i-hero-h1.is-visible .u4i-industry-bg { transform: scaleX(1); }
+
+        .u4i-industry-text {
+          position: relative;
+          z-index: 1;
+          color: #fff;
+          font-size: 140px;
+          font-weight: 700;
+          line-height: 145px;
+          letter-spacing: -0.04em;
+          padding-left: 12px;
+          display: block;
+          white-space: nowrap;
+          opacity: 0;
+          transition: opacity 0.3s ease 950ms;
+        }
+        .u4i-hero-h1.is-visible .u4i-industry-text { opacity: 1; }
       </style>
 
       <!-- ── Prototype canvas hero ── -->
@@ -2292,10 +2338,10 @@
 
       <!-- ── U4IHero: Building our future ── -->
       <section class="sumin" style="background:#fff;padding:128px 64px;width:100%;box-sizing:border-box;display:flex;flex-direction:column;min-height:688px;">
-        <h1 style="font-size:140px;line-height:160px;font-weight:700;color:#242424;margin:0;letter-spacing:-0.04em;">
-          Building our future,<br>
-          as the University<br>
-          for <span style="display:inline-block;background:#DA291C;color:#fff;width:553px;height:145px;line-height:145px;padding-left:12px;box-sizing:border-box;transform:rotate(-1deg);transform-origin:left bottom;vertical-align:middle;">Industry</span>
+        <h1 class="u4i-hero-h1" style="font-size:140px;line-height:160px;font-weight:700;color:#242424;margin:0;letter-spacing:-0.04em;">
+          <span class="u4i-word" style="--i:0">Building</span> <span class="u4i-word" style="--i:1">our</span> <span class="u4i-word" style="--i:2">future,</span><br>
+          <span class="u4i-word" style="--i:3">as</span> <span class="u4i-word" style="--i:4">the</span> <span class="u4i-word" style="--i:5">University</span><br>
+          <span class="u4i-word" style="--i:6">for</span> <span class="u4i-industry"><span class="u4i-industry-bg"></span><span class="u4i-industry-text">Industry</span></span>
         </h1>
       </section>
 
@@ -2981,6 +3027,14 @@ We are building a future we can call our own.
     } else if (section === 'u4i') {
       content.classList.add('editorial-body');
       content.innerHTML = renderU4IContent();
+      // Trigger word-by-word animation when Building our future scrolls into view
+      const u4iH1 = content.querySelector('.u4i-hero-h1');
+      if (u4iH1) {
+        const obs = new IntersectionObserver((entries) => {
+          if (entries[0].isIntersecting) { u4iH1.classList.add('is-visible'); obs.disconnect(); }
+        }, { root: content, threshold: 0.15 });
+        obs.observe(u4iH1);
+      }
     } else if (section === 'foc') {
       content.classList.add('editorial-body');
       content.innerHTML = renderFOCContent();
