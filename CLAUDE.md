@@ -24,3 +24,59 @@ Vault context: /Users/ethan/Vault/01 Projects/Work/SIT/Magic.md
 - Machine mode = static markdown docs at `/docs/` + `llms.txt` index
 - Pure knowledge layer — no compute, no API keys. Agents bring their own LLM.
 - MCP server serves instruction sets (skills), not results. Agents execute locally.
+
+## Agent Doc Conventions
+- Single file per knowledge domain (foc.md, u4i.md, brand.md) — don't split under ~8K words
+- Max heading depth: H2 + H3. Rare H4 for enumerated items within a subsection.
+- Stable identifiers: `PILLAR-01`, `DIM-03`, `OPP-L02`, `UG-05`, `T07` — agents pattern-match these as literal strings
+- Every identifier reference includes a short gloss: `` `PILLAR-02` — Omnichannel Experiences ``
+- Entity attributes as bold key-value lists, not prose: `- **Pillar:** \`PILLAR-02\` — Omnichannel`
+- Tables for comparison/matrix data only (channels, user groups, comparators). Lists for entity definitions.
+- Blockquotes for stakeholder quotes and external evidence
+- No markdown anchor links — agents don't follow them. Use literal identifier strings.
+- YAML frontmatter: title, version, last_updated, status
+
+## Human ↔ Agent Sync
+When content changes in the human-mode FoC Story (`/Users/ethan/Vault/01 Projects/Work/SIT/FoC Story.md`), the agent-facing doc (`/Users/ethan/Vault/01 Projects/Work/SIT/Magic/For Agents/foc.md`) must be updated to reflect the same information — adapted for agent structure but same source of truth.
+
+## Section Mental Model
+Each section has a distinct role. Use this to decide what content goes where:
+- **U4I** = Architecture vision — what the building IS and what it stands for (mission, manifesto, positioning, tonality)
+- **FoC** = Engineering blueprint — how the systems, channels, and journeys WORK (the mechanisms, room-to-room flow)
+- **Our Brand** = Spec sheet — exact colours, fonts, voice, materials (the door sizes and furnishing colours)
+- **Tools** = Machinery — built specifically to execute using U4I as knowledge and Our Brand as specification
+
+## Current Handoff — 2026-04-09 18:24 SGT
+
+### Working Files
+- Active visual prototype: `/Users/ethan/Desktop/sit-magic-prototype.html`
+- FoC story source for human-mode narrative work: `/Users/ethan/Vault/01 Projects/Work/SIT/FoC Story.md`
+- Agent-mode FoC source of truth: `/Users/ethan/Vault/01 Projects/Work/SIT/Magic/For Agents/foc.md`
+- Synced agent docs:
+  - `/Users/ethan/Documents/Projects/Work/SIT/sit-magic/docs/foc.md`
+  - `/Users/ethan/Documents/Projects/Work/SIT/sit-magic/public/docs/foc.md`
+
+### Current Priority
+- Visual refinement first, especially in FoC
+- Tightening FoC story is collaborative and should happen in the vault markdown before translating to production HTML
+- The prototype HTML is being used as the active design sandbox before implementation in Astro
+
+### Recent FoC Prototype Changes
+- Implemented Figma-based matrix art for U4I and Tools using the 26x18 source grid
+- Moved U4I factory smoke to the right-side column and used red opacity variation to simulate cloudiness
+- Synced FoC HTML to the updated vault story structure and terminology
+- Synced pillar card colour treatments to the latest direction
+- Replaced the old FoC framework accordion with an opportunity-mapping table after the bridge
+- Enlarged the vision statement, left-aligned it, added more left padding, and removed sticky pinning so it scrolls naturally
+- Changed the three pillar cards so they pin in the centre before the dealing sequence begins
+- Added a compact sticky top rail for the pillar cards and a stronger-contrast pinned bridge below during the exit transition
+
+### Open Design Issue
+- The pillar exit transition is still an approximation
+- Current behaviour: main cards flip back, then a compact top rail appears and the bridge pins below it
+- Desired behaviour is closer to a true shrink-and-stick transition from the main cards into the top state
+
+### Notes For Continuation
+- Treat `/Users/ethan/Desktop/sit-magic-prototype.html` as the latest visual truth for FoC interactions unless the vault markdown explicitly supersedes it
+- Avoid rewriting FoC body copy unilaterally; the user wants to work through story tightening together
+- If continuing FoC work, inspect both the vault note and the prototype before making structural changes

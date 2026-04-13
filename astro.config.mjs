@@ -12,10 +12,9 @@ export default defineConfig({
 
   vite: {
     plugins: [tailwindcss()],
-  },
-
-  redirects: {
-    '/': '/prototype.html',
+    ssr: {
+      noExternal: ['react', 'react-dom'],
+    },
   },
 
   integrations: [react()],

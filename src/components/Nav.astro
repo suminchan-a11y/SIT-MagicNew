@@ -4,14 +4,13 @@ import ModeToggle from './ModeToggle.astro';
 const currentPath = Astro.url.pathname;
 
 const navLinks = [
-  { href: '/', label: 'U4I' },
+  { href: '/u4i', label: 'U4I' },
   { href: '/foc', label: 'FoC' },
   { href: '/brand', label: 'Brand' },
   { href: '/tools', label: 'Tools' },
 ];
 
 function isActive(href: string) {
-  if (href === '/') return currentPath === '/';
   return currentPath.startsWith(href);
 }
 ---

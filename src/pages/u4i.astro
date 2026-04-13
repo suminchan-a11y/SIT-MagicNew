@@ -1,11 +1,9 @@
 ---
+export const prerender = true;
 import '../styles/global.css';
 import '../styles/tokens.css';
 import U4IHero from '../components/university-for-industry/U4IHero';
-import U4IManifesto from '../components/university-for-industry/U4IManifesto';
-import U4IManifestoContd from '../components/university-for-industry/U4IManifestoContd';
-import U4IDownloadBar from '../components/university-for-industry/U4IDownloadBar';
-import U4IClosing from '../components/university-for-industry/U4IClosing';
+import BrandPlaybookClient from '../components/brand-playbook/BrandPlaybookClient';
 ---
 
 <!doctype html>
@@ -18,16 +16,6 @@ import U4IClosing from '../components/university-for-industry/U4IClosing';
   </head>
   <body style="margin: 0; padding: 0; background: #ffffff;">
     <U4IHero client:load />
-    <U4IManifesto client:load />
-    <U4IManifestoContd client:load />
-    <U4IDownloadBar client:load />
-    <U4IClosing client:load />
+    <BrandPlaybookClient client:load />
   </body>
 </html>
-
-<style>
-  body {
-    background: #ffffff;
-    color: #242424;
-  }
-</style>

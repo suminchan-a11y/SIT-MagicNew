@@ -2243,61 +2243,336 @@
   /* ════════════════ U4I — UNIVERSITY FOR INDUSTRY ════════════════ */
   function renderU4IContent() {
     return `
-      <div class="section-hero" style="position: relative; overflow: hidden; background:#fff;">
+      <style>
+        .sumin { font-family: 'IBM Plex Sans', sans-serif; }
+        .sumin-mono { font-family: 'IBM Plex Mono', monospace; }
+        .bp-fw-slider { -webkit-appearance:none; appearance:none; height:4px; border-radius:2px; outline:none; cursor:pointer; width:257px; }
+        .bp-fw-slider::-webkit-slider-thumb { -webkit-appearance:none; width:16px; height:16px; border-radius:50%; background:#DA291C; cursor:pointer; }
+        .bp-fw-slider::-moz-range-thumb { width:16px; height:16px; border-radius:50%; background:#DA291C; cursor:pointer; border:none; }
+        .bp-swatch { cursor:pointer; position:relative; }
+        .bp-swatch:hover { filter:brightness(0.94); }
+      </style>
+
+      <!-- ── Prototype canvas hero ── -->
+      <div class="section-hero" style="position:relative;overflow:hidden;background:#fff;">
         <canvas id="canvas-zoomed" style="position:absolute;inset:0;width:100%;height:100%;z-index:0;"></canvas>
-        <h1 style="position:relative; z-index:1; color:#1a1a1a;">The University<br>for Industry.</h1>
-        <p class="hero-sub" style="position:absolute; bottom:36px; left:50%; transform:translateX(-50%); margin:0; color:rgba(26,26,26,0.7);">Singapore Institute of Technology · 2034 Vision</p>
+        <h1 style="position:relative;z-index:1;color:#1a1a1a;">The University<br>for Industry.</h1>
+        <p class="hero-sub" style="position:absolute;bottom:36px;left:50%;transform:translateX(-50%);margin:0;color:rgba(26,26,26,0.7);">Singapore Institute of Technology · 2034 Vision</p>
       </div>
 
-      <div class="editorial-intro">
-        <div class="editorial-intro__inner">
-          <div>
-            <div class="editorial-intro__label">01 · Manifesto</div>
-            <h2>Building our <span class="focus-mark">future</span>, together.</h2>
-          </div>
-          <div class="editorial-intro__copy">
-            <p>After a successful first decade as Singapore's first applied learning university, SIT is now its third-largest autonomous university — and is moving into a new purpose-built campus in the Punggol Digital District.</p>
-            <p>The next ten years are framed around a single ambition: be cemented as <strong>the University for Industry</strong>. This page is the manifesto we point to when we need to remember what we are building, and why we are building it together.</p>
-          </div>
-        </div>
-      </div>
+      <!-- ── U4IHero: Building our future ── -->
+      <section class="sumin" style="background:#fff;padding:40px 64px 80px;width:100%;box-sizing:border-box;display:flex;flex-direction:column;min-height:688px;">
+        <span class="sumin-mono" style="font-size:12px;font-weight:400;color:#8C8C8C;letter-spacing:0.1em;text-transform:uppercase;">Our manifesto</span>
+        <h1 style="font-size:140px;line-height:160px;font-weight:700;color:#242424;margin:auto 0 0 0;letter-spacing:-0.04em;">
+          Building our future,<br>
+          as the University<br>
+          for <span style="display:inline-block;background:#DA291C;color:#fff;width:553px;height:145px;line-height:145px;padding-left:12px;box-sizing:border-box;transform:rotate(-1deg);transform-origin:left bottom;vertical-align:middle;">Industry</span>
+        </h1>
+      </section>
 
-      <div class="editorial-manifesto">
-        <div class="editorial-manifesto__inner">
-          <div class="editorial-manifesto__column">
-            <p class="stanza">
-              <span class="lead">The future.</span>
-              <span class="soft">It is always changing. A path of endless challenges,<br>with possibilities in all directions. How do we face it?</span>
-            </p>
-            <p class="stanza">
-              <span class="lead">Together.</span>
-              <span class="soft">Partnering the best in industry,<br>the real world becomes our classroom;<br>as the world changes, we innovate.<br>Through every collaboration,<br>visionaries build; strategists execute.<br>And every learner becomes a practitioner.</span>
-            </p>
-            <p class="stanza">
-              <span class="lead">This is the Singapore Institute of Technology.</span>
-              <span class="soft">Where every lab, every project, is a launchpad.</span>
-            </p>
-            <p class="stanza">
-              <span class="lead">We don't just study challenges.</span>
-              <span class="soft">We co-create solutions.<br>Action-oriented. Market-tested.<br><em>This is where visionaries bring their ideas to life.</em></span>
-            </p>
-            <p class="stanza">
-              <span class="lead">We are the University for Industry.</span>
-              <span class="soft">Moving forward at the cutting edge.<br>We put theories into action.<br>And turn possibilities into reality.</span>
-            </p>
-            <p class="stanza">
-              <span class="lead">The future. It is always changing,</span>
-              <span class="soft">but we don't just wait for it.<br>We chase it. Uniting industry trailblazers<br>with hands-on learners,<br><em>we are building a future we can call our own.<br>Together.</em></span>
-            </p>
+      <!-- ── U4IManifesto: Poem Part 1 ── -->
+      <section class="sumin" style="background:#fff;padding:128px 64px;width:100%;box-sizing:border-box;position:relative;overflow:hidden;">
+        <img src="/images/university-for-industry/hover-the-future.jpg" alt="" style="position:absolute;left:1057px;top:36px;width:341px;height:257px;object-fit:cover;z-index:1;pointer-events:none;" />
+        <img src="/images/university-for-industry/hover-together.jpg"   alt="" style="position:absolute;left:252px;top:164px;width:341px;height:257px;object-fit:cover;z-index:1;pointer-events:none;" />
+        <img src="/images/university-for-industry/manifesto-campus.jpg" alt="" style="position:absolute;left:993px;top:1013px;width:341px;height:257px;object-fit:cover;z-index:1;pointer-events:none;" />
+        <div style="display:flex;flex-direction:row;gap:10px;align-items:flex-start;position:relative;z-index:2;">
+          <div style="width:542px;flex-shrink:0;"></div>
+          <div style="flex:1;">
+            <p style="font-size:48px;line-height:64px;font-weight:400;color:#242424;margin:0 0 32px;white-space:pre-line;">The future.
+It is always changing.
+A path of endless challenges,
+With possibilities in all directions.
+How do we face it?</p>
+            <p style="font-size:48px;line-height:64px;font-weight:400;color:#242424;margin:0 0 32px;white-space:pre-line;"><span style="color:#DA291C;font-weight:700;">Together.</span>
+Partnering the best in industry,
+the real world becomes our classroom;
+As the world changes, we innovate.
+Through every collaboration,
+Visionaries build; strategists execute.
+And every learner becomes a practitioner.</p>
+            <p style="font-size:48px;line-height:64px;font-weight:400;color:#242424;margin:0;white-space:pre-line;">This is the Singapore Institute of Technology.
+Where every lab, every project,
+is a launchpad.</p>
           </div>
         </div>
-      </div>
+      </section>
 
-      <div class="editorial-footer">
-        <div class="big">We create impact, <span class="accent">together.</span></div>
-        <div class="meta">SIT 2034 · The University for Industry</div>
-      </div>
-    `;
+      <!-- ── U4IManifestoContd: Poem Part 2 ── -->
+      <section class="sumin" style="background:#fff;padding:128px 64px;width:100%;box-sizing:border-box;position:relative;overflow:visible;">
+        <img src="/images/university-for-industry/manifesto-women.jpg" alt="" style="position:absolute;left:312px;top:-80px;width:341px;height:257px;object-fit:cover;z-index:1;pointer-events:none;" />
+        <img src="/images/university-for-industry/manifesto-desk.jpg"  alt="" style="position:absolute;left:1073px;top:974px;width:341px;height:257px;object-fit:cover;z-index:1;pointer-events:none;" />
+        <div style="display:flex;flex-direction:row;gap:10px;align-items:flex-start;position:relative;z-index:2;">
+          <div style="width:542px;flex-shrink:0;"></div>
+          <div style="flex:1;">
+            <p style="font-size:48px;line-height:64px;font-weight:400;color:#242424;margin:0 0 32px;white-space:pre-line;">We don't just study challenges.
+We co-create solutions.
+Action-oriented. Market-tested.
+This is where visionaries bring their ideas to life.</p>
+            <p style="font-size:48px;line-height:64px;font-weight:400;color:#242424;margin:0 0 32px;white-space:pre-line;">We are the University for Industry.
+Moving forward at the cutting edge.
+We put theories into action.
+And turn possibilities into reality.</p>
+            <p style="font-size:48px;line-height:64px;font-weight:400;color:#242424;margin:0;white-space:pre-line;">The future. It is always changing,
+But we don't just wait for it.
+We chase it. Uniting industry trailblazers
+With hands-on learners,
+We are building a future we can call our own.
+<span style="color:#DA291C;font-weight:700;">Together.</span></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── U4IDownloadBar ── -->
+      <section style="background:#F4F2EF;height:126px;display:flex;align-items:center;justify-content:flex-end;padding:0 64px;box-sizing:border-box;width:100%;">
+        <a href="https://fonts.google.com/specimen/IBM+Plex+Sans" target="_blank" rel="noopener noreferrer" style="font-family:'IBM Plex Sans',sans-serif;font-size:16px;font-weight:600;color:#fff;background:#DA291C;padding:12px 20px;border-radius:4px;text-decoration:none;display:inline-block;letter-spacing:0.01em;white-space:nowrap;">Download IBM Plex Sans</a>
+      </section>
+
+      <!-- ── U4IClosing ── -->
+      <section class="sumin" style="background:#fff;min-height:817px;display:flex;align-items:flex-end;justify-content:space-between;padding:0 64px 80px;box-sizing:border-box;width:100%;">
+        <div>
+          <span style="font-size:140px;line-height:140px;font-weight:700;letter-spacing:-0.03em;color:#1a1a1a;display:block;">The University</span>
+          <span style="font-size:140px;line-height:140px;font-weight:700;letter-spacing:-0.03em;color:#DA291C;display:block;">for Industry</span>
+        </div>
+        <img src="/images/brand-playbook/sit-logo.png" alt="Singapore Institute of Technology" style="width:251px;height:116px;object-fit:contain;flex-shrink:0;" />
+      </section>
+
+    `
+  }
+
+  /* ════════════════ BRAND PLAYBOOK ════════════════ */
+  function renderBrandContent_sumin() {
+    return `
+      <style>
+        .sumin { font-family: 'IBM Plex Sans', sans-serif; }
+        .sumin-mono { font-family: 'IBM Plex Mono', monospace; }
+        .bp-fw-slider { -webkit-appearance:none; appearance:none; height:4px; border-radius:2px; outline:none; cursor:pointer; width:257px; }
+        .bp-fw-slider::-webkit-slider-thumb { -webkit-appearance:none; width:16px; height:16px; border-radius:50%; background:#DA291C; cursor:pointer; }
+        .bp-fw-slider::-moz-range-thumb { width:16px; height:16px; border-radius:50%; background:#DA291C; cursor:pointer; border:none; }
+        .bp-swatch { cursor:pointer; position:relative; }
+        .bp-swatch:hover { filter:brightness(0.94); }
+      </style>
+
+      <!-- ── BPHero: Let's create impact, together. ── -->
+      <section class="sumin" style="background:#fff;padding:40px 64px 80px;display:flex;flex-direction:column;box-sizing:border-box;min-height:727px;">
+        <span class="sumin-mono" style="font-size:12px;font-weight:400;color:#8C8C8C;letter-spacing:0.1em;text-transform:uppercase;">Our Brand</span>
+        <h1 style="margin:auto 0 0 0;font-weight:600;font-size:180px;line-height:160px;letter-spacing:-0.03em;max-width:962px;">
+          <span style="color:#232323;">Let's create impact, </span><span style="color:#DA291C;">together.</span>
+        </h1>
+      </section>
+
+      <!-- ── Hero Image ── -->
+      <img src="/images/brand-playbook/hero-image.png" alt="SIT students collaborating with industry" style="display:block;width:100%;height:868px;object-fit:cover;object-position:center;" />
+
+      <!-- ── BPWhatWeStandFor ── -->
+      <section class="sumin" style="background:#fff;padding:128px 64px;display:flex;flex-direction:row;justify-content:flex-end;align-items:flex-start;gap:10px;box-sizing:border-box;width:100%;">
+        <h2 style="margin:0;font-weight:600;font-size:40px;line-height:normal;color:#242424;width:683px;flex-shrink:0;">What we stand for</h2>
+        <p style="margin:0;font-weight:400;font-size:32px;line-height:normal;color:#242424;width:683px;flex-shrink:0;">Every learner arrives with potential. We exist to detonate it through industry partnerships that are real, learning that is applied, and outcomes that outlast any curriculum. This is not a university that prepares people for the world. This is a university for industry.</p>
+      </section>
+
+      <!-- ── BPTypefaceHeader ── -->
+      <section style="background:#000;padding:128px 64px 0;display:flex;flex-direction:row;gap:10px;overflow:hidden;box-sizing:border-box;width:100%;">
+        <span class="sumin" style="font-weight:600;font-size:24px;color:#fff;width:766px;flex-shrink:0;white-space:nowrap;">Primary Typeface - IBM Plex Sans</span>
+        <span class="sumin" style="font-weight:600;font-size:24px;color:#fff;width:683px;flex-shrink:0;white-space:nowrap;">Secondary Typeface - IBM Plex Mono</span>
+      </section>
+
+      <!-- ── BPTypefaceSpecimen (static AaAa on black) ── -->
+      <section style="background:#000;width:100%;height:821px;overflow:hidden;display:flex;align-items:center;justify-content:center;padding-bottom:80px;box-sizing:border-box;">
+        <span id="sumin-specimen" style="font-size:686px;line-height:823px;letter-spacing:-0.03em;white-space:nowrap;flex-shrink:0;">
+          <span id="sumin-sans-upper" style="color:#DA291C;font-family:'IBM Plex Sans',sans-serif;font-weight:600;">A</span><span id="sumin-sans-lower" style="color:#fff;font-family:'IBM Plex Sans',sans-serif;font-weight:600;">a</span><span id="sumin-mono-upper" style="color:#DA291C;font-family:'IBM Plex Mono',monospace;font-weight:400;">A</span><span id="sumin-mono-lower" style="color:#fff;font-family:'IBM Plex Mono',monospace;font-weight:400;">a</span>
+        </span>
+      </section>
+
+      <!-- ── BPFontWeightBar ── -->
+      <section style="background:#F4F3EF;width:100%;height:144px;border-top:1px solid #8C8C8C;border-bottom:1px solid #8C8C8C;box-sizing:border-box;display:flex;align-items:center;">
+        <div style="width:100%;max-width:1512px;margin:0 auto;padding:0 64px;box-sizing:border-box;display:flex;flex-direction:row;justify-content:space-between;align-items:flex-end;height:64px;">
+          <div style="width:257px;height:64px;display:flex;flex-direction:column;justify-content:space-between;">
+            <span id="sumin-fw-label" class="sumin" style="font-weight:600;font-size:16px;line-height:24px;letter-spacing:-0.03em;color:#8C8C8C;white-space:nowrap;">Font Weight — Medium</span>
+            <input type="range" class="bp-fw-slider" id="sumin-fw-slider" min="100" max="700" step="100" value="500"
+              style="background:linear-gradient(to right,#DA291C 0%,#DA291C 66.7%,#8C8C8C 66.7%,#8C8C8C 100%);"
+              oninput="(function(sl){var w=Number(sl.value);var labels={100:'Thin',200:'ExtraLight',300:'Light',400:'Regular',500:'Medium',600:'SemiBold',700:'Bold'};document.getElementById('sumin-fw-label').textContent='Font Weight \u2014 '+labels[w];var pct=((w-100)/600*100);sl.style.background='linear-gradient(to right,#DA291C 0%,#DA291C '+pct+'%,#8C8C8C '+pct+'%,#8C8C8C 100%)';document.getElementById('sumin-sans-upper').style.fontWeight=w;document.getElementById('sumin-sans-lower').style.fontWeight=w;})(this)" />
+          </div>
+          <a href="https://fonts.google.com/specimen/IBM+Plex+Sans" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:8px;background:#DA291C;color:#fff;font-family:'IBM Plex Sans',sans-serif;font-weight:500;font-size:16px;line-height:22px;padding:12px 16px;border-radius:4px;text-decoration:none;white-space:nowrap;">
+            Download IBM Plex Sans
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none"><path d="M5 12H19M19 12L12 5M19 12L12 19" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </div>
+      </section>
+
+      <!-- ── Typeface Showcase (static, both faces) ── -->
+      <section style="background:#000;width:100%;padding:80px 64px;box-sizing:border-box;display:flex;flex-direction:row;gap:40px;">
+        <div style="flex:1;">
+          <p class="sumin" style="color:#8C8C8C;font-size:14px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;margin:0 0 32px;">IBM Plex Sans</p>
+          <p style="font-family:'IBM Plex Sans',sans-serif;font-size:48px;line-height:56px;color:#fff;margin:0 0 24px;">Aa Bb Cc Dd Ee Ff Gg Hh Ii Jj Kk Ll Mm</p>
+          <p style="font-family:'IBM Plex Sans',sans-serif;font-size:48px;line-height:56px;color:#fff;margin:0 0 24px;">Nn Oo Pp Qq Rr Ss Tt Uu Vv Ww Xx Yy Zz</p>
+          <p style="font-family:'IBM Plex Sans',sans-serif;font-size:48px;line-height:56px;color:#fff;margin:0;">0 1 2 3 4 5 6 7 8 9</p>
+        </div>
+        <div style="flex:1;">
+          <p class="sumin-mono" style="color:#8C8C8C;font-size:14px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;margin:0 0 32px;">IBM Plex Mono</p>
+          <p style="font-family:'IBM Plex Mono',monospace;font-size:48px;line-height:56px;color:#fff;margin:0 0 24px;">Aa Bb Cc Dd Ee Ff Gg Hh Ii Jj Kk Ll Mm</p>
+          <p style="font-family:'IBM Plex Mono',monospace;font-size:48px;line-height:56px;color:#fff;margin:0 0 24px;">Nn Oo Pp Qq Rr Ss Tt Uu Vv Ww Xx Yy Zz</p>
+          <p style="font-family:'IBM Plex Mono',monospace;font-size:48px;line-height:56px;color:#fff;margin:0;">0 1 2 3 4 5 6 7 8 9</p>
+        </div>
+      </section>
+
+      <!-- ── BPImpactHero: Built by industry, made for impact ── -->
+      <section style="position:relative;width:100%;height:868px;overflow:hidden;">
+        <img src="/images/brand-playbook/hero-impact.jpg" alt="" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;" />
+        <div style="position:absolute;inset:0;background:rgba(0,0,0,0.20);"></div>
+        <div style="position:absolute;inset:0;display:flex;flex-direction:row;align-items:center;justify-content:space-between;padding:0 64px;box-sizing:border-box;overflow:hidden;">
+          <p class="sumin" style="font-weight:600;font-size:120px;line-height:120px;letter-spacing:-0.03em;color:#fff;margin:0;max-width:470px;">Built by industry,</p>
+          <p class="sumin" style="font-weight:600;font-size:120px;line-height:120px;letter-spacing:-0.03em;color:#fff;margin:0;max-width:488px;">made for impact</p>
+        </div>
+      </section>
+
+      <!-- ── BPMissionStatement (static reveal) ── -->
+      <section style="background:#000;display:flex;align-items:center;padding:160px 64px;box-sizing:border-box;width:100%;">
+        <p class="sumin" style="font-weight:500;font-size:80px;line-height:100px;color:#fff;margin:0;max-width:684px;">The catalyst for future change makers, driven by passion, lifelong &amp; applied learning and deep industry practice.</p>
+      </section>
+
+      <!-- ── BPColourGuide ── -->
+      <section style="width:100%;display:grid;grid-template-columns:450px 450px 1fr;grid-template-rows:450px 450px;overflow:hidden;">
+        <!-- SIT Red -->
+        <div class="bp-swatch" style="background:#DA291C;grid-column:1;grid-row:1;position:relative;" onclick="navigator.clipboard.writeText('#DA291C')">
+          <div style="position:absolute;top:53px;left:31px;display:flex;flex-direction:column;gap:8px;">
+            <span class="sumin-mono" style="font-size:14px;color:#fff;white-space:pre;">HEX:      #DA291C</span>
+            <span class="sumin-mono" style="font-size:14px;color:#fff;white-space:pre;">RGB:      218 / 41 / 28</span>
+            <span class="sumin-mono" style="font-size:14px;color:#fff;white-space:pre;">CMYK:  C0 M95 Y100 K0</span>
+            <span class="sumin-mono" style="font-size:14px;color:#fff;white-space:pre;">Pantone:  PANTONE 485C</span>
+          </div>
+          <span class="sumin" style="position:absolute;bottom:35px;left:31px;font-weight:500;font-size:24px;color:#fff;">SIT Red</span>
+        </div>
+        <!-- Photo -->
+        <div style="grid-column:1;grid-row:2;overflow:hidden;">
+          <img src="/images/brand-playbook/colours-photo.jpg" alt="" style="width:100%;height:100%;object-fit:cover;display:block;" />
+        </div>
+        <!-- SIT White -->
+        <div class="bp-swatch" style="background:#fff;grid-column:2;grid-row:1;position:relative;box-sizing:border-box;" onclick="navigator.clipboard.writeText('#FFFFFF')">
+          <div style="position:absolute;top:53px;left:31px;display:flex;flex-direction:column;gap:8px;">
+            <span class="sumin-mono" style="font-size:14px;color:#242424;white-space:pre;">HEX:      #FFFFFF</span>
+            <span class="sumin-mono" style="font-size:14px;color:#242424;white-space:pre;">RGB:      255 / 255 / 255</span>
+            <span class="sumin-mono" style="font-size:14px;color:#242424;white-space:pre;">CMYK:     C0 M0 Y0 K0</span>
+            <span class="sumin-mono" style="font-size:14px;color:#242424;white-space:pre;">Pantone:  PANTONE 000C</span>
+          </div>
+          <span class="sumin" style="position:absolute;bottom:35px;left:31px;font-weight:500;font-size:24px;color:#242424;">SIT White</span>
+        </div>
+        <!-- SIT Black -->
+        <div class="bp-swatch" style="background:#000;grid-column:2;grid-row:2;position:relative;" onclick="navigator.clipboard.writeText('#27251F')">
+          <div style="position:absolute;top:53px;left:31px;display:flex;flex-direction:column;gap:8px;">
+            <span class="sumin-mono" style="font-size:14px;color:#fff;white-space:pre;">HEX:       #27251F</span>
+            <span class="sumin-mono" style="font-size:14px;color:#fff;white-space:pre;">RGB:      39 / 37 / 31</span>
+            <span class="sumin-mono" style="font-size:14px;color:#fff;white-space:pre;">CMYK:  C0 M95 Y0 K100</span>
+            <span class="sumin-mono" style="font-size:14px;color:#fff;white-space:pre;">Pantone:  PANTONE BLACK C</span>
+          </div>
+          <span class="sumin" style="position:absolute;bottom:35px;left:31px;font-weight:500;font-size:24px;color:#fff;">SIT Black</span>
+        </div>
+        <!-- Statement panel -->
+        <div style="grid-column:3;grid-row:1/3;background:#DA291C;position:relative;">
+          <p class="sumin" style="position:absolute;top:49px;left:30px;right:30px;font-weight:500;font-size:80px;line-height:72px;color:#fff;margin:0;">Made for industries of tomorrow</p>
+        </div>
+      </section>
+
+      <!-- ── BPSecondaryColourPalette ── -->
+      <section style="width:100%;background:#fff;">
+        <!-- Burgundy row -->
+        <div style="display:grid;grid-template-columns:repeat(4,1fr);">
+          <div class="bp-swatch" style="background:#912F46;height:200px;position:relative;" onclick="navigator.clipboard.writeText('#912F46')"><div style="position:absolute;top:24px;left:24px;display:flex;flex-direction:column;gap:8px;"><span class="sumin-mono" style="font-size:14px;color:#fff;">CMYK 0, 68, 52, 43</span><span class="sumin-mono" style="font-size:14px;color:#fff;">RGB 145, 47, 70</span><span class="sumin-mono" style="font-size:14px;color:#fff;">HEX/HTML #912F46</span><span class="sumin-mono" style="font-size:14px;color:#fff;">PANTONE 7637 C</span></div></div>
+          <div class="bp-swatch" style="background:#FABBC8;height:200px;position:relative;" onclick="navigator.clipboard.writeText('#FABBC8')"><span class="sumin" style="position:absolute;bottom:24px;left:24px;font-weight:500;font-size:24px;color:#912F46;">Promise Pink</span></div>
+          <div class="bp-swatch" style="background:#FCD6DE;height:200px;" onclick="navigator.clipboard.writeText('#FCD6DE')"></div>
+          <div class="bp-swatch" style="background:#FDE9EE;height:200px;" onclick="navigator.clipboard.writeText('#FDE9EE')"></div>
+        </div>
+        <!-- Steel blue row -->
+        <div style="display:grid;grid-template-columns:repeat(4,1fr);">
+          <div class="bp-swatch" style="background:#425563;height:200px;position:relative;" onclick="navigator.clipboard.writeText('#425563')"><div style="position:absolute;top:24px;left:24px;display:flex;flex-direction:column;gap:8px;"><span class="sumin-mono" style="font-size:14px;color:#fff;">CMYK 33, 14, 0, 61</span><span class="sumin-mono" style="font-size:14px;color:#fff;">RGB 66, 85, 99</span><span class="sumin-mono" style="font-size:14px;color:#fff;">HEX/HTML #425563</span><span class="sumin-mono" style="font-size:14px;color:#fff;">PANTONE 7545 C</span></div></div>
+          <div class="bp-swatch" style="background:#B9D9EB;height:200px;position:relative;" onclick="navigator.clipboard.writeText('#B9D9EB')"><span class="sumin" style="position:absolute;bottom:24px;left:24px;font-weight:500;font-size:24px;color:#425563;">Horizon Blue</span></div>
+          <div class="bp-swatch" style="background:#D6EAF4;height:200px;" onclick="navigator.clipboard.writeText('#D6EAF4')"></div>
+          <div class="bp-swatch" style="background:#EBF5FA;height:200px;" onclick="navigator.clipboard.writeText('#EBF5FA')"></div>
+        </div>
+        <!-- Gold row -->
+        <div style="display:grid;grid-template-columns:repeat(4,1fr);">
+          <div class="bp-swatch" style="background:#897A27;height:200px;position:relative;" onclick="navigator.clipboard.writeText('#897A27')"><div style="position:absolute;top:24px;left:24px;display:flex;flex-direction:column;gap:8px;"><span class="sumin-mono" style="font-size:14px;color:#fff;">CMYK 0, 11, 72, 46</span><span class="sumin-mono" style="font-size:14px;color:#fff;">RGB 137, 122, 39</span><span class="sumin-mono" style="font-size:14px;color:#fff;">HEX/HTML #897A27</span></div></div>
+          <div class="bp-swatch" style="background:#F2F0A1;height:200px;position:relative;" onclick="navigator.clipboard.writeText('#F2F0A1')"><span class="sumin" style="position:absolute;bottom:24px;left:24px;font-weight:500;font-size:24px;color:#897A27;">Rise Yellow</span></div>
+          <div class="bp-swatch" style="background:#F7F6C8;height:200px;" onclick="navigator.clipboard.writeText('#F7F6C8')"></div>
+          <div class="bp-swatch" style="background:#FBFBE4;height:200px;" onclick="navigator.clipboard.writeText('#FBFBE4')"></div>
+        </div>
+        <!-- Purple row -->
+        <div style="display:grid;grid-template-columns:repeat(4,1fr);">
+          <div class="bp-swatch" style="background:#535486;height:200px;position:relative;" onclick="navigator.clipboard.writeText('#535486')"><div style="position:absolute;top:24px;left:24px;display:flex;flex-direction:column;gap:8px;"><span class="sumin-mono" style="font-size:14px;color:#fff;">CMYK 38, 37, 0, 47</span><span class="sumin-mono" style="font-size:14px;color:#fff;">RGB 83, 84, 134</span><span class="sumin-mono" style="font-size:14px;color:#fff;">HEX/HTML #535486</span><span class="sumin-mono" style="font-size:14px;color:#fff;">PANTONE 7673 C</span></div></div>
+          <div class="bp-swatch" style="background:#B6B8DC;height:200px;position:relative;" onclick="navigator.clipboard.writeText('#B6B8DC')"><span class="sumin" style="position:absolute;bottom:24px;left:24px;font-weight:500;font-size:24px;color:#535486;">Vision Purple</span></div>
+          <div class="bp-swatch" style="background:#D5D6EB;height:200px;" onclick="navigator.clipboard.writeText('#D5D6EB')"></div>
+          <div class="bp-swatch" style="background:#EAEAF5;height:200px;" onclick="navigator.clipboard.writeText('#EAEAF5')"></div>
+        </div>
+        <!-- Forest row -->
+        <div style="display:grid;grid-template-columns:repeat(4,1fr);">
+          <div class="bp-swatch" style="background:#44693D;height:200px;position:relative;" onclick="navigator.clipboard.writeText('#44693D')"><div style="position:absolute;top:24px;left:24px;display:flex;flex-direction:column;gap:8px;"><span class="sumin-mono" style="font-size:14px;color:#fff;">CMYK 35, 0, 42, 59</span><span class="sumin-mono" style="font-size:14px;color:#fff;">RGB 68, 105, 61</span><span class="sumin-mono" style="font-size:14px;color:#fff;">HEX/HTML #44693D</span><span class="sumin-mono" style="font-size:14px;color:#fff;">PANTONE 7743 C</span></div></div>
+          <div class="bp-swatch" style="background:#B9DCD2;height:200px;position:relative;" onclick="navigator.clipboard.writeText('#B9DCD2')"><span class="sumin" style="position:absolute;bottom:24px;left:24px;font-weight:500;font-size:24px;color:#44693D;">Flourish Green</span></div>
+          <div class="bp-swatch" style="background:#D6EDE6;height:200px;" onclick="navigator.clipboard.writeText('#D6EDE6')"></div>
+          <div class="bp-swatch" style="background:#EBF6F2;height:200px;" onclick="navigator.clipboard.writeText('#EBF6F2')"></div>
+        </div>
+      </section>
+
+      <!-- ── BPRotatingCube (as card grid) ── -->
+      <section style="background:#000;padding:80px 64px;box-sizing:border-box;width:100%;">
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px;">
+          <div style="background:#DA291C;padding:40px 24px;"><p class="sumin" style="font-weight:600;font-size:32px;line-height:40px;letter-spacing:-0.03em;color:#fff;margin:0;">We provide clear pathways to industry success.</p></div>
+          <div style="background:#DA291C;padding:40px 24px;"><p class="sumin" style="font-weight:600;font-size:32px;line-height:40px;letter-spacing:-0.03em;color:#fff;margin:0;">We groom learners to be leaders by showing how soft skills are applied with technical proficiency.</p></div>
+          <div style="background:#DA291C;padding:40px 24px;"><p class="sumin" style="font-weight:600;font-size:32px;line-height:40px;letter-spacing:-0.03em;color:#fff;margin:0;">We help industry solve for tomorrow while preparing learners for it.</p></div>
+          <div style="background:#DA291C;padding:40px 24px;"><p class="sumin" style="font-weight:600;font-size:32px;line-height:40px;letter-spacing:-0.03em;color:#fff;margin:0;">We help industry build the skills it needs, at scale.</p></div>
+          <div style="background:#DA291C;padding:40px 24px;"><p class="sumin" style="font-weight:600;font-size:32px;line-height:40px;letter-spacing:-0.03em;color:#fff;margin:0;">We continually drive change in industry and society.</p></div>
+          <div style="background:#DA291C;padding:40px 24px;"><p class="sumin" style="font-weight:600;font-size:32px;line-height:40px;letter-spacing:-0.03em;color:#fff;margin:0;">We show how education and innovation can lead to more sustainable outcomes.</p></div>
+        </div>
+      </section>
+
+      <!-- ── Brand Application Image ── -->
+      <img src="/images/brand-playbook/brand-application-full.png" alt="SIT brand application in context" style="display:block;width:100%;height:868px;object-fit:cover;object-position:center;" />
+
+      <!-- ── BPIndustryStatement (static) ── -->
+      <section style="background:#fff;display:flex;align-items:center;justify-content:flex-end;padding:160px 64px;box-sizing:border-box;width:100%;">
+        <p class="sumin" style="font-weight:500;font-size:80px;line-height:100px;color:#000;margin:0;width:681px;flex-shrink:0;">We design confidence through outcomes validated with the industry.</p>
+      </section>
+
+      <!-- ── Billboard Image ── -->
+      <img src="/images/brand-playbook/billboard.jpg" alt="SIT brand billboard" style="display:block;width:100%;height:868px;object-fit:cover;object-position:center;" />
+
+      <!-- ── BPFocusMark ── -->
+      <section style="width:100%;height:700px;background:#F4F3EF;display:flex;align-items:center;justify-content:center;overflow:hidden;box-sizing:border-box;">
+        <div style="transform:rotate(-1deg);background:#DA291C;padding:5px 40px;display:inline-block;">
+          <span class="sumin" style="font-weight:600;font-size:200px;line-height:200px;letter-spacing:-6px;color:#fff;display:block;white-space:nowrap;">Focus Mark</span>
+        </div>
+      </section>
+
+      <!-- ── BPFocusMarkInfo ── -->
+      <section class="sumin" style="background:#fff;width:100%;box-sizing:border-box;padding:128px 64px;display:flex;flex-direction:row;justify-content:flex-end;gap:10px;">
+        <div style="width:683px;flex-shrink:0;">
+          <p style="font-weight:600;font-size:40px;line-height:52px;color:#242424;margin:0;">Visual System</p>
+        </div>
+        <div style="width:682px;flex-shrink:0;display:flex;flex-direction:column;gap:41px;">
+          <p style="font-weight:400;font-size:32px;line-height:41.6px;color:#242424;margin:0;">The Focus Mark is SIT's visual device for highlighting key points. Set at a 1° angle, it suggests that even a slight but deliberate shift in focus can lead to stronger relevance in industry.</p>
+          <p style="font-weight:400;font-size:32px;line-height:41.6px;color:#242424;margin:0;">This is an internal idea that informs the system, rather than a message to be explicitly communicated.</p>
+        </div>
+      </section>
+
+      <!-- ── BPInstagramShowcase ── -->
+      <section style="width:100%;display:flex;">
+        <img src="/images/brand-playbook/ig_black.png" alt="Instagram post — dark" style="width:756px;height:865px;display:block;flex-shrink:0;" />
+        <img src="/images/brand-playbook/ig_red.png"   alt="Instagram post — red"  style="width:756px;height:865px;display:block;flex-shrink:0;" />
+      </section>
+
+      <!-- ── BPPhoneMockup ── -->
+      <section style="width:100%;height:885px;position:relative;overflow:hidden;">
+        <img src="/images/brand-playbook/bp-phone-mockup.jpg" alt="SIT Instagram story" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;" />
+        <div style="position:absolute;left:606px;top:161px;width:30px;height:37px;border-radius:50%;background:#F8F3F2;pointer-events:none;"></div>
+        <img src="/images/brand-playbook/bp-sit-mark.png" alt="" style="position:absolute;left:609px;top:172px;width:18px;height:17px;pointer-events:none;" />
+      </section>
+
+      <!-- ── BPClosing ── -->
+      <section class="sumin" style="background:#fff;min-height:817px;display:flex;align-items:flex-end;justify-content:space-between;padding:0 64px 80px;box-sizing:border-box;width:100%;">
+        <div>
+          <span style="font-size:140px;line-height:140px;font-weight:700;letter-spacing:-0.03em;color:#1a1a1a;display:block;">The University</span>
+          <span style="font-size:140px;line-height:140px;font-weight:700;letter-spacing:-0.03em;color:#DA291C;display:block;">for Industry</span>
+        </div>
+        <img src="/images/brand-playbook/sit-logo.png" alt="Singapore Institute of Technology" style="width:251px;height:116px;object-fit:contain;flex-shrink:0;" />
+      </section>
+    `
   }
 
   /* ════════════════ FOC — FUTURE OF COMMUNICATIONS ════════════════ */
@@ -2675,9 +2950,8 @@
     btn.className = `minimize-btn ${config.btnClass} visible`;
 
     if (section === 'brand') {
-      content.classList.add('brand-body');
-      content.innerHTML = renderBrandContent();
-      initBrand3DTilt(content);
+      content.classList.add('editorial-body');
+      content.innerHTML = renderBrandContent_sumin();
     } else if (section === 'u4i') {
       content.classList.add('editorial-body');
       content.innerHTML = renderU4IContent();
