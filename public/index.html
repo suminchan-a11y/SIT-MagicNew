@@ -2343,7 +2343,7 @@
       </section>
 
       <!-- ── U4IManifesto: Scroll-driven stanza reveal ── -->
-      <section id="u4i-manifesto-scroll" style="position:relative;height:780vh;background:#fff;">
+      <section id="u4i-manifesto-scroll" style="position:relative;height:780vh;min-height:780vh;flex-shrink:0;background:#fff;">
         <div id="u4i-manifesto-stage" style="position:sticky;top:0;height:100vh;overflow:hidden;">
 
           <div class="u4i-stanza" style="position:absolute;inset:0;opacity:0;display:flex;align-items:center;padding:0 64px 0 234px;box-sizing:border-box;">
@@ -3047,8 +3047,12 @@ We are building a future we can call our own.
       if (manifestoSection && stanzaEls.length) {
         const PADDING = 30 * window.innerHeight;
         const BUDGET  = 120 * window.innerHeight;
+        // Compute section's top offset relative to content at mount time (before any scroll)
+        const sectionOffsetTop = manifestoSection.getBoundingClientRect().top
+                                - content.getBoundingClientRect().top
+                                + content.scrollTop;
         const onManifestoScroll = () => {
-          const scrolled = content.scrollTop - manifestoSection.offsetTop;
+          const scrolled = content.scrollTop - sectionOffsetTop;
           stanzaEls.forEach((el, i) => {
             const t = (scrolled - PADDING - i * BUDGET) / BUDGET;
             let opacity = 0;
