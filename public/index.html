@@ -3032,7 +3032,7 @@ We are building a future we can call our own.
       if (u4iH1) {
         const obs = new IntersectionObserver((entries) => {
           if (entries[0].isIntersecting) { u4iH1.classList.add('is-visible'); obs.disconnect(); }
-        }, { root: content, threshold: 0.15 });
+        }, { root: content, threshold: 0.5 });
         obs.observe(u4iH1);
       }
     } else if (section === 'foc') {
