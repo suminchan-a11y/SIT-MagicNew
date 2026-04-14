@@ -3752,8 +3752,8 @@ We are building a future we can call our <span class="manifesto-hover-word" styl
       content._manifestoGifCleanup = () => { gifEl.remove(); };
 
     } else if (section === 'foc') {
-      content.classList.add('editorial-body');
-      content.innerHTML = renderFOCContent();
+      content.innerHTML = '<iframe src="/foc" style="width:100%;height:100vh;border:none;display:block;"></iframe>';
+      return;
     } else if (section === 'tools') {
       content.classList.add('editorial-body');
       content.innerHTML = renderToolsContent();
