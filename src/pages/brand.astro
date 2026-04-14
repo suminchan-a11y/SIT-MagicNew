@@ -1,42 +1,22 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
+export const prerender = true;
+import '../styles/global.css';
+import '../styles/tokens.css';
+import BrandPlaybookClient from '../components/brand-playbook/BrandPlaybookClient';
 ---
 
-<BaseLayout title="Our Brand — SIT Magic">
-  <!-- Human mode -->
-  <div class="human-content">
-    <div class="hero">
-      <div class="hero-inner">
-        <h1 class="text-5xl font-semibold tracking-tight" style="color: #e5e5e5; line-height: 1.1; margin: 0 0 16px;">Our Brand</h1>
-        <p class="text-lg" style="color: rgba(229,229,229,0.5); margin: 0 0 12px;">Identity, voice, guidelines, photography</p>
-        <p class="font-mono text-sm" style="color: rgba(229,229,229,0.35); margin: 0;">Content from brand playbook — coming soon</p>
-      </div>
-    </div>
-  </div>
-
-  <!-- Agent mode -->
-  <div class="agent-content" style="max-width: 48rem; margin: 0 auto; padding: 5rem 1.5rem; font-family: 'IBM Plex Mono', monospace; font-size: 0.875rem; color: rgba(229,229,229,0.6);">
-    <p style="margin: 0 0 8px;"># sit-magic / brand</p>
-    <p style="margin: 0 0 8px;">Brand identity, voice, guidelines, photography.</p>
-    <br />
-    <p style="margin: 0 0 8px;">## Documentation</p>
-    <p style="margin: 0 0 4px;">→ <a href="/docs/brand.md" style="color: #E4002B;">/docs/brand.md</a></p>
-    <p style="margin: 0 0 4px;">→ <a href="/docs/brand/voice.md" style="color: #E4002B;">/docs/brand/voice.md</a></p>
-    <p style="margin: 0;">→ <a href="/docs/brand/terminology.md" style="color: #E4002B;">/docs/brand/terminology.md</a></p>
-  </div>
-</BaseLayout>
-
-<style>
-  .hero {
-    min-height: 80vh;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 48px 24px;
-    text-align: center;
-  }
-
-  .hero-inner {
-    max-width: 640px;
-  }
-</style>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Our Brand — SIT Magic</title>
+    <link rel="icon" href="/favicon.ico" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;600&display=swap" rel="stylesheet" />
+  </head>
+  <body style="margin: 0; padding: 0; background: #ffffff;">
+    <BrandPlaybookClient client:load />
+  </body>
+</html>
