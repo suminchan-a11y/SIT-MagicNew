@@ -2333,6 +2333,23 @@
           opacity: 1;
           transform: translateY(0);
         }
+        .manifesto-gif {
+          position: absolute;
+          right: 64px;
+          top: 50%;
+          transform: translateY(-50%);
+          width: 280px;
+          height: 200px;
+          border-radius: 16px;
+          background: rgba(0,0,0,0.08);
+          opacity: 0;
+          pointer-events: none;
+          transition: opacity 0.4s ease;
+          z-index: 10;
+        }
+        .manifesto-gif.visible {
+          opacity: 1;
+        }
       </style>
 
       <!-- ── Prototype canvas hero ── -->
@@ -2371,7 +2388,7 @@ And every learner becomes a practitioner.</p>
           </div>
           <p class="manifesto-stanza" style="font-family:'IBM Plex Sans',sans-serif;font-size:48px;line-height:64px;font-weight:400;color:#242424;margin:0;white-space:pre;">This is the Singapore Institute of Technology.
 Where every lab, every project,
-is a launchpad.</p>
+is a <span class="manifesto-hover-word" style="cursor:default;">launchpad</span>.</p>
           <p class="manifesto-stanza" style="font-family:'IBM Plex Sans',sans-serif;font-size:48px;line-height:64px;font-weight:400;color:#242424;margin:0;white-space:pre;">We don't just study challenges.
 We co-create solutions.
 Action-oriented. Market-tested.
@@ -3003,6 +3020,7 @@ We are building a future we can call our own.</p>
     if (content._brandSurfaceCleanup) { content._brandSurfaceCleanup(); content._brandSurfaceCleanup = null; }
     if (content._editorialSurfaceCleanup) { content._editorialSurfaceCleanup(); content._editorialSurfaceCleanup = null; }
     if (content._manifestoObsCleanup) { content._manifestoObsCleanup(); content._manifestoObsCleanup = null; }
+    if (content._manifestoGifCleanup) { content._manifestoGifCleanup(); content._manifestoGifCleanup = null; }
 
     content.classList.remove('brand-body');
     content.classList.remove('editorial-body');
@@ -3046,6 +3064,20 @@ We are building a future we can call our own.</p>
         stanzas.forEach(s => stanzaObs.observe(s));
         content._manifestoObsCleanup = () => stanzaObs.disconnect();
       }
+
+      // Manifesto gif overlay — fades in on .manifesto-hover-word hover
+      const chrome = document.getElementById('zoomedChrome');
+      const gifEl = document.createElement('div');
+      gifEl.className = 'manifesto-gif';
+      chrome.appendChild(gifEl);
+      const hoverWords = content.querySelectorAll('.manifesto-hover-word');
+      const showGif = () => gifEl.classList.add('visible');
+      const hideGif = () => gifEl.classList.remove('visible');
+      hoverWords.forEach(w => {
+        w.addEventListener('mouseenter', showGif);
+        w.addEventListener('mouseleave', hideGif);
+      });
+      content._manifestoGifCleanup = () => { gifEl.remove(); };
 
     } else if (section === 'foc') {
       content.classList.add('editorial-body');
@@ -3109,6 +3141,7 @@ We are building a future we can call our own.</p>
     if (content._brandSurfaceCleanup) { content._brandSurfaceCleanup(); content._brandSurfaceCleanup = null; }
     if (content._editorialSurfaceCleanup) { content._editorialSurfaceCleanup(); content._editorialSurfaceCleanup = null; }
     if (content._manifestoObsCleanup) { content._manifestoObsCleanup(); content._manifestoObsCleanup = null; }
+    if (content._manifestoGifCleanup) { content._manifestoGifCleanup(); content._manifestoGifCleanup = null; }
 
     content.classList.remove('brand-body');
     content.classList.remove('editorial-body');
