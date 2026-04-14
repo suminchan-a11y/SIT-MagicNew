@@ -15,6 +15,11 @@ export default defineConfig({
     ssr: {
       noExternal: ['react', 'react-dom'],
     },
+    server: {
+      watch: {
+        ignored: ['**/.worktrees/**'],
+      },
+    },
   },
 
   integrations: [react()],
