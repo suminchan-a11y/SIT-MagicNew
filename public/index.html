@@ -3672,6 +3672,7 @@ We are building a future we can call our <span class="manifesto-hover-word" styl
     if (content._editorialSurfaceCleanup) { content._editorialSurfaceCleanup(); content._editorialSurfaceCleanup = null; }
     if (content._manifestoObsCleanup) { content._manifestoObsCleanup(); content._manifestoObsCleanup = null; }
     if (content._manifestoGifCleanup) { content._manifestoGifCleanup(); content._manifestoGifCleanup = null; }
+    if (content._focEmbedCleanup) { content._focEmbedCleanup(); content._focEmbedCleanup = null; }
 
     content.classList.remove('brand-body');
     content.classList.remove('editorial-body');
@@ -3692,8 +3693,8 @@ We are building a future we can call our <span class="manifesto-hover-word" styl
     btn.className = `minimize-btn ${config.btnClass} visible`;
 
     if (section === 'brand') {
-      content.innerHTML = '<iframe src="/brand" style="width:100%;height:100vh;border:none;display:block;"></iframe>';
-      return;
+      content.classList.add('editorial-body');
+      content.innerHTML = renderBrandContent_sumin();
     } else if (section === 'u4i') {
       content.classList.add('editorial-body');
       content.innerHTML = renderU4IContent();
@@ -3752,8 +3753,24 @@ We are building a future we can call our <span class="manifesto-hover-word" styl
       content._manifestoGifCleanup = () => { gifEl.remove(); };
 
     } else if (section === 'foc') {
-      content.innerHTML = '<iframe src="/foc" style="width:100%;height:100vh;border:none;display:block;"></iframe>';
-      return;
+      content.classList.add('editorial-body');
+      content.innerHTML = `
+        <div class="section-hero" style="position:relative;overflow:hidden;background:#1a1a1a;">
+          <canvas id="canvas-zoomed" style="position:absolute;inset:0;width:100%;height:100%;z-index:0;"></canvas>
+          <h1 style="position:relative;z-index:1;color:#fff;">Future of<br>Communications.</h1>
+          <p class="hero-sub" style="position:absolute;bottom:36px;left:50%;transform:translateX(-50%);margin:0;color:rgba(255,255,255,0.5);">Singapore Institute of Technology · Communications Strategy</p>
+        </div>
+        <iframe id="foc-embed-frame" src="/foc-embed" style="width:100%;height:4000px;border:none;display:block;" scrolling="no"></iframe>
+      `;
+      // Auto-size iframe to its content height
+      const focFrame = content.querySelector('#foc-embed-frame');
+      const onFocHeight = (e) => {
+        if (e.data?.type === 'foc-embed-height') {
+          focFrame.style.height = e.data.height + 'px';
+        }
+      };
+      window.addEventListener('message', onFocHeight);
+      content._focEmbedCleanup = () => window.removeEventListener('message', onFocHeight);
     } else if (section === 'tools') {
       content.classList.add('editorial-body');
       content.innerHTML = renderToolsContent();
@@ -3814,6 +3831,7 @@ We are building a future we can call our <span class="manifesto-hover-word" styl
     if (content._editorialSurfaceCleanup) { content._editorialSurfaceCleanup(); content._editorialSurfaceCleanup = null; }
     if (content._manifestoObsCleanup) { content._manifestoObsCleanup(); content._manifestoObsCleanup = null; }
     if (content._manifestoGifCleanup) { content._manifestoGifCleanup(); content._manifestoGifCleanup = null; }
+    if (content._focEmbedCleanup) { content._focEmbedCleanup(); content._focEmbedCleanup = null; }
 
     content.classList.remove('brand-body');
     content.classList.remove('editorial-body');
