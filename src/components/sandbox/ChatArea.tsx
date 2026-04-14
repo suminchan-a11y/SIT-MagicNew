@@ -129,8 +129,13 @@ export function ChatArea({ conversation, personas, title, isTyping, onSendMessag
           cursor: 'pointer', flexShrink: 0,
         }}
       >
-        <div style={{ fontSize: 15, fontWeight: 600, color: '#000', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' as const, flex: 1, marginRight: 12 }}>
-          {title}
+        <div style={{ fontSize: 15, fontWeight: 600, color: '#000', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', flex: 1, marginRight: 12 }}>
+          {title.includes('|') ? (
+            <>
+              {title.replace('|', '')}
+              <span style={{ color: '#E4002B', fontWeight: 300 }}>|</span>
+            </>
+          ) : title}
         </div>
         <div style={{ display: 'flex', gap: 6, flexShrink: 0 }}>
           {members.map(p => <PersonaAvatar key={p.id} persona={p} />)}

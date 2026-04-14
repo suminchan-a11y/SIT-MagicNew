@@ -61,6 +61,7 @@ export function PersonaProfile({ persona }: Props) {
           "{persona.livedExperience}"
         </div>
 
+        <Section title="Influences" items={persona.influences} />
         <Section title="Behaviours" items={persona.behaviours} />
         <Section title="Barriers" items={persona.barriers} />
         <Section title="Motivations" items={persona.motivations} />

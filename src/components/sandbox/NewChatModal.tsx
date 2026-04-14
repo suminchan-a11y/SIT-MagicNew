@@ -53,7 +53,7 @@ export function NewChatModal({ personas, onStart, onClose }: Props) {
         {/* Body: profile left, list right */}
         <div style={{ display: 'flex', flex: 1, overflow: 'hidden' }}>
           {/* Left: profile */}
-          <div style={{ width: 320, borderRight: '1px solid rgba(0,0,0,0.07)', overflowY: 'auto' as const }}>
+          <div style={{ width: 380, borderRight: '1px solid rgba(0,0,0,0.07)', overflowY: 'auto' as const }}>
             {selectedPersona && <PersonaProfile persona={selectedPersona} />}
           </div>
 
