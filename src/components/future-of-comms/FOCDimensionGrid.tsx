@@ -173,6 +173,115 @@ const POPUP: Record<"LEARNERS" | "INDUSTRY", PopupMap> = {
   },
 };
 
+// ── New-style modal popup data ────────────────────────────────────────────────
+type ModalSection = { title: string; items: string[] };
+type ModalPopup   = { dimension: string; image: string; sections: ModalSection[] };
+
+const LABEL_POPUPS: Record<string, ModalPopup> = {
+  experience: {
+    dimension: "Experience",
+    image: "/images/future-of-comms/experience-popup.png",
+    sections: [
+      {
+        title: "Digital Wayfinding",
+        items: [
+          "Unified navigation taxonomy across all learner-facing channels",
+          "Task-based entry points organised around what learners need to do",
+          "Cross-platform breadcrumbs and wayfinding cues",
+          "Progressive disclosure, most relevant options first",
+        ],
+      },
+      {
+        title: "Insight & Support Layer",
+        items: [
+          "Partner-facing data dashboards",
+          "Self-service access to reports and engagement history",
+        ],
+      },
+      {
+        title: "Partner Intelligence Hub",
+        items: [
+          "Unified partner view — single interface consolidating all relationship data",
+          "Cross-division relationship mapping and contact history",
+          "Partner profile dashboard with engagement timeline",
+        ],
+      },
+    ],
+  },
+  systems: {
+    dimension: "System",
+    image: "/images/future-of-comms/systems-popup.png",
+    sections: [
+      {
+        title: "Platform Coherence",
+        items: [
+          "Unified student home base",
+          "Cross-system data flow between IN4SIT, XSite, ReadyTalent, SIT Connects",
+          "Lifecycle trigger engine using SIS milestone data",
+        ],
+      },
+      {
+        title: "Community Engine",
+        items: [
+          "Peer connection features with clear consent boundaries",
+          "Ambassador and creator systems for authentic peer proof",
+          "Interest-based community spaces with privacy-respecting defaults",
+        ],
+      },
+      {
+        title: "Responsiveness Engine",
+        items: [
+          "Automated follow-up triggers after partner interactions",
+          "SLA-driven response tracking",
+        ],
+      },
+      {
+        title: "Personalisation Engine",
+        items: [
+          "Behaviour-driven content adaptation",
+          "Consent-managed data sharing between partner-facing systems",
+        ],
+      },
+    ],
+  },
+  channels: {
+    dimension: "Channels",
+    image: "/images/future-of-comms/channels-popup.png",
+    sections: [
+      {
+        title: "Channel Clarity",
+        items: [
+          "Channel role charter defining each platform's job",
+          "Routing standards — every post or email includes an explicit next step",
+          "Reduce accidental overlap",
+        ],
+      },
+      {
+        title: "Community Engine",
+        items: [
+          "Peer connection features with clear consent boundaries",
+          "Ambassador and creator systems for authentic peer proof",
+          "Interest-based community spaces with privacy-respecting defaults",
+        ],
+      },
+      {
+        title: "Partner Segmentation",
+        items: [
+          "Segment-driven engagement tiers",
+          "Differentiated communication cadences by partner segment",
+        ],
+      },
+      {
+        title: "Personalisation Engine",
+        items: [
+          "Behaviour-driven content adaptation",
+          "Consent-managed data sharing between partner-facing systems",
+        ],
+      },
+    ],
+  },
+};
+
 // ── Label anchors + elastic waypoints ───────────────────────────────────────
 const ITEMS = [
   {
@@ -309,6 +418,11 @@ export default function FOCDimensionGrid({ activeTab = "LEARNERS" }: Props) {
   // Pending timeouts for sequential popup reveal
   const pendingTimeouts = useRef<ReturnType<typeof setTimeout>[]>([]);
 
+  // New-style modal state
+  const [modalId,      setModalId]      = useState<string | null>(null);
+  const [modalMounted, setModalMounted] = useState(false);
+  const [modalVisible, setModalVisible] = useState(false);
+
   // ── Animation loop ─────────────────────────────────────────────────────
   useEffect(() => {
     if (isMobile) return;
@@ -401,7 +515,44 @@ export default function FOCDimensionGrid({ activeTab = "LEARNERS" }: Props) {
     };
   }, []);
 
+  // ── Modal animation — double-RAF so initial state paints before transition ──
+  useEffect(() => {
+    if (!modalMounted) return;
+    const id = requestAnimationFrame(() =>
+      requestAnimationFrame(() => setModalVisible(true))
+    );
+    return () => cancelAnimationFrame(id);
+  }, [modalMounted]);
+
+  // Modal Escape key
+  useEffect(() => {
+    if (!modalMounted) return;
+    const handler = (e: KeyboardEvent) => { if (e.key === "Escape") closeModal(); };
+    document.addEventListener("keydown", handler);
+    return () => document.removeEventListener("keydown", handler);
+  }, [modalMounted]);
+
+  // Body scroll lock while modal is open
+  useEffect(() => {
+    document.body.style.overflow = modalMounted ? "hidden" : "";
+    return () => { document.body.style.overflow = ""; };
+  }, [modalMounted]);
+
   // ── Handlers ────────────────────────────────────────────────────────────
+  function openModal(id: string) {
+    setModalId(id);
+    setModalVisible(false);
+    setModalMounted(true);
+  }
+
+  function closeModal() {
+    setModalVisible(false);
+    setTimeout(() => {
+      setModalMounted(false);
+      setModalId(null);
+    }, 350);
+  }
+
   function handleEnter() {
     if (pausedAt.current === null) pausedAt.current = performance.now();
   }
@@ -415,6 +566,13 @@ export default function FOCDimensionGrid({ activeTab = "LEARNERS" }: Props) {
   function handleLabelClick(item: typeof ITEMS[0], e: React.MouseEvent) {
     e.stopPropagation();
 
+    // New-style modal popup
+    if (LABEL_POPUPS[item.id]) {
+      openModal(item.id);
+      return;
+    }
+
+    // Legacy floating popup
     // Cancel any in-flight sequential reveals
     pendingTimeouts.current.forEach(clearTimeout);
     pendingTimeouts.current = [];
@@ -617,6 +775,172 @@ export default function FOCDimensionGrid({ activeTab = "LEARNERS" }: Props) {
           </div>
         );
       })}
+
+      {/* ── New-style modal popup ─────────────────────────────────────────── */}
+      {modalMounted && (() => {
+        const popup = modalId ? LABEL_POPUPS[modalId] : null;
+        if (!popup) return null;
+        const ease = "cubic-bezier(0.25, 0.46, 0.45, 0.94)";
+        return (
+          <div
+            onClick={closeModal}
+            style={{
+              position: "fixed",
+              inset: 0,
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              padding: "0 64px",
+              backgroundColor: modalVisible ? "rgba(0,0,0,0.55)" : "rgba(0,0,0,0)",
+              transition: `background-color 300ms ${ease}`,
+              zIndex: 1200,
+              boxSizing: "border-box",
+            }}
+          >
+            <div
+              onClick={(e) => e.stopPropagation()}
+              style={{
+                width: "100%",
+                maxWidth: 1384,
+                maxHeight: "calc(100vh - 80px)",
+                overflowY: "auto",
+                backgroundColor: "#ffffff",
+                borderRadius: 4,
+                boxSizing: "border-box",
+                padding: "80px 64px 128px",
+                display: "flex",
+                flexDirection: "column",
+                gap: 24,
+                opacity: modalVisible ? 1 : 0,
+                transform: modalVisible ? "translateY(0) scale(1)" : "translateY(16px) scale(0.97)",
+                transition: `opacity 300ms ${ease}, transform 380ms ${ease}`,
+              }}
+            >
+              {/* Close button — top right */}
+              <div style={{ display: "flex", justifyContent: "flex-end" }}>
+                <button
+                  onClick={closeModal}
+                  style={{
+                    width: 32,
+                    height: 32,
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    background: "none",
+                    border: "none",
+                    cursor: "pointer",
+                    padding: 0,
+                    flexShrink: 0,
+                  }}
+                  aria-label="Close"
+                >
+                  <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+                    <path d="M1 1L13 13M13 1L1 13" stroke="#242424" strokeWidth="1.5" strokeLinecap="round"/>
+                  </svg>
+                </button>
+              </div>
+
+              {/* Content — image left, text right */}
+              <div
+                style={{
+                  display: "flex",
+                  flexDirection: "row",
+                  gap: 47,
+                  alignItems: "center",
+                }}
+              >
+                {/* Image with zoom-in effect */}
+                <div
+                  style={{
+                    width: 559,
+                    height: 559,
+                    flexShrink: 0,
+                    borderRadius: 4,
+                    overflow: "hidden",
+                  }}
+                >
+                  <img
+                    src={popup.image}
+                    alt=""
+                    style={{
+                      width: "100%",
+                      height: "100%",
+                      objectFit: "cover",
+                      display: "block",
+                      transform: modalVisible ? "scale(1)" : "scale(1.08)",
+                      transition: `transform 700ms ${ease}`,
+                    }}
+                  />
+                </div>
+
+                {/* Text column */}
+                <div
+                  style={{
+                    flex: 1,
+                    display: "flex",
+                    flexDirection: "column",
+                    gap: 40,
+                  }}
+                >
+                  {/* Dimension label */}
+                  <p
+                    style={{
+                      fontFamily: font,
+                      fontSize: 32,
+                      fontWeight: 500,
+                      lineHeight: "28px",
+                      letterSpacing: "-0.03em",
+                      color: "#DA291C",
+                      margin: 0,
+                    }}
+                  >
+                    {popup.dimension}
+                  </p>
+
+                  {/* Content sections */}
+                  {popup.sections.map((section) => (
+                    <div
+                      key={section.title}
+                      style={{ display: "flex", flexDirection: "column", gap: 8 }}
+                    >
+                      <p
+                        style={{
+                          fontFamily: font,
+                          fontSize: 16,
+                          fontWeight: 500,
+                          lineHeight: "28px",
+                          letterSpacing: "-0.03em",
+                          color: "#242424",
+                          margin: 0,
+                        }}
+                      >
+                        {section.title}
+                      </p>
+                      <div style={{ display: "flex", flexDirection: "column" }}>
+                        {section.items.map((item, i) => (
+                          <p
+                            key={i}
+                            style={{
+                              fontFamily: font,
+                              fontSize: 16,
+                              fontWeight: 400,
+                              lineHeight: "24px",
+                              color: "#242424",
+                              margin: 0,
+                            }}
+                          >
+                            {item}
+                          </p>
+                        ))}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+        );
+      })()}
     </>
   );
 }

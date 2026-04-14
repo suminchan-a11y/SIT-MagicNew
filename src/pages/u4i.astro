@@ -5,6 +5,8 @@ import '../styles/tokens.css';
 import U4IHero from '../components/university-for-industry/U4IHero';
 import U4IManifesto from '../components/university-for-industry/U4IManifesto';
 import U4IManifestoContd from '../components/university-for-industry/U4IManifestoContd';
+import U4IDownloadBar from '../components/university-for-industry/U4IDownloadBar';
+import U4IBrandArchitecture from '../components/university-for-industry/U4IBrandArchitecture';
 import U4IClosing from '../components/university-for-industry/U4IClosing';
 ---
 
@@ -15,11 +17,16 @@ import U4IClosing from '../components/university-for-industry/U4IClosing';
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>University for Industry — SIT Magic</title>
     <link rel="icon" href="/favicon.ico" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   </head>
   <body style="margin: 0; padding: 0; background: #ffffff;">
     <U4IHero client:load />
     <U4IManifesto client:load />
     <U4IManifestoContd client:load />
+    <U4IDownloadBar client:load />
+    <U4IBrandArchitecture client:load />
     <U4IClosing client:load />
   </body>
 </html>

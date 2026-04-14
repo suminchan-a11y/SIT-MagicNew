@@ -34,9 +34,9 @@ export default function FOCHero() {
             letterSpacing: "-0.03em",
           }}
         >
-          Connect through
+          Connect Through
           <br />
-          impactful
+          Impactful
           <br />
           <span
             style={{
@@ -46,7 +46,7 @@ export default function FOCHero() {
               padding: "2px 8px 6px",
             }}
           >
-            conversation
+            Conversation.
           </span>
         </h1>
 
@@ -98,9 +98,9 @@ export default function FOCHero() {
           letterSpacing: "-0.03em",
         }}
       >
-        Connect through
+        Connect Through
         <br />
-        impactful
+        Impactful
         <br />
         <span
           style={{
@@ -113,16 +113,17 @@ export default function FOCHero() {
             verticalAlign: "middle",
           }}
         >
-          conversation
+          Conversation.
         </span>
       </h1>
 
       <p
         style={{
           ...fontBase,
-          fontSize: 32,
-          lineHeight: "40px",
+          fontSize: 24,
+          lineHeight: "28px",
           fontWeight: 400,
+          letterSpacing: "-0.02em",
           color: "#1a1a1a",
           margin: "0 0 96px",
           maxWidth: 720,

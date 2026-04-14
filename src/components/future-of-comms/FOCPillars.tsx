@@ -15,13 +15,13 @@ const font: React.CSSProperties = {
 
 const pillars = [
   {
-    title: "Ai powered capabilities",
+    title: "AI Powered Capabilities",
     body: "Hyper-personalised content and experiences based on customer profiles. Proactive communications at scale through AI agents. Data-driven insights that continuously optimise communication strategy.",
     width: 373,
     bodySize: 16,
   },
   {
-    title: "Omnichannel experiences",
+    title: "Omnichannel Experiences",
     body: "A digital ecosystem that integrates all communication channels. Consistent and seamless experience across every touchpoint. Personalised and targeted communications that meet users where they are.",
     width: 394,
     bodySize: 16,
@@ -80,14 +80,14 @@ export default function FOCPillars() {
         <h2
           style={{
             ...font,
-            fontSize: 32,
+            fontSize: 20,
             fontWeight: 500,
-            lineHeight: "auto",
-            margin: "0 0 32px",
+            lineHeight: "28px",
+            margin: "0 0 24px",
             ...revealStyle(revealed, 0),
           }}
         >
-          Three pillars
+          What Are The Three Pillars?
         </h2>
 
         <div style={{ display: "flex", flexDirection: "column", gap: 40 }}>
@@ -137,13 +137,13 @@ export default function FOCPillars() {
       <h2
         style={{
           ...font,
-          fontSize: 48,
+          fontSize: 24,
           fontWeight: 500,
           margin: "0 0 24px",
           ...revealStyle(revealed, 0),
         }}
       >
-        Three pillars
+        What Are The Three Pillars?
       </h2>
 
       {/* 3-column row — 130px gap, fixed widths from Figma */}
@@ -167,10 +167,10 @@ export default function FOCPillars() {
             <p
               style={{
                 ...font,
-                fontSize: 32,
+                fontSize: 16,
                 fontWeight: 500,
                 letterSpacing: "-0.03em",
-                margin: "0 0 16px",
+                margin: "0 0 8px",
               }}
             >
               {p.title}

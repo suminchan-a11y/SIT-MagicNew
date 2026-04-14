@@ -1,8 +1,10 @@
-// FOCDimension — "Dimension" intro bar
-// Figma node: 224:218 (within 188:1593, Brand canvas)
+// FOCDimension — "Five Dimensions of SIT Communication" header bar
+// Figma node: 308:1147
 //
-// LEARNERS active = black bg, white text, white outline toggle.
-// INDUSTRY active = white bg, black text, black outline toggle.
+// Layout: two-column horizontal — heading left (683px), body right (660px).
+// Padding: 128px top, 64px sides, 0 bottom. Top-aligned. Gap 10px.
+// LEARNERS active = black bg, white text.
+// INDUSTRY active = white bg, black text.
 
 import { useState } from "react";
 import { useIsMobile } from "../../hooks/useIsMobile";
@@ -22,10 +24,10 @@ export default function FOCDimension({ activeTab, onTabChange }: Props = {}) {
   const [localTab, setLocalTab] = useState<ActiveTab>("LEARNERS");
   const isMobile = useIsMobile();
 
-  const active = activeTab ?? localTab;
+  const active     = activeTab ?? localTab;
   const isIndustry = active === "INDUSTRY";
-  const bg        = isIndustry ? "#ffffff" : "#000000";
-  const textColor = isIndustry ? "#000000" : "#ffffff";
+  const bg         = isIndustry ? "#ffffff" : "#000000";
+  const textColor  = isIndustry ? "#000000" : "#ffffff";
 
   function handleTab(tab: ActiveTab) {
     setLocalTab(tab);
@@ -47,27 +49,27 @@ export default function FOCDimension({ activeTab, onTabChange }: Props = {}) {
         <h2
           style={{
             ...font,
-            fontSize: 52,
+            fontSize: 32,
             fontWeight: 500,
-            lineHeight: "52px",
+            lineHeight: "40px",
             color: textColor,
             margin: "0 0 16px",
           }}
         >
-          Dimension
+          Five Dimensions of SIT Communication
         </h2>
         <p
           style={{
             ...font,
             fontSize: 16,
             fontWeight: 400,
-            lineHeight: "22px",
+            lineHeight: "24px",
             color: textColor,
             margin: "0 0 32px",
           }}
         >
-          To turn these capabilities into action, we mapped everything that needs
-          to happen across five dimensions of SIT's ecosystem.
+          From individual experience to institutional governance — each dimension
+          shapes how SIT communicates, and how effectively that communication lands.
         </p>
 
         <Toggle tabs={tabs} active={active} onTab={handleTab} textColor={textColor} />
@@ -75,59 +77,61 @@ export default function FOCDimension({ activeTab, onTabChange }: Props = {}) {
     );
   }
 
-  // Desktop
+  // Desktop — matches Figma 308:1147
   return (
     <section
       style={{
         backgroundColor: bg,
-        padding: "80px 64px 0",
+        padding: "128px 64px 0",
         boxSizing: "border-box",
         width: "100%",
         display: "flex",
         flexDirection: "row",
-        justifyContent: "space-between",
-        alignItems: "flex-end",
+        alignItems: "flex-start",
+        gap: 10,
       }}
     >
-      {/* Left: heading + body — max 503px */}
+      {/* Left: heading — 683px fixed */}
+      <h2
+        style={{
+          ...font,
+          fontSize: 40,
+          fontWeight: 500,
+          lineHeight: "48px",
+          color: textColor,
+          margin: 0,
+          width: 683,
+          flexShrink: 0,
+        }}
+      >
+        Five Dimensions of SIT Communication
+      </h2>
+
+      {/* Right: body text + toggle */}
       <div
         style={{
           display: "flex",
           flexDirection: "column",
-          gap: 16,
-          maxWidth: 503,
+          alignItems: "flex-start",
+          gap: 32,
+          flex: 1,
         }}
       >
-        <h2
-          style={{
-            ...font,
-            fontSize: 80,
-            fontWeight: 500,
-            lineHeight: "80px",
-            color: textColor,
-            margin: 0,
-            letterSpacing: 0,
-          }}
-        >
-          Dimension
-        </h2>
         <p
           style={{
             ...font,
             fontSize: 24,
             fontWeight: 400,
-            lineHeight: "28px",
             color: textColor,
             margin: 0,
           }}
         >
-          To turn these capabilities into action, we mapped everything that
-          needs to happen across five dimensions of SIT's ecosystem.
+          From individual experience to institutional governance — each dimension
+          shapes how SIT communicates, and how effectively that communication lands.
         </p>
-      </div>
 
-      {/* Bottom-right: toggle */}
-      <Toggle tabs={tabs} active={active} onTab={handleTab} textColor={textColor} />
+        <Toggle tabs={tabs} active={active} onTab={handleTab} textColor={textColor} />
+      </div>
     </section>
   );
 }
