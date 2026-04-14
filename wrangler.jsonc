@@ -9,5 +9,9 @@
 	},
 	"observability": {
 		"enabled": true
+	},
+	"vars": {
+		"SANDBOX_PASSWORD": "sit-sandbox",
+		"FIGMA_ACCESS_TOKEN": "your-figma-token-here"
 	}
 }
