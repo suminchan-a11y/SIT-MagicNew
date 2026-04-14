@@ -10,14 +10,6 @@ const fontBase: React.CSSProperties = {
   fontFamily: "var(--font-sans), 'IBM Plex Sans', sans-serif",
 };
 
-const labelStyle: React.CSSProperties = {
-  fontFamily: "'IBM Plex Mono', monospace",
-  fontSize: 12,
-  fontWeight: 400,
-  color: "#8C8C8C",
-  letterSpacing: "0.1em",
-  textTransform: "uppercase",
-};
 
 export default function U4IHero() {
   const isMobile = useIsMobile();
@@ -36,9 +28,6 @@ export default function U4IHero() {
           minHeight: 420,
         }}
       >
-        {/* Label */}
-        <span style={labelStyle}>Our manifesto</span>
-
         {/* Headline — pushed to bottom */}
         <h1
           style={{
@@ -85,9 +74,6 @@ export default function U4IHero() {
         minHeight: 688,
       }}
     >
-      {/* Label — top-left */}
-      <span style={labelStyle}>Our manifesto</span>
-
       {/* Headline — pushed to bottom */}
       <h1
         style={{
