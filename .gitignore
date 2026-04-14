@@ -23,6 +23,9 @@ pnpm-debug.log*
 # jetbrains setting folder
 .idea/
 
+# git worktrees
+.worktrees/
+
 # Research materials — not committed to repo
 research/transcripts/
 research/deliverables/
