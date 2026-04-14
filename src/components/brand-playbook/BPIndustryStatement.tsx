@@ -96,15 +96,15 @@ export default function BPIndustryStatement() {
     fontFamily:    "'IBM Plex Sans', sans-serif",
     fontWeight:    500,
     fontSize:      isMobile ? "36px" : "80px",
-    lineHeight:    isMobile ? "46px" : "100px",
-    letterSpacing: isMobile ? "-0.02em" : "0",
+    lineHeight:    isMobile ? "46px" : "96px",
+    letterSpacing: "-0.03em",
     color:         "#000000",
     margin:        0,
     width:         isMobile ? undefined : "681px",
     flexShrink:    0,
   };
 
-  const lh = isMobile ? "46px" : "100px";
+  const lh = isMobile ? "46px" : "96px";
 
   /* ── Phase 1 render: invisible word spans for measurement ── */
   if (lines.length === 0) {

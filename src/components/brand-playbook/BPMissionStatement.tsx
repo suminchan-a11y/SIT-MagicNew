@@ -21,8 +21,10 @@ import { useIsMobile } from "../../hooks/useIsMobile";
 const SCROLLS = 5; // sticky-scroll window in viewport heights
 const DIM     = 0; // unrevealed lines are fully hidden
 
+// \u00A0 = non-breaking space between "lifelong" and "&" so the browser
+// cannot split them across two lines, ensuring the highlight always matches.
 const TEXT =
-  "The catalyst for future change makers, driven by passion, lifelong & applied learning and deep industry practice.";
+  "The catalyst for future change makers, driven by passion, lifelong\u00A0& applied learning and deep industry practice.";
 
 const WORDS = TEXT.split(" ");
 
@@ -101,13 +103,13 @@ export default function BPMissionStatement() {
     fontFamily:    "'IBM Plex Sans', sans-serif",
     fontWeight:    500,
     fontSize:      isMobile ? "40px" : "80px",
-    lineHeight:    isMobile ? "52px" : "100px",
-    letterSpacing: "0",
+    lineHeight:    isMobile ? "52px" : "96px",
+    letterSpacing: "-0.03em",
     margin:        0,
     maxWidth:      isMobile ? undefined : "684px",
   };
 
-  const lh = isMobile ? "52px" : "100px";
+  const lh = isMobile ? "52px" : "96px";
 
   /* ── Phase 1 render: invisible word spans for measurement ── */
   if (lines.length === 0) {
@@ -129,54 +131,68 @@ export default function BPMissionStatement() {
 
   /* ── Inline helper: render a line, wrapping highlighted phrases in red bands ── */
   const renderLine = (line: string): React.ReactNode => {
+    // "lifelong\u00A0&" uses non-breaking space so the browser keeps the words
+    // together on the same visual line, making the match reliable.
     const highlights = [
-      { word: "passion,",        w: isMobile ? "152px" : "304px", h: isMobile ? "42px" : "83px" },
-      { word: "lifelong &",      w: isMobile ? "178px" : "357px", h: isMobile ? "42px" : "83px" },
-      { word: "applied learning", w: isMobile ? "300px" : "600px", h: isMobile ? "42px" : "83px" },
+      { word: "passion,",          w: isMobile ? "152px" : "304px", h: isMobile ? "42px" : "83px" },
+      { word: "lifelong\u00A0&",   w: isMobile ? "171px" : "343px", h: isMobile ? "42px" : "83px" },
+      { word: "applied learning",  w: isMobile ? "300px" : "600px", h: isMobile ? "42px" : "83px" },
     ];
 
+    // Collect ALL matches in this line (a line may contain more than one highlight)
+    const matches: { idx: number; end: number; word: string; w: string; h: string }[] = [];
     for (const { word, w, h } of highlights) {
       const idx = line.indexOf(word);
-      if (idx === -1) continue;
-      return (
-        <>
-          {line.slice(0, idx)}
+      if (idx !== -1) matches.push({ idx, end: idx + word.length, word, w, h });
+    }
+
+    if (matches.length === 0) return line;
+
+    matches.sort((a, b) => a.idx - b.idx);
+
+    const parts: React.ReactNode[] = [];
+    let cursor = 0;
+    for (const { idx, end, word, w, h } of matches) {
+      if (cursor < idx) parts.push(line.slice(cursor, idx));
+      parts.push(
+        <span
+          key={`hl-${idx}`}
+          style={{
+            display:         "inline-block",
+            verticalAlign:   "middle",
+            position:        "relative",
+            width:           w,
+            height:          h,
+            backgroundColor: "#DA291C",
+            transform:       "rotate(-1deg)",
+            transformOrigin: "center center",
+            overflow:        "visible",
+          }}
+        >
           {/*
-           * The outer span IS the red band (backgroundColor on the container).
-           * Text is absolutely centred inside and counter-rotated 1° so it
-           * stays visually upright while the band tilts right-side-up.
+           * Inner span counter-rotates so the text stays visually upright
+           * while the red band tilts 1° right-side-up.
+           * Replace \u00A0 with regular space for display.
            */}
           <span
             style={{
-              display:         "inline-block",
-              verticalAlign:   "middle",
-              position:        "relative",
-              width:           w,
-              height:          h,
-              backgroundColor: "#DA291C",
-              transform:       "rotate(-1deg)",
-              transformOrigin: "center center",
-              overflow:        "visible",
+              position:   "absolute",
+              top:        "50%",
+              left:       "50%",
+              transform:  "translate(-50%, -50%) rotate(1deg)",
+              color:      "#FFFFFF",
+              whiteSpace: "nowrap",
             }}
           >
-            <span
-              style={{
-                position:  "absolute",
-                top:       "50%",
-                left:      "50%",
-                transform: "translate(-50%, -50%) rotate(1deg)",
-                color:     "#FFFFFF",
-                whiteSpace: "nowrap",
-              }}
-            >
-              {word}
-            </span>
+            {word.replace(/\u00A0/g, " ")}
           </span>
-          {line.slice(idx + word.length)}
-        </>
+        </span>
       );
+      cursor = end;
     }
-    return line;
+    if (cursor < line.length) parts.push(line.slice(cursor));
+
+    return <>{parts}</>;
   };
 
   /* ── Phase 2 render: sticky scroll with soft opacity reveal ── */

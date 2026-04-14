@@ -89,10 +89,7 @@ export default function BPWhatWeStandFor() {
          * this pushes the pair ~8px rightward — matching the x:72 offset
          * observed on the heading node in Figma.
          */
-        justifyContent: "flex-end",
-        /* crossAxis: MIN = items align to the top of the row */
         alignItems: "flex-start",
-        /* Exact gap from Figma */
         gap: "10px",
       }}
     >
@@ -102,19 +99,11 @@ export default function BPWhatWeStandFor() {
           margin: 0,
           fontFamily: "'IBM Plex Sans', sans-serif",
           fontWeight: 600,
-          /* Exact from Figma: 40px SemiBold */
           fontSize: "40px",
-          /* AUTO line-height in Figma = browser natural line height */
           lineHeight: "normal",
           letterSpacing: 0,
           color: "#242424",
-          /*
-           * Fixed column width from Figma: 683px.
-           * flex-shrink: 0 prevents the column from compressing
-           * if the viewport is slightly narrower than 1512px.
-           */
-          width: "683px",
-          flexShrink: 0,
+          flex: 1,
         }}
       >
         This is SIT
@@ -126,14 +115,11 @@ export default function BPWhatWeStandFor() {
           margin: 0,
           fontFamily: "'IBM Plex Sans', sans-serif",
           fontWeight: 400,
-          /* Exact from Figma: 32px Regular — this is editorial, not body copy */
           fontSize: "32px",
           lineHeight: "normal",
           letterSpacing: 0,
           color: "#242424",
-          /* Fixed column width from Figma: 683px */
-          width: "683px",
-          flexShrink: 0,
+          flex: 1,
         }}
       >
         Every learner arrives with potential. We exist to detonate it through
