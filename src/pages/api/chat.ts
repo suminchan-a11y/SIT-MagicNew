@@ -1,6 +1,6 @@
 // src/pages/api/chat.ts
 import type { APIRoute } from 'astro';
-import Anthropic from '@anthropic-ai/sdk';
+import OpenAI from 'openai';
 
 export const prerender = false;
 
@@ -57,9 +57,9 @@ Keep each persona's response to 2–3 sentences. Personas may agree, disagree, o
 
 export const POST: APIRoute = async ({ request, locals }) => {
   const env = getEnv(locals);
-  const apiKey: string = env.ANTHROPIC_API_KEY ?? '';
+  const apiKey: string = env.OPENAI_API_KEY ?? '';
   if (!apiKey) {
-    return new Response(JSON.stringify({ error: 'Missing ANTHROPIC_API_KEY' }), { status: 500 });
+    return new Response(JSON.stringify({ error: 'Missing OPENAI_API_KEY' }), { status: 500 });
   }
 
   let body: any;
@@ -79,51 +79,54 @@ export const POST: APIRoute = async ({ request, locals }) => {
     return mod.default ?? mod;
   });
 
-  const client = new Anthropic({ apiKey });
+  const client = new OpenAI({ apiKey });
   const systemPrompt = buildSystemPrompt(personas);
 
-  // Build Anthropic messages array
+  // Build OpenAI messages array
   type MessageRole = 'user' | 'assistant';
-  const anthropicMessages: { role: MessageRole; content: any }[] = (messages as any[]).map((m: any, i: number) => {
-    const role: MessageRole = m.role === 'assistant' ? 'assistant' : 'user';
-    if (role === 'user' && i === messages.length - 1 && attachments.length > 0) {
-      const content: any[] = (attachments as any[]).map((a: any) => ({
-        type: 'image',
-        source: { type: 'base64', media_type: 'image/png', data: a.data },
-      }));
-      content.push({ type: 'text', text: m.content });
-      return { role, content };
-    }
-    return { role, content: m.content };
-  });
+  const openaiMessages: OpenAI.Chat.ChatCompletionMessageParam[] = [
+    { role: 'system', content: systemPrompt },
+    ...(messages as any[]).map((m: any, i: number): OpenAI.Chat.ChatCompletionMessageParam => {
+      const role: MessageRole = m.role === 'assistant' ? 'assistant' : 'user';
+      if (role === 'user' && i === messages.length - 1 && attachments.length > 0) {
+        const content: OpenAI.Chat.ChatCompletionContentPart[] = (attachments as any[]).map((a: any) => ({
+          type: 'image_url' as const,
+          image_url: { url: `data:image/png;base64,${a.data}` },
+        }));
+        content.push({ type: 'text', text: m.content });
+        return { role, content };
+      }
+      return { role, content: m.content };
+    }),
+  ];
 
   if (mode === 'focus-group') {
     // Non-streaming for focus groups
-    const response = await client.messages.create({
-      model: 'claude-sonnet-4-6',
+    const response = await client.chat.completions.create({
+      model: 'gpt-4o',
       max_tokens: 2048,
-      system: systemPrompt,
-      messages: anthropicMessages,
+      messages: openaiMessages,
     });
-    return new Response(JSON.stringify({ content: (response.content[0] as any).text }), {
+    return new Response(JSON.stringify({ content: response.choices[0].message.content }), {
       headers: { 'Content-Type': 'application/json' },
     });
   }
 
   // Streaming for single chat
-  const stream = client.messages.stream({
-    model: 'claude-sonnet-4-6',
+  const stream = await client.chat.completions.create({
+    model: 'gpt-4o',
     max_tokens: 1024,
-    system: systemPrompt,
-    messages: anthropicMessages,
+    messages: openaiMessages,
+    stream: true,
   });
 
   const encoder = new TextEncoder();
   const readable = new ReadableStream({
     async start(controller) {
-      for await (const chunk of await stream) {
-        if (chunk.type === 'content_block_delta' && chunk.delta.type === 'text_delta') {
-          const data = `data: ${JSON.stringify({ text: chunk.delta.text })}\n\n`;
+      for await (const chunk of stream) {
+        const text = chunk.choices[0]?.delta?.content;
+        if (text) {
+          const data = `data: ${JSON.stringify({ text })}\n\n`;
           controller.enqueue(encoder.encode(data));
         }
       }
