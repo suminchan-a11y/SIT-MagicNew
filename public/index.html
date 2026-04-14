@@ -2344,7 +2344,7 @@
           opacity: 0;
           pointer-events: none;
           transition: opacity 0.4s ease;
-          z-index: 0;
+          z-index: -1;
         }
         .manifesto-gif.visible {
           opacity: 1;
@@ -3083,7 +3083,7 @@ We are building a future we can call our <span class="manifesto-hover-word" styl
       const gifEl = document.createElement('img');
       gifEl.className = 'manifesto-gif';
       gifEl.alt = '';
-      chrome.appendChild(gifEl);
+      chrome.insertBefore(gifEl, content);
       const hoverWords = content.querySelectorAll('.manifesto-hover-word');
       const showGif = (word) => {
         const key = word.textContent.trim().toLowerCase();
