@@ -4,13 +4,12 @@ import OpenAI from 'openai';
 
 export const prerender = false;
 
-function getEnv(locals: App.Locals) {
-  return (locals as any).runtime?.env ?? import.meta.env;
+function getVar(key: string): string {
+  return (typeof process !== 'undefined' && process.env[key]) || (import.meta.env[key] as string) || '';
 }
 
 export const POST: APIRoute = async ({ request, locals }) => {
-  const env = getEnv(locals);
-  const apiKey: string = env.OPENAI_API_KEY ?? '';
+  const apiKey = getVar('OPENAI_API_KEY');
   if (!apiKey) {
     return new Response(JSON.stringify({ error: 'Missing OPENAI_API_KEY' }), { status: 500 });
   }

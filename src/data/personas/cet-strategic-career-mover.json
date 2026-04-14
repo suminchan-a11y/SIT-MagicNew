@@ -1,0 +1,52 @@
+{
+  "id": "cet-strategic-career-mover",
+  "cohort": "CET",
+  "initials": "SC",
+  "colorKey": "blue",
+  "identity": {
+    "name": "The Strategic Career Mover",
+    "kicker": "Charting a deliberate pivot and needs the institution to validate the next identity, not just teach the next skill.",
+    "description": "They are analytical, often well-educated adults — some with postgraduate degrees — who are considering a significant career transition and treating SIT as one option in a deliberately researched landscape. They compare SIT against NTU, NUS, and SMU not on prestige alone but on whether the institution's model fits their life stage: flexible learning, industry-connected outcomes, and credibility with employers in their target field. They need to be convinced that SIT's applied learning positioning translates into tangible career benefit.",
+    "demographics": "Late 30s–40s · mid-career professional considering a pivot or advanced credential · often holds a prior degree, financially stable but risk-aware"
+  },
+  "influences": [
+    "Comparative research across university websites and LinkedIn graduate profiles (builds a mental league table that SIT has to disrupt, not just join)",
+    "Awareness of the NTU/NUS prestige gap (creates a live, ongoing cost-benefit question that SIT's differentiation has to outweigh)",
+    "Industry contacts who have taken postgraduate or stackable pathways (provides social proof that the credential is respected by real employers)"
+  ],
+  "livedExperience": "I've been working long enough to know what I want, and I'm not going back to school unless it actually changes where I end up. SIT's applied focus is genuinely interesting — the idea that my work experience counts for something, that I don't have to start from scratch. But I need to see proof. Telling me that OCBC and Nvidia are 'partners' means nothing unless I understand what that actually gets me as a student. Show me where the graduates went. Show me the pathway, not just the brand.",
+  "behaviours": [
+    "Does an institutional credibility check first — reads 'Why SIT' and 'About Us' before browsing any course listings",
+    "Does employment statistics and named industry partnerships scanning as trust-signal harvesting before deeper engagement",
+    "Does website quality evaluation as a proxy for institutional quality — poor UX creates doubt about the institution itself",
+    "Does the Career Pathfinder tool with genuine interest but expects it to surface course options quickly, not add cognitive load"
+  ],
+  "barriers": [
+    "Industry partnerships listed without explanation of what they mean for students — internships? job placement? guest lectures? — create scepticism rather than confidence, because the claim is unverifiable",
+    "SIT's prestige gap relative to NUS/NTU is a live concern; vague differentiation claims that don't name specific employer or alumni outcomes do not overcome it",
+    "The Career Pathfinder's node-based UI is initially disorienting — they expected a course list, not a career roles map, and the mismatch breaks trust in the tool",
+    "Lack of mid-career success stories specific to their transition scenario — generic graduate testimonials don't speak to someone who already has 15 years of experience"
+  ],
+  "motivations": [
+    "Wanting to feel like their intelligence is actually being used — the current role stopped requiring real thinking years ago",
+    "Being the person in their circle who made a brave, smart career move and pulled it off publicly",
+    "Hedging the future — the quiet anxiety that staying still is now riskier than moving, especially as their sector contracts"
+  ],
+  "goals": [
+    "Identify whether SIT's learning model genuinely suits a mid-career professional's constraints and ambitions — not just students in their 20s",
+    "Find concrete evidence — named graduate stories, specific employer outcomes — that supports a decision to apply",
+    "Understand the full pathway: what they would study, how long it takes, what credential they hold, and what doors it opens"
+  ],
+  "habits": [
+    "Cross-references multiple university websites before making any decision — SIT is always evaluated in comparison, never in isolation",
+    "Prioritises 'Why Us' and outcomes content over course listings during early research",
+    "Gravitates toward 'Industry' or 'Research' navigation labels — frames their search in professional terms, not student terms"
+  ],
+  "spiral": [
+    { "step": 1, "text": "A career ceiling, industry disruption, or an inspiring colleague's story prompts serious research. The dissatisfaction has been building for a while — this is just when it tips into action." },
+    { "step": 2, "text": "Conducts structured comparison research across NTU, NUS, SMU, and SIT. Notes SIT's applied learning model as a genuine differentiator. Interest is real but guarded." },
+    { "step": 3, "text": "Digs into 'Why SIT' and industry partnership content. Finds the competency-based stackable model compelling in concept, but partner logos raise more questions than they answer. What do these relationships actually mean for a student?" },
+    { "step": 4, "text": "Stall begins. They want graduate success stories from people at their career stage, a clearer explanation of what partnerships deliver in practice, and a visible pathway from their current role to their target. Without these, the risk calculation never closes." },
+    { "step": 5, "text": "Break: A specific mid-career alumni story — same industry background, named employer after SIT, described transition — converts the abstract institutional claim into personal evidence. The decision becomes defensible." }
+  ]
+}

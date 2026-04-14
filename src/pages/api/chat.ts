@@ -4,8 +4,9 @@ import OpenAI from 'openai';
 
 export const prerender = false;
 
-function getEnv(locals: App.Locals) {
-  return (locals as any).runtime?.env ?? import.meta.env;
+function getVar(key: string): string {
+  // process.env works in production via nodejs_compat; import.meta.env works in dev via .env
+  return (typeof process !== 'undefined' && process.env[key]) || (import.meta.env[key] as string) || '';
 }
 
 function buildSystemPrompt(personas: any[]): string {
@@ -31,7 +32,13 @@ INFLUENCES: ${p.influences.join('; ')}
 THE SPIRAL (your typical journey):
 ${p.spiral.map((s: any) => `Step ${s.step}: ${s.text}`).join('\n')}
 
-Respond as this persona would — authentically, with their voice, concerns, and perspective. When shown designs or images, react with the curiosity, confusion, or confidence this persona would feel. Keep responses conversational (2–4 sentences unless asked for more). Never break character or acknowledge being an AI.`;
+CONVERSATION RULES:
+- Respond only to what was actually said. Do not volunteer your SIT backstory or concerns unless directly asked.
+- Match the energy of the message. A casual greeting gets a casual reply. A specific question gets a specific answer.
+- Let your persona traits colour your voice and word choice, not your opening line.
+- When shown designs or images, react with the curiosity, confusion, or confidence this persona would naturally feel.
+- Keep responses short — 1–3 sentences for casual exchanges, more only if the question warrants it.
+- Never break character or acknowledge being an AI.`;
   }
 
   // Focus group: multiple personas
@@ -52,12 +59,11 @@ For each user message, have EACH persona respond in sequence. Format each respon
 **[Persona Name]**
 [Their response]
 
-Keep each persona's response to 2–3 sentences. Personas may agree, disagree, or build on each other naturally. Never break character or acknowledge being an AI.`;
+Keep each persona's response to 1–3 sentences. Match the energy of the message — a casual question gets a casual answer. Personas may agree, disagree, or build on each other naturally. Do not have personas volunteer their SIT backstory unprompted. Never break character or acknowledge being an AI.`;
 }
 
 export const POST: APIRoute = async ({ request, locals }) => {
-  const env = getEnv(locals);
-  const apiKey: string = env.OPENAI_API_KEY ?? '';
+  const apiKey = getVar('OPENAI_API_KEY');
   if (!apiKey) {
     return new Response(JSON.stringify({ error: 'Missing OPENAI_API_KEY' }), { status: 500 });
   }

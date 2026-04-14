@@ -10,7 +10,8 @@
     "build": "astro build",
     "preview": "astro preview",
     "astro": "astro",
-    "generate-types": "wrangler types"
+    "generate-types": "wrangler types",
+    "mcp": "tsx mcp-server.ts"
   },
   "dependencies": {
     "@astrojs/cloudflare": "^13.1.7",
@@ -32,8 +33,10 @@
     "vite": "^7"
   },
   "devDependencies": {
+    "@modelcontextprotocol/sdk": "^1.29.0",
     "@types/node": "^25.6.0",
     "@types/uuid": "^10.0.0",
+    "tsx": "^4.21.0",
     "typescript": "^5.9.3"
   }
 }

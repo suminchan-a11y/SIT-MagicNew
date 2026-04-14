@@ -36,6 +36,7 @@ export function NewChatModal({ personas, onStart, onClose }: Props) {
         display: 'flex', alignItems: 'center', justifyContent: 'center',
       }}
       onClick={onClose}
+      onKeyDown={e => { if (e.key === 'Enter' && selectedPersona) onStart(selectedPersona.id); if (e.key === 'Escape') onClose(); }}
     >
       <div
         style={{
