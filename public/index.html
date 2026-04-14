@@ -3053,8 +3053,8 @@ We are building a future we can call our <span class="manifesto-hover-word" styl
     btn.className = `minimize-btn ${config.btnClass} visible`;
 
     if (section === 'brand') {
-      content.classList.add('editorial-body');
-      content.innerHTML = renderBrandContent_sumin();
+      content.innerHTML = '<iframe src="/brand" style="width:100%;height:100vh;border:none;display:block;"></iframe>';
+      return;
     } else if (section === 'u4i') {
       content.classList.add('editorial-body');
       content.innerHTML = renderU4IContent();
