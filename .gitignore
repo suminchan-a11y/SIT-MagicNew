@@ -33,3 +33,4 @@ pnpm-debug.log*
 research/transcripts/
 research/deliverables/
 .wrangler/
+.dev.vars

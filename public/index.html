@@ -1089,6 +1089,12 @@
     min-height: 280px;
     display: flex;
     flex-direction: column;
+    text-decoration: none;
+    color: inherit;
+  }
+
+  a.editorial-toolkit {
+    cursor: pointer;
   }
 
   .editorial-toolkit:hover {
@@ -1133,6 +1139,8 @@
     color: #1a1a1a;
     border-top: 1px solid rgba(0,0,0,0.1);
     padding-top: 18px;
+    text-decoration: none;
+    display: block;
   }
 
   .editorial-toolkit__cta .arrow {
@@ -2767,6 +2775,7 @@ We are building a future we can call our <span class="manifesto-hover-word" styl
       title: 'Synthetic Personas',
       body: 'AI archetypes that simulate real CET and PET user responses. Test copy, journeys and product decisions against grounded synthetic learners before they reach a real one.',
       cta: 'Browse personas',
+      link: '/tools/sandbox',
     },
     {
       num: '03',
@@ -2783,14 +2792,18 @@ We are building a future we can call our <span class="manifesto-hover-word" styl
   ];
 
   function renderToolsContent() {
-    const cardsHTML = TOOLKITS.map(t => `
-      <div class="editorial-toolkit">
+    const cardsHTML = TOOLKITS.map(t => {
+      const tag = t.link ? 'a' : 'div';
+      const attrs = t.link ? ` href="${t.link}"` : '';
+      return `
+      <${tag} class="editorial-toolkit"${attrs}>
         <div class="editorial-toolkit__num">${t.num}</div>
         <h4>${t.title}</h4>
         <p>${t.body}</p>
         <div class="editorial-toolkit__cta"><span class="arrow">→</span>${t.cta}</div>
-      </div>
-    `).join('');
+      </${tag}>
+    `;
+    }).join('');
 
     return `
       <div class="section-hero" style="position: relative; overflow: hidden; background:#111;">

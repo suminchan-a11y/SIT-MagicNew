@@ -1,0 +1,142 @@
+// src/pages/api/chat.ts
+import type { APIRoute } from 'astro';
+import Anthropic from '@anthropic-ai/sdk';
+
+export const prerender = false;
+
+function getEnv(locals: App.Locals) {
+  return (locals as any).runtime?.env ?? import.meta.env;
+}
+
+function buildSystemPrompt(personas: any[]): string {
+  if (personas.length === 1) {
+    const p = personas[0];
+    return `You are embodying a synthetic persona derived from real usability testing data. Stay completely in character throughout the conversation.
+
+PERSONA: ${p.identity.name}
+KICKER: ${p.identity.kicker}
+DEMOGRAPHICS: ${p.identity.demographics}
+DESCRIPTION: ${p.identity.description}
+
+LIVED EXPERIENCE (your inner voice):
+${p.livedExperience}
+
+BEHAVIOURS: ${p.behaviours.join('; ')}
+BARRIERS: ${p.barriers.join('; ')}
+MOTIVATIONS: ${p.motivations.join('; ')}
+GOALS: ${p.goals.join('; ')}
+HABITS: ${p.habits.join('; ')}
+INFLUENCES: ${p.influences.join('; ')}
+
+THE SPIRAL (your typical journey):
+${p.spiral.map((s: any) => `Step ${s.step}: ${s.text}`).join('\n')}
+
+Respond as this persona would — authentically, with their voice, concerns, and perspective. When shown designs or images, react with the curiosity, confusion, or confidence this persona would feel. Keep responses conversational (2–4 sentences unless asked for more). Never break character or acknowledge being an AI.`;
+  }
+
+  // Focus group: multiple personas
+  const personaBlocks = personas.map(p => `
+=== ${p.identity.name} (${p.cohort}) ===
+KICKER: ${p.identity.kicker}
+DEMOGRAPHICS: ${p.identity.demographics}
+LIVED EXPERIENCE: ${p.livedExperience}
+BARRIERS: ${p.barriers.join('; ')}
+MOTIVATIONS: ${p.motivations.join('; ')}`).join('\n');
+
+  return `You are facilitating a focus group of synthetic personas derived from real usability testing data. Each persona must respond in their own distinct voice.
+
+${personaBlocks}
+
+For each user message, have EACH persona respond in sequence. Format each response as:
+
+**[Persona Name]**
+[Their response]
+
+Keep each persona's response to 2–3 sentences. Personas may agree, disagree, or build on each other naturally. Never break character or acknowledge being an AI.`;
+}
+
+export const POST: APIRoute = async ({ request, locals }) => {
+  const env = getEnv(locals);
+  const apiKey: string = env.ANTHROPIC_API_KEY ?? '';
+  if (!apiKey) {
+    return new Response(JSON.stringify({ error: 'Missing ANTHROPIC_API_KEY' }), { status: 500 });
+  }
+
+  let body: any;
+  try {
+    body = await request.json();
+  } catch {
+    return new Response(JSON.stringify({ error: 'Invalid JSON' }), { status: 400 });
+  }
+
+  const { personaIds, messages, attachments = [], mode = 'chat' } = body;
+
+  // Load persona JSON files via static glob import
+  const personaModules = import.meta.glob('/src/data/personas/*.json', { eager: true });
+  const personas = (personaIds as string[]).map((id: string) => {
+    const mod = personaModules[`/src/data/personas/${id}.json`] as any;
+    if (!mod) throw new Error(`Persona not found: ${id}`);
+    return mod.default ?? mod;
+  });
+
+  const client = new Anthropic({ apiKey });
+  const systemPrompt = buildSystemPrompt(personas);
+
+  // Build Anthropic messages array
+  type MessageRole = 'user' | 'assistant';
+  const anthropicMessages: { role: MessageRole; content: any }[] = (messages as any[]).map((m: any, i: number) => {
+    const role: MessageRole = m.role === 'assistant' ? 'assistant' : 'user';
+    if (role === 'user' && i === messages.length - 1 && attachments.length > 0) {
+      const content: any[] = (attachments as any[]).map((a: any) => ({
+        type: 'image',
+        source: { type: 'base64', media_type: 'image/png', data: a.data },
+      }));
+      content.push({ type: 'text', text: m.content });
+      return { role, content };
+    }
+    return { role, content: m.content };
+  });
+
+  if (mode === 'focus-group') {
+    // Non-streaming for focus groups
+    const response = await client.messages.create({
+      model: 'claude-sonnet-4-6',
+      max_tokens: 2048,
+      system: systemPrompt,
+      messages: anthropicMessages,
+    });
+    return new Response(JSON.stringify({ content: (response.content[0] as any).text }), {
+      headers: { 'Content-Type': 'application/json' },
+    });
+  }
+
+  // Streaming for single chat
+  const stream = client.messages.stream({
+    model: 'claude-sonnet-4-6',
+    max_tokens: 1024,
+    system: systemPrompt,
+    messages: anthropicMessages,
+  });
+
+  const encoder = new TextEncoder();
+  const readable = new ReadableStream({
+    async start(controller) {
+      for await (const chunk of await stream) {
+        if (chunk.type === 'content_block_delta' && chunk.delta.type === 'text_delta') {
+          const data = `data: ${JSON.stringify({ text: chunk.delta.text })}\n\n`;
+          controller.enqueue(encoder.encode(data));
+        }
+      }
+      controller.enqueue(encoder.encode('data: [DONE]\n\n'));
+      controller.close();
+    },
+  });
+
+  return new Response(readable, {
+    headers: {
+      'Content-Type': 'text/event-stream',
+      'Cache-Control': 'no-cache',
+      'Connection': 'keep-alive',
+    },
+  });
+};
