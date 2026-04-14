@@ -308,7 +308,7 @@ export function SandboxApp() {
         display: 'flex', alignItems: 'center', padding: '0 20px', gap: 16, flexShrink: 0,
       }}>
         <a
-          href="/tools"
+          href="/"
           style={{ fontSize: 13, color: 'rgba(0,0,0,0.5)', textDecoration: 'none', display: 'flex', alignItems: 'center', gap: 6 }}
         >
           ← Back to Magic
