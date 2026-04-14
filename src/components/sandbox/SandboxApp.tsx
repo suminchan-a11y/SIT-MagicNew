@@ -31,6 +31,114 @@ async function animateTitle(
   setter(to);
 }
 
+function MCPModal({ onClose }: { onClose: () => void }) {
+  const origin = typeof window !== 'undefined' ? window.location.origin : 'https://your-domain';
+  const personasUrl = `${origin}/docs/tools/personas/index.md`;
+
+  const copyText = (text: string) => navigator.clipboard?.writeText(text);
+
+  const block = (content: string) => ({
+    background: '#f5f5f5',
+    borderRadius: 8,
+    padding: '12px 14px',
+    fontFamily: "'IBM Plex Mono', monospace",
+    fontSize: 12,
+    color: '#1a1a1a',
+    lineHeight: 1.6,
+    whiteSpace: 'pre' as const,
+    overflowX: 'auto' as const,
+    cursor: 'pointer' as const,
+    position: 'relative' as const,
+  });
+
+  return (
+    <div
+      onClick={onClose}
+      style={{
+        position: 'fixed', inset: 0, zIndex: 200,
+        background: 'rgba(0,0,0,0.4)',
+        display: 'flex', alignItems: 'center', justifyContent: 'center',
+      }}
+    >
+      <div
+        onClick={e => e.stopPropagation()}
+        style={{
+          background: '#fff', borderRadius: 16, width: 560, maxHeight: '82vh',
+          overflowY: 'auto', padding: '32px 32px 28px',
+          boxShadow: '0 8px 40px rgba(0,0,0,0.18)',
+        }}
+      >
+        {/* Header */}
+        <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', marginBottom: 24 }}>
+          <div>
+            <div style={{ fontFamily: "'IBM Plex Mono', monospace", fontSize: 11, color: '#E4002B', letterSpacing: '0.14em', textTransform: 'uppercase', marginBottom: 6 }}>MCP</div>
+            <h2 style={{ fontSize: 20, fontWeight: 700, margin: 0 }}>Using Personas in Your Agent</h2>
+          </div>
+          <button onClick={onClose} style={{ background: 'none', border: 'none', cursor: 'pointer', fontSize: 22, color: 'rgba(0,0,0,0.3)', lineHeight: 1, padding: 0, marginTop: 2 }}>×</button>
+        </div>
+
+        <p style={{ fontSize: 13, color: 'rgba(0,0,0,0.5)', lineHeight: 1.6, marginBottom: 28 }}>
+          Each persona is a plain markdown file your agent can fetch and use as context. No special server needed — point your agent at the doc and prompt from there.
+        </p>
+
+        {/* Step 1 */}
+        <div style={{ marginBottom: 24 }}>
+          <div style={{ fontSize: 11, fontFamily: "'IBM Plex Mono', monospace", color: 'rgba(0,0,0,0.35)', letterSpacing: '0.12em', textTransform: 'uppercase', marginBottom: 8 }}>01 — Load the catalogue</div>
+          <p style={{ fontSize: 13, color: 'rgba(0,0,0,0.55)', marginBottom: 10, lineHeight: 1.6 }}>
+            Fetch the personas index to see all available archetypes:
+          </p>
+          <div title="Click to copy" onClick={() => copyText(personasUrl)} style={block(personasUrl)}>
+            {personasUrl}
+          </div>
+        </div>
+
+        {/* Step 2 */}
+        <div style={{ marginBottom: 24 }}>
+          <div style={{ fontSize: 11, fontFamily: "'IBM Plex Mono', monospace", color: 'rgba(0,0,0,0.35)', letterSpacing: '0.12em', textTransform: 'uppercase', marginBottom: 8 }}>02 — Claude Code config</div>
+          <p style={{ fontSize: 13, color: 'rgba(0,0,0,0.55)', marginBottom: 10, lineHeight: 1.6 }}>
+            Add SIT Magic as an MCP server in your <code style={{ fontFamily: 'monospace', background: '#f0f0f0', padding: '1px 5px', borderRadius: 3 }}>.claude/settings.json</code>:
+          </p>
+          <div
+            title="Click to copy"
+            onClick={() => copyText(`{\n  "mcpServers": {\n    "sit-magic": {\n      "type": "http",\n      "url": "${origin}/mcp"\n    }\n  }\n}`)}
+            style={block('')}
+          >{`{
+  "mcpServers": {
+    "sit-magic": {
+      "type": "http",
+      "url": "${origin}/mcp"
+    }
+  }
+}`}</div>
+        </div>
+
+        {/* Step 3 */}
+        <div style={{ marginBottom: 28 }}>
+          <div style={{ fontSize: 11, fontFamily: "'IBM Plex Mono', monospace", color: 'rgba(0,0,0,0.35)', letterSpacing: '0.12em', textTransform: 'uppercase', marginBottom: 8 }}>03 — Example prompts</div>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+            {[
+              { label: 'Test copy with one persona', code: `Fetch ${origin}/docs/tools/personas/cet-1.md\nThen evaluate this headline from CET-1's perspective:\n"[your headline]"` },
+              { label: 'Simulate a focus group', code: `Fetch ${origin}/docs/tools/personas/index.md\nSelect 3 relevant personas and give one response\nper persona on: "[your copy or design decision]"` },
+            ].map(({ label, code }) => (
+              <div key={label}>
+                <div style={{ fontSize: 12, color: 'rgba(0,0,0,0.4)', marginBottom: 5 }}>{label}</div>
+                <div title="Click to copy" onClick={() => copyText(code)} style={block(code)}>{code}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div style={{ borderTop: '1px solid rgba(0,0,0,0.08)', paddingTop: 16, display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+          <a href="/docs/tools/personas/index.md" target="_blank" rel="noopener" style={{ fontSize: 12, color: '#E4002B', fontFamily: "'IBM Plex Mono', monospace", textDecoration: 'none' }}>
+            → Full persona catalogue
+          </a>
+          <span style={{ fontSize: 11, color: 'rgba(0,0,0,0.25)', fontFamily: "'IBM Plex Mono', monospace" }}>click code blocks to copy</span>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export function SandboxApp() {
   const {
     conversations,
@@ -44,6 +152,7 @@ export function SandboxApp() {
   } = useConversations();
 
   const [modal, setModal] = useState<'chat' | 'focus-group' | null>(null);
+  const [showMCP, setShowMCP] = useState(false);
   const [displayTitle, setDisplayTitle] = useState('New conversation');
   const [isTyping, setIsTyping] = useState(false);
   const titleRef = useRef<string>('New conversation');
@@ -209,9 +318,20 @@ export function SandboxApp() {
           <span style={{ color: '#E4002B' }}>Synthetic Personas</span>{' '}Sandbox
         </div>
         <div style={{ flex: 1 }} />
-        <div style={{ fontSize: 12, color: 'rgba(0,0,0,0.3)', fontFamily: 'monospace' }}>
-          / tools / sandbox
-        </div>
+        <button
+          onClick={() => setShowMCP(true)}
+          style={{
+            fontFamily: "'IBM Plex Mono', monospace",
+            fontSize: 11, letterSpacing: '0.12em', textTransform: 'uppercase',
+            background: 'rgba(0,0,0,0.05)', border: 'none', borderRadius: 6,
+            padding: '5px 10px', cursor: 'pointer', color: 'rgba(0,0,0,0.5)',
+            transition: 'background 0.12s',
+          }}
+          onMouseEnter={e => (e.currentTarget.style.background = 'rgba(0,0,0,0.09)')}
+          onMouseLeave={e => (e.currentTarget.style.background = 'rgba(0,0,0,0.05)')}
+        >
+          MCP
+        </button>
       </div>
 
       {/* Body */}
@@ -258,6 +378,7 @@ export function SandboxApp() {
           onClose={() => setModal(null)}
         />
       )}
+      {showMCP && <MCPModal onClose={() => setShowMCP(false)} />}
     </div>
   );
 }
