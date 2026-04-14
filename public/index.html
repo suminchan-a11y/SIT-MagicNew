@@ -3038,7 +3038,7 @@ We are building a future we can call our own.
       if (stanzas.length) {
         const stanzaObs = new IntersectionObserver((entries) => {
           entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('is-visible'); } });
-        }, { root: content, threshold: 0.15 });
+        }, { root: content, rootMargin: '0px 0px -50% 0px', threshold: 0 });
         stanzas.forEach(s => stanzaObs.observe(s));
         content._manifestoObsCleanup = () => stanzaObs.disconnect();
       }
