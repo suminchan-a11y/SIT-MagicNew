@@ -6,13 +6,12 @@ import { useIsMobile } from "../../hooks/useIsMobile";
  *
  * Source: Figma node 167:801 (Magic file)
  *
- * All lines are visible from the start at low opacity (0.2 — barely there).
- * As the user scrolls through the sticky window, each line brightens to
+ * All lines are fully hidden at the start (opacity 0).
+ * As the user scrolls through the sticky window, each line fades in to
  * full white one at a time, spread evenly across SCROLLS viewport-heights.
  *
- * This matches the mothersauce.nyc reference: text is always present but
- * "unlit", and scroll is the light switch — no position movement, just
- * a smooth opacity transition from dim to vivid.
+ * Scroll is the light switch — each line appears from nothing with a
+ * smooth opacity transition, no position movement.
  *
  * Line detection: useLayoutEffect measures each word's offsetTop before
  * the first paint so the browser's natural line-wrapping determines the
@@ -20,7 +19,7 @@ import { useIsMobile } from "../../hooks/useIsMobile";
  */
 
 const SCROLLS = 5; // sticky-scroll window in viewport heights
-const DIM     = 0.2; // starting opacity for unrevealed lines
+const DIM     = 0; // unrevealed lines are fully hidden
 
 const TEXT =
   "The catalyst for future change makers, driven by passion, lifelong & applied learning and deep industry practice.";
@@ -128,17 +127,64 @@ export default function BPMissionStatement() {
     );
   }
 
+  /* ── Inline helper: render a line, wrapping highlighted phrases in red bands ── */
+  const renderLine = (line: string): React.ReactNode => {
+    const highlights = [
+      { word: "passion,",        w: isMobile ? "152px" : "304px", h: isMobile ? "42px" : "83px" },
+      { word: "lifelong &",      w: isMobile ? "178px" : "357px", h: isMobile ? "42px" : "83px" },
+      { word: "applied learning", w: isMobile ? "300px" : "600px", h: isMobile ? "42px" : "83px" },
+    ];
+
+    for (const { word, w, h } of highlights) {
+      const idx = line.indexOf(word);
+      if (idx === -1) continue;
+      return (
+        <>
+          {line.slice(0, idx)}
+          {/*
+           * The outer span IS the red band (backgroundColor on the container).
+           * Text is absolutely centred inside and counter-rotated 1° so it
+           * stays visually upright while the band tilts right-side-up.
+           */}
+          <span
+            style={{
+              display:         "inline-block",
+              verticalAlign:   "middle",
+              position:        "relative",
+              width:           w,
+              height:          h,
+              backgroundColor: "#DA291C",
+              transform:       "rotate(-1deg)",
+              transformOrigin: "center center",
+              overflow:        "visible",
+            }}
+          >
+            <span
+              style={{
+                position:  "absolute",
+                top:       "50%",
+                left:      "50%",
+                transform: "translate(-50%, -50%) rotate(1deg)",
+                color:     "#FFFFFF",
+                whiteSpace: "nowrap",
+              }}
+            >
+              {word}
+            </span>
+          </span>
+          {line.slice(idx + word.length)}
+        </>
+      );
+    }
+    return line;
+  };
+
   /* ── Phase 2 render: sticky scroll with soft opacity reveal ── */
   return (
     <div ref={wrapperRef} style={{ height: wrapperHeight, position: "relative" }}>
       <section style={sectionStyle}>
         <p style={pStyle}>
           {lines.map((line, lineIdx) => (
-            /*
-             * Each line starts at DIM opacity (barely visible against black).
-             * When lineIdx < revealedCount it transitions to full opacity.
-             * No position movement — this is a pure brightness reveal.
-             */
             <span
               key={lineIdx}
               style={{
@@ -150,7 +196,7 @@ export default function BPMissionStatement() {
                 willChange: "opacity",
               }}
             >
-              {line}
+              {renderLine(line)}
             </span>
           ))}
         </p>

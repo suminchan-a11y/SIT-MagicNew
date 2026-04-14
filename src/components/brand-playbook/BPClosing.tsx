@@ -41,7 +41,7 @@ export default function BPClosing() {
       {/* Headline — bottom-left */}
       <div>
         <span style={{ ...lineStyle, color: "#1a1a1a" }}>The University</span>
-        <span style={{ ...lineStyle, color: "#DA291C" }}>for Industry</span>
+        <span style={{ ...lineStyle, color: "#1a1a1a" }}>for <span style={{ color: "#DA291C" }}>Industry</span></span>
       </div>
 
       {/* SIT logo — bottom-right, aligned to same baseline */}

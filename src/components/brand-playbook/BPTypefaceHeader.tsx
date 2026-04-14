@@ -39,7 +39,7 @@ export default function BPTypefaceHeader() {
             color: "#ffffff",
           }}
         >
-          Primary Typeface - IBM Plex Sans
+          IBM Plex Sans
         </span>
         <span
           style={{
@@ -50,7 +50,7 @@ export default function BPTypefaceHeader() {
             color: "#ffffff",
           }}
         >
-          Secondary Typeface - IBM Plex Mono
+          IBM Plex Mono
         </span>
       </section>
     );
@@ -100,7 +100,7 @@ export default function BPTypefaceHeader() {
           whiteSpace: "nowrap",
         }}
       >
-        Primary Typeface - IBM Plex Sans
+        IBM Plex Sans
       </span>
 
       {/* ── Right label: Secondary typeface ── */}
@@ -118,7 +118,7 @@ export default function BPTypefaceHeader() {
           whiteSpace: "nowrap",
         }}
       >
-        Secondary Typeface - IBM Plex Mono
+        IBM Plex Mono
       </span>
     </section>
   );

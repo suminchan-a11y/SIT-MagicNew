@@ -3,177 +3,147 @@ import { motion, useInView } from "framer-motion";
 import { useIsMobile } from "../../hooks/useIsMobile";
 
 /**
- * BPImpactHero — Full-bleed brand statement hero
+ * BPImpactHero — "The University for Industry" full-bleed hero
  *
- * Source: Figma node 142:1166 (Magic file)
+ * Source: Figma node 243:579 (Magic file)
  * Size: 1512×868px
  *
- * Scroll reveal: "Built by industry," slides in from the left,
- * "made for impact" slides in from the right — they meet in the centre.
- * Triggered once the section enters the viewport (useInView).
+ * Layout:
+ *   - Background: hero-impact.jpg campus photo + 10% black overlay
+ *   - "The\nUniversity" — absolute left:64 top:230, IBM Plex Sans SemiBold 140px
+ *   - "for\nIndustry"   — absolute left:908 top:386, same font — diagonal stagger
+ *   - Search bar        — absolute left:531 top:648, 450×56px translucent warm fill
+ *
+ * Both text blocks fade+slide up on scroll entry.
  */
+
 
 export default function BPImpactHero() {
   const isMobile = useIsMobile();
-
-  /*
-   * useInView watches the section container. Once 30% of it is visible,
-   * both text animations fire. `once: false` means they replay when
-   * scrolling back up through the section.
-   */
   const ref = useRef<HTMLElement>(null);
-  const inView = useInView(ref, { once: false, amount: 0.3 });
+  const inView = useInView(ref, { once: false, amount: 0.25 });
 
   const textStyle: React.CSSProperties = {
     fontFamily: "'IBM Plex Sans', sans-serif",
     fontWeight: 600,
     fontSize: "120px",
-    lineHeight: "120px",
+    lineHeight: "90%",
     letterSpacing: "-0.03em",
     color: "#FFFFFF",
     margin: 0,
+    position: "absolute",
+    whiteSpace: "pre-line",
   };
 
-  /* ── Mobile layout ── */
+  /* ── Mobile ── */
   if (isMobile) {
     return (
       <section
         ref={ref}
-        style={{
-          position: "relative",
-          width: "100%",
-          height: "480px",
-          overflow: "hidden",
-        }}
+        style={{ position: "relative", width: "100%", height: "480px", overflow: "hidden" }}
       >
-        {/* Background photo */}
-        <img
-          src="/images/brand-playbook/hero-impact.jpg"
-          alt=""
-          aria-hidden="true"
-          style={{
-            position: "absolute",
-            inset: 0,
-            width: "100%",
-            height: "100%",
-            objectFit: "cover",
-            objectPosition: "center",
-          }}
-        />
+        <video
+          autoPlay
+          muted
+          loop
+          playsInline
+          style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", objectPosition: "center", transform: "scale(1.15)" }}
+        >
+          <source src="/images/brand-playbook/SIT_Punggol_Campus_Cinematic.mp4" type="video/mp4" />
+        </video>
+        <div style={{ position: "absolute", inset: 0, backgroundColor: "rgba(0,0,0,0.10)" }} />
 
-        {/* Dark overlay */}
-        <div
-          style={{
-            position: "absolute",
-            inset: 0,
-            backgroundColor: "rgba(0,0,0,0.20)",
-          }}
-        />
-
-        {/* Text — fades up from below on mobile */}
-        <div
+        {/* Mobile: stacked centered text */}
+        <motion.div
+          animate={inView ? { opacity: 1, y: 0 } : { opacity: 0, y: 40 }}
+          transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
           style={{
             position: "absolute",
             inset: 0,
             display: "flex",
-            alignItems: "center",
+            flexDirection: "column",
             justifyContent: "center",
             padding: "0 24px",
             boxSizing: "border-box",
           }}
         >
-          <motion.p
-            animate={inView ? { opacity: 1, y: 0 } : { opacity: 0, y: 40 }}
-            transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+          <p
             style={{
               fontFamily: "'IBM Plex Sans', sans-serif",
               fontWeight: 600,
               fontSize: "56px",
-              lineHeight: "56px",
+              lineHeight: "90%",
               letterSpacing: "-0.03em",
               color: "#FFFFFF",
               margin: 0,
-              textAlign: "center",
             }}
           >
-            {"Built by industry, made for impact"}
-          </motion.p>
-        </div>
+            The University
+          </p>
+          <p
+            style={{
+              fontFamily: "'IBM Plex Sans', sans-serif",
+              fontWeight: 600,
+              fontSize: "56px",
+              lineHeight: "90%",
+              letterSpacing: "-0.03em",
+              color: "#FFFFFF",
+              margin: "8px 0 0 0",
+              paddingLeft: "40px",
+            }}
+          >
+            for Industry
+          </p>
+        </motion.div>
       </section>
     );
   }
 
-  /* ── Desktop layout ── */
+  /* ── Desktop ── */
   return (
     <section
       ref={ref}
-      style={{
-        position: "relative",
-        width: "100%",
-        height: "868px",
-        overflow: "hidden",
-      }}
+      style={{ position: "relative", width: "100%", height: "868px", overflow: "hidden" }}
     >
-      {/* Background photo — full bleed */}
-      <img
-        src="/images/brand-playbook/hero-impact.jpg"
-        alt=""
-        aria-hidden="true"
-        style={{
-          position: "absolute",
-          inset: 0,
-          width: "100%",
-          height: "100%",
-          objectFit: "cover",
-          objectPosition: "center",
-        }}
-      />
+      {/* Background video — autoplay, muted, looped */}
+      <video
+        autoPlay
+        muted
+        loop
+        playsInline
+        style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", objectPosition: "center", transform: "scale(1.15)" }}
+      >
+        <source src="/images/brand-playbook/SIT_Punggol_Campus_Cinematic.mp4" type="video/mp4" />
+      </video>
 
-      {/* 20% black overlay */}
-      <div
-        style={{
-          position: "absolute",
-          inset: 0,
-          backgroundColor: "rgba(0,0,0,0.20)",
-        }}
-      />
+      {/* 10% black overlay */}
+      <div style={{ position: "absolute", inset: 0, backgroundColor: "rgba(0,0,0,0.10)" }} />
 
       {/*
-       * Text row — vertically centred, left and right anchored.
-       * overflow:hidden on the parent clips the x-slide so text
-       * doesn't cause a horizontal scrollbar during animation.
+       * "The University" — left-anchored, top-aligned to y:230
+       * Width:628 forces "The" onto line 1 and "University" onto line 2
        */}
-      <div
-        style={{
-          position: "absolute",
-          inset: 0,
-          display: "flex",
-          flexDirection: "row",
-          alignItems: "center",
-          justifyContent: "space-between",
-          padding: "0 64px",
-          boxSizing: "border-box",
-          overflow: "hidden",
-        }}
+      <motion.p
+        animate={inView ? { opacity: 1, y: 0 } : { opacity: 0, y: 48 }}
+        transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
+        style={{ ...textStyle, left: "64px", top: "230px", width: "628px" }}
       >
-        {/* "Built by industry," — slides up from just below centre */}
-        <motion.p
-          animate={inView ? { opacity: 1, y: 0 } : { opacity: 0, y: 60 }}
-          transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
-          style={{ ...textStyle, maxWidth: "470px" }}
-        >
-          {"Built by industry,"}
-        </motion.p>
+        {"The\nUniversity"}
+      </motion.p>
 
-        {/* "made for impact" — slides up 0.15s after the left text */}
-        <motion.p
-          animate={inView ? { opacity: 1, y: 0 } : { opacity: 0, y: 60 }}
-          transition={{ duration: 0.9, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
-          style={{ ...textStyle, maxWidth: "488px", textAlign: "left" }}
-        >
-          {"made for impact"}
-        </motion.p>
-      </div>
+      {/*
+       * "for Industry" — right-side offset at x:908, staggered down to y:386
+       * Creates a diagonal split across the frame
+       */}
+      <motion.p
+        animate={inView ? { opacity: 1, y: 0 } : { opacity: 0, y: 48 }}
+        transition={{ duration: 0.9, delay: 0.12, ease: [0.16, 1, 0.3, 1] }}
+        style={{ ...textStyle, left: "908px", top: "386px", width: "540px" }}
+      >
+        {"for\nIndustry"}
+      </motion.p>
+
+
     </section>
   );
 }

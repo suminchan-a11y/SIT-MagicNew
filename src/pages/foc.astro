@@ -1,42 +1,27 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
+export const prerender = true;
+import '../styles/global.css';
+import '../styles/tokens.css';
+import FOCHero from '../components/future-of-comms/FOCHero';
+import FOCPillars from '../components/future-of-comms/FOCPillars';
+import FOCPhoto from '../components/future-of-comms/FOCPhoto';
+import FOCDimensionSection from '../components/future-of-comms/FOCDimensionSection';
+import FOCClosing from '../components/future-of-comms/FOCClosing';
 ---
 
-<BaseLayout title="Future of Communications — SIT Magic">
-  <!-- Human mode -->
-  <div class="human-content">
-    <div class="hero">
-      <div class="hero-inner">
-        <h1 class="text-5xl font-semibold tracking-tight" style="color: #e5e5e5; line-height: 1.1; margin: 0 0 16px;">Future of Communications</h1>
-        <p class="text-lg" style="color: rgba(229,229,229,0.5); margin: 0 0 12px;">Discovery findings, strategy, personas</p>
-        <p class="font-mono text-sm" style="color: rgba(229,229,229,0.35); margin: 0;">Content migrating from sit-foc</p>
-      </div>
-    </div>
-  </div>
-
-  <!-- Agent mode -->
-  <div class="agent-content" style="max-width: 48rem; margin: 0 auto; padding: 5rem 1.5rem; font-family: 'IBM Plex Mono', monospace; font-size: 0.875rem; color: rgba(229,229,229,0.6);">
-    <p style="margin: 0 0 8px;"># sit-magic / foc</p>
-    <p style="margin: 0 0 8px;">Future of Communications — discovery, strategy, personas.</p>
-    <br />
-    <p style="margin: 0 0 8px;">## Documentation</p>
-    <p style="margin: 0 0 4px;">→ <a href="/docs/foc.md" style="color: #E4002B;">
-/docs/foc.md</a></p>
-    <p style="margin: 0;">→ <a href="/docs/foc/findings.md" style="color: #E4002B;">/docs/foc/findings.md</a></p>
-  </div>
-</BaseLayout>
-
-<style>
-  .hero {
-    min-height: 80vh;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 48px 24px;
-    text-align: center;
-  }
-
-  .hero-inner {
-    max-width: 640px;
-  }
-</style>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Future of Communications — SIT Magic</title>
+    <link rel="icon" href="/favicon.ico" />
+  </head>
+  <body style="margin: 0; padding: 0; background: #ffffff;">
+    <FOCHero client:load />
+    <FOCPillars client:load />
+    <FOCPhoto client:load />
+    <FOCDimensionSection client:load />
+    <FOCClosing client:load />
+  </body>
+</html>

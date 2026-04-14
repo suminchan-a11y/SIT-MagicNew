@@ -11,6 +11,8 @@ import BPColourGuide from "./BPColourGuide";
 import BPSecondaryColourPalette from "./BPSecondaryColourPalette";
 import BPRotatingCube from "./BPRotatingCube";
 import BPIndustryStatement from "./BPIndustryStatement";
+import BPChineseTypefaceHeader from "./BPChineseTypefaceHeader";
+import BPChineseTypefaceSpecimen from "./BPChineseTypefaceSpecimen";
 import BPFocusMark from "./BPFocusMark";
 import BPFocusMarkInfo from "./BPFocusMarkInfo";
 import BPInstagramShowcase from "./BPInstagramShowcase";
@@ -29,7 +31,9 @@ export default function BrandPlaybookClient() {
   /* Default 500 (Medium) matches the Figma character set specimen weight */
   const [sansFontWeight, setSansFontWeight] = useState(500);
   const [monoFontWeight, setMonoFontWeight] = useState(400);
-  const [activeTypeface, setActiveTypeface] = useState<"sans" | "mono">("sans");
+  const [notoScFontWeight, setNotoScFontWeight] = useState(500);
+  const [notoTcFontWeight, setNotoTcFontWeight] = useState(500);
+  const [activeTypeface, setActiveTypeface] = useState<"sans" | "mono" | "noto-sc" | "noto-tc">("sans");
 
   return (
     <main
@@ -44,13 +48,13 @@ export default function BrandPlaybookClient() {
 
       {/* ── Section 2: Hero Image ── */}
       <img
-        src="/images/brand-playbook/hero-image.png"
+        src="/images/brand-playbook/hero-image-gemini.png"
         alt="SIT students collaborating with industry — applied learning in action"
         style={{
-          display: "block",
-          width: "100%",
-          height: "868px",
-          objectFit: "cover",
+          display:        "block",
+          width:          "1512px",
+          height:         "868px",
+          objectFit:      "cover",
           objectPosition: "center",
         }}
       />
@@ -61,27 +65,39 @@ export default function BrandPlaybookClient() {
       {/* ── Section 4: Typeface Header ── */}
       <BPTypefaceHeader />
 
-      {/* ── Section 5: Typeface Specimen — giant "AaAa", fixed weights ── */}
+      {/* ── Section 5: Typeface Specimen — giant "Aa01" ── */}
       <BPTypefaceSpecimen />
 
-      {/* ── Section 6: Font Weight Slider + Download Button ── */}
+      {/* ── Section 6: Chinese Typeface Header — Noto Sans SC / Noto Sans TC ── */}
+      <BPChineseTypefaceHeader />
+
+      {/* ── Section 7: Chinese Typeface Specimen — giant "黑体黑體" ── */}
+      <BPChineseTypefaceSpecimen />
+
+      {/* ── Section 8: Font Weight Slider + Download Button ── */}
       <BPFontWeightBar
         weight={sansFontWeight}
         onWeightChange={setSansFontWeight}
         monoWeight={monoFontWeight}
         onMonoWeightChange={setMonoFontWeight}
+        notoScWeight={notoScFontWeight}
+        onNotoScWeightChange={setNotoScFontWeight}
+        notoTcWeight={notoTcFontWeight}
+        onNotoTcWeightChange={setNotoTcFontWeight}
         activeTypeface={activeTypeface}
       />
 
-      {/* ── Section 7: Typeface Carousel — IBM Plex Sans / Mono, left/right arrows ── */}
+      {/* ── Section 9: Typeface Carousel — IBM Plex Sans / Mono, left/right arrows ── */}
       <BPTypefaceCarousel
         fontWeight={sansFontWeight}
         monoFontWeight={monoFontWeight}
+        notoScFontWeight={notoScFontWeight}
+        notoTcFontWeight={notoTcFontWeight}
         activeTypeface={activeTypeface}
         onTypefaceChange={setActiveTypeface}
       />
 
-      {/* ── Section 8: Impact Hero — "Built by industry, made for impact" ── */}
+      {/* ── Section 10: Impact Hero — "Built by industry, made for impact" ── */}
       <BPImpactHero />
 
       {/* ── Section 9: Mission Statement — editorial quote block ── */}

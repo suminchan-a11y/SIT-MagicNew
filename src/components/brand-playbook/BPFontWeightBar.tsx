@@ -24,7 +24,11 @@ interface Props {
   onWeightChange: (w: number) => void;
   monoWeight: number;
   onMonoWeightChange: (w: number) => void;
-  activeTypeface?: "sans" | "mono";
+  notoScWeight: number;
+  onNotoScWeightChange: (w: number) => void;
+  notoTcWeight: number;
+  onNotoTcWeightChange: (w: number) => void;
+  activeTypeface?: "sans" | "mono" | "noto-sc" | "noto-tc";
 }
 
 /* Map weight value to a human-readable label shown in the slider label */
@@ -38,11 +42,13 @@ const WEIGHT_LABELS: Record<number, string> = {
   700: "Bold",
 };
 
-export default function BPFontWeightBar({ weight, onWeightChange, monoWeight, onMonoWeightChange, activeTypeface = "sans" }: Props) {
-  const isMono = activeTypeface === "mono";
+export default function BPFontWeightBar({ weight, onWeightChange, monoWeight, onMonoWeightChange, notoScWeight, onNotoScWeightChange, notoTcWeight, onNotoTcWeightChange, activeTypeface = "sans" }: Props) {
+  const isMono   = activeTypeface === "mono";
+  const isNotoSc = activeTypeface === "noto-sc";
+  const isNotoTc = activeTypeface === "noto-tc";
   /* Active weight and handler depending on which slide is showing */
-  const activeWeight = isMono ? monoWeight : weight;
-  const activeOnChange = isMono ? onMonoWeightChange : onWeightChange;
+  const activeWeight   = isNotoTc ? notoTcWeight : isNotoSc ? notoScWeight : isMono ? monoWeight : weight;
+  const activeOnChange = isNotoTc ? onNotoTcWeightChange : isNotoSc ? onNotoScWeightChange : isMono ? onMonoWeightChange : onWeightChange;
   const isMobile = useIsMobile();
 
   /*
@@ -143,7 +149,7 @@ export default function BPFontWeightBar({ weight, onWeightChange, monoWeight, on
         </div>
         {/* Download button — label and href swap based on active typeface */}
         <a
-          href={isMono ? "https://fonts.google.com/specimen/IBM+Plex+Mono" : "https://fonts.google.com/specimen/IBM+Plex+Sans"}
+          href={isNotoTc ? "https://fonts.google.com/noto/specimen/Noto+Sans+TC" : isNotoSc ? "https://fonts.google.com/noto/specimen/Noto+Sans+SC" : isMono ? "https://fonts.google.com/specimen/IBM+Plex+Mono" : "https://fonts.google.com/specimen/IBM+Plex+Sans"}
           target="_blank"
           rel="noopener noreferrer"
           style={{
@@ -165,7 +171,7 @@ export default function BPFontWeightBar({ weight, onWeightChange, monoWeight, on
           onMouseEnter={(e) => (e.currentTarget.style.backgroundColor = "#A8071A")}
           onMouseLeave={(e) => (e.currentTarget.style.backgroundColor = "#DA291C")}
         >
-          {isMono ? "Download IBM Plex Mono" : "Download IBM Plex Sans"}
+          {isNotoTc ? "Download Noto Sans TC" : isNotoSc ? "Download Noto Sans SC" : isMono ? "Download IBM Plex Mono" : "Download IBM Plex Sans"}
           <ArrowIcon />
         </a>
       </section>
@@ -281,7 +287,7 @@ export default function BPFontWeightBar({ weight, onWeightChange, monoWeight, on
 
         {/* ── Right: Download button — label swaps with active typeface ── */}
         <a
-          href={isMono ? "https://fonts.google.com/specimen/IBM+Plex+Mono" : "https://fonts.google.com/specimen/IBM+Plex+Sans"}
+          href={isNotoTc ? "https://fonts.google.com/noto/specimen/Noto+Sans+TC" : isNotoSc ? "https://fonts.google.com/noto/specimen/Noto+Sans+SC" : isMono ? "https://fonts.google.com/specimen/IBM+Plex+Mono" : "https://fonts.google.com/specimen/IBM+Plex+Sans"}
           target="_blank"
           rel="noopener noreferrer"
           style={{
@@ -303,7 +309,7 @@ export default function BPFontWeightBar({ weight, onWeightChange, monoWeight, on
           onMouseEnter={(e) => (e.currentTarget.style.backgroundColor = "#A8071A")}
           onMouseLeave={(e) => (e.currentTarget.style.backgroundColor = "#DA291C")}
         >
-          {isMono ? "Download IBM Plex Mono" : "Download IBM Plex Sans"}
+          {isNotoTc ? "Download Noto Sans TC" : isNotoSc ? "Download Noto Sans SC" : isMono ? "Download IBM Plex Mono" : "Download IBM Plex Sans"}
           <ArrowIcon />
         </a>
       </div>

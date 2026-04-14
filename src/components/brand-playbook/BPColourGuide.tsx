@@ -200,13 +200,17 @@ export default function BPColourGuide() {
         copied={copiedId === "red"} onCopy={() => copy("red", "#DA291C")}
       />
 
-      {/* Row 2 Col 1 — Photo (not clickable) */}
+      {/* Row 2 Col 1 — Video (not clickable) */}
       <div style={{ gridColumn: 1, gridRow: 2, overflow: "hidden" }}>
-        <img
-          src="/images/brand-playbook/colours-photo.jpg"
-          alt="SIT students collaborating in an industry setting"
+        <video
+          autoPlay
+          muted
+          loop
+          playsInline
           style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "center", display: "block" }}
-        />
+        >
+          <source src="/images/brand-playbook/Video_Ready_After_Description.mp4" type="video/mp4" />
+        </video>
       </div>
 
       {/* Row 1 Col 2 — SIT White */}

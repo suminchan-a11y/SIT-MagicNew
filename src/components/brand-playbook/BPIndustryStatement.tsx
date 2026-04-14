@@ -6,8 +6,8 @@ import { useIsMobile } from "../../hooks/useIsMobile";
  *
  * Source: Figma node 167:793 (Magic file / Brand page)
  *
- * Mirrors the BPMissionStatement pattern — text starts dim (opacity 0.2)
- * and each line brightens to full black as the user scrolls through
+ * Mirrors the BPMissionStatement pattern — lines start fully hidden (opacity 0)
+ * and each line fades in to full black as the user scrolls through
  * SCROLLS viewport-heights of sticky window.
  *
  * Desktop: text is right-aligned (681px block pushed to right edge).
@@ -15,7 +15,7 @@ import { useIsMobile } from "../../hooks/useIsMobile";
  */
 
 const SCROLLS = 4; // sticky-scroll window in viewport heights
-const DIM     = 0.15; // starting opacity for unrevealed lines
+const DIM     = 0; // unrevealed lines are fully hidden
 
 const TEXT = "We design confidence through outcomes validated with the industry.";
 
@@ -124,6 +124,46 @@ export default function BPIndustryStatement() {
     );
   }
 
+  /* ── Inline helper: render a line, wrapping "confidence" in a red band ── */
+  const renderLine = (line: string) => {
+    const WORD = "confidence";
+    const idx  = line.indexOf(WORD);
+    if (idx === -1) return line;
+
+    return (
+      <>
+        {line.slice(0, idx)}
+        <span
+          style={{
+            display:         "inline-block",
+            verticalAlign:   "middle",
+            position:        "relative",
+            width:           isMobile ? "200px" : "420px",
+            height:          isMobile ? "44px"  : "83px",
+            backgroundColor: "#DA291C",
+            transform:       "rotate(-1deg)",
+            transformOrigin: "center center",
+            overflow:        "visible",
+          }}
+        >
+          <span
+            style={{
+              position:   "absolute",
+              top:        "50%",
+              left:       "50%",
+              transform:  "translate(-50%, -50%) rotate(1deg)",
+              color:      "#FFFFFF",
+              whiteSpace: "nowrap",
+            }}
+          >
+            {WORD}
+          </span>
+        </span>
+        {line.slice(idx + WORD.length)}
+      </>
+    );
+  };
+
   /* ── Phase 2 render: sticky scroll with soft opacity reveal ── */
   return (
     <div ref={wrapperRef} style={{ height: wrapperHeight, position: "relative" }}>
@@ -141,7 +181,7 @@ export default function BPIndustryStatement() {
                 willChange: "opacity",
               }}
             >
-              {line}
+              {renderLine(line)}
             </span>
           ))}
         </p>

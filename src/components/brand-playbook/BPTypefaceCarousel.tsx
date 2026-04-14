@@ -2,27 +2,31 @@ import React, { useRef, useState } from "react";
 import { useIsMobile } from "../../hooks/useIsMobile";
 
 /**
- * BPTypefaceCarousel — Two-slide character set carousel
+ * BPTypefaceCarousel — Four-slide character set carousel
  *
  * Slide 1 (IBM Plex Sans):   Figma node 160:578
  * Slide 2 (IBM Plex Mono):   Figma node 176:1074
+ * Slide 3 (Noto Sans SC):    Figma node 255:638
+ * Slide 4 (Noto Sans TC):    Figma node 255:642
  *
- * Desktop: a draggable spotlight circle sits over the character set.
- * The circle stays wherever the user drops it. Dragging anywhere
- * in the text area moves the circle by the same delta (grab-and-drag,
- * not click-to-teleport). The circle can reach the full section width
- * (no 64px padding constraint), while the letters keep their 64px margin.
+ * Desktop: a cursor-following spotlight reveals red text over the character set.
  */
 
-const SANS_TEXT = "AaBbCcDdEeFfGg\nHhIiJjKkLlMmNn\nOoPpQqRrSsTtUu\nVvWwXxYyZz012\n356789!@#$^";
+const SANS_TEXT    = "AaBbCcDdEeFfGg\nHhIiJjKkLlMmNn\nOoPpQqRrSsTtUu\nVvWwXxYyZz012\n356789!@#$^";
+const NOTO_SC_TEXT = "未来领导者与行\n业共同创造影响\n力的地方";
+const NOTO_TC_TEXT = "未來領袖與行業\n共同創造影響力\n的地方";
 const SPOTLIGHT_SIZE = 500; // px — square spotlight
 const SPOTLIGHT_HALF = SPOTLIGHT_SIZE / 2;
+
+type Typeface = "sans" | "mono" | "noto-sc" | "noto-tc";
 
 interface Props {
   fontWeight: number;
   monoFontWeight: number;
-  onTypefaceChange: (t: "sans" | "mono") => void;
-  activeTypeface: "sans" | "mono";
+  notoScFontWeight: number;
+  notoTcFontWeight: number;
+  onTypefaceChange: (t: Typeface) => void;
+  activeTypeface: Typeface;
 }
 
 /* ── Arrow icons ── */
@@ -37,7 +41,7 @@ const ChevronRight = () => (
   </svg>
 );
 
-export default function BPTypefaceCarousel({ fontWeight, monoFontWeight, onTypefaceChange, activeTypeface }: Props) {
+export default function BPTypefaceCarousel({ fontWeight, monoFontWeight, notoScFontWeight, notoTcFontWeight, onTypefaceChange, activeTypeface }: Props) {
   const isMobile = useIsMobile();
   const [hoverLeft, setHoverLeft]   = useState(false);
   const [hoverRight, setHoverRight] = useState(false);
@@ -47,10 +51,18 @@ export default function BPTypefaceCarousel({ fontWeight, monoFontWeight, onTypef
   const containerRef = useRef<HTMLDivElement>(null);
 
   const isFirst = activeTypeface === "sans";
-  const isLast  = activeTypeface === "mono";
+  const isLast  = activeTypeface === "noto-tc";
 
-  const goLeft  = () => { if (!isFirst) onTypefaceChange("sans"); };
-  const goRight = () => { if (!isLast)  onTypefaceChange("mono"); };
+  const goLeft = () => {
+    if (activeTypeface === "mono")    onTypefaceChange("sans");
+    if (activeTypeface === "noto-sc") onTypefaceChange("mono");
+    if (activeTypeface === "noto-tc") onTypefaceChange("noto-sc");
+  };
+  const goRight = () => {
+    if (activeTypeface === "sans")    onTypefaceChange("mono");
+    if (activeTypeface === "mono")    onTypefaceChange("noto-sc");
+    if (activeTypeface === "noto-sc") onTypefaceChange("noto-tc");
+  };
 
   /* Cursor-follow handler — position relative to the container */
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
@@ -73,7 +85,7 @@ export default function BPTypefaceCarousel({ fontWeight, monoFontWeight, onTypef
           marginRight: "8px",
         }}
       >
-        {activeTypeface === "sans" ? "01" : "02"} / 02
+        {activeTypeface === "sans" ? "01" : activeTypeface === "mono" ? "02" : activeTypeface === "noto-sc" ? "03" : "04"} / 04
       </span>
 
       <button
@@ -136,19 +148,35 @@ export default function BPTypefaceCarousel({ fontWeight, monoFontWeight, onTypef
       >
         <p
           style={{
-            fontFamily: activeTypeface === "sans" ? "'IBM Plex Sans', sans-serif" : "'IBM Plex Mono', monospace",
-            fontWeight: activeTypeface === "sans" ? fontWeight : monoFontWeight,
+            fontFamily: activeTypeface === "noto-tc"
+              ? "'Noto Sans TC', sans-serif"
+              : activeTypeface === "noto-sc"
+              ? "'Noto Sans SC', sans-serif"
+              : activeTypeface === "mono"
+              ? "'IBM Plex Mono', monospace"
+              : "'IBM Plex Sans', sans-serif",
+            fontWeight: activeTypeface === "noto-tc" ? notoTcFontWeight
+              : activeTypeface === "noto-sc" ? notoScFontWeight
+              : activeTypeface === "mono" ? monoFontWeight
+              : fontWeight,
             fontSize: "48px",
             lineHeight: "58px",
-            letterSpacing: "-0.03em",
+            letterSpacing: (activeTypeface === "noto-sc" || activeTypeface === "noto-tc") ? "-0.01em" : "-0.03em",
             margin: 0,
             width: "100%",
           }}
         >
-          {activeTypeface === "sans" ? (
+          {activeTypeface === "sans" && (
             <span style={{ color: "#242424" }}>{"AaBbCcDdEeFfGgHhIiJjKkLlMmNnOoPpQqRrSsTtUuVvWwXxYyZz012356789!@#$^"}</span>
-          ) : (
+          )}
+          {activeTypeface === "mono" && (
             <span style={{ color: "#242424" }}>{"AaBbCcDdEeFfGgHhIiJjKkLlMmNnOoPpQqRrSsTtUuVvWwXxYyZz012356789@#$^"}</span>
+          )}
+          {activeTypeface === "noto-sc" && (
+            <span style={{ color: "#242424" }}>{"未来领导者与行业共同创造影响力的地方"}</span>
+          )}
+          {activeTypeface === "noto-tc" && (
+            <span style={{ color: "#242424" }}>{"未來領袖與行業共同創造影響力的地方"}</span>
           )}
         </p>
         <div style={{ display: "flex", justifyContent: "flex-end" }}>
@@ -158,17 +186,26 @@ export default function BPTypefaceCarousel({ fontWeight, monoFontWeight, onTypef
     );
   }
 
-  /* ── Desktop: shared content & text styles for both layers ── */
-  const textContent = activeTypeface === "sans"
-    ? SANS_TEXT
-    : "AaBbCcDdEeFfG\ngHhIiJjKkLlMm\nNnOoPpQqRrSsT\ntUuVvWwXxYyZz\n012356789@#$^";
+  /* ── Desktop: shared content & text styles for all four slides ── */
+  const textContent = activeTypeface === "sans"    ? SANS_TEXT
+    : activeTypeface === "mono"    ? "AaBbCcDdEeFfG\ngHhIiJjKkLlMm\nNnOoPpQqRrSsT\ntUuVvWwXxYyZz\n012356789@#$^"
+    : activeTypeface === "noto-sc" ? NOTO_SC_TEXT
+    : NOTO_TC_TEXT;
+
+  const isNoto = activeTypeface === "noto-sc" || activeTypeface === "noto-tc";
 
   const textStyle: React.CSSProperties = {
-    fontFamily:    activeTypeface === "sans" ? "'IBM Plex Sans', sans-serif" : "'IBM Plex Mono', monospace",
-    fontWeight:    activeTypeface === "sans" ? fontWeight : monoFontWeight,
+    fontFamily: activeTypeface === "noto-tc" ? "'Noto Sans TC', sans-serif"
+      : activeTypeface === "noto-sc" ? "'Noto Sans SC', sans-serif"
+      : activeTypeface === "mono"    ? "'IBM Plex Mono', monospace"
+      : "'IBM Plex Sans', sans-serif",
+    fontWeight: activeTypeface === "noto-tc" ? notoTcFontWeight
+      : activeTypeface === "noto-sc" ? notoScFontWeight
+      : activeTypeface === "mono"    ? monoFontWeight
+      : fontWeight,
     fontSize:      "175px",
     lineHeight:    "200px",
-    letterSpacing: "-0.03em",
+    letterSpacing: isNoto ? "-0.01em" : "-0.03em",
     margin:        0,
     width:         "100%",
     whiteSpace:    "pre-wrap",
@@ -230,11 +267,11 @@ export default function BPTypefaceCarousel({ fontWeight, monoFontWeight, onTypef
           {/* Dark fill */}
           <div style={{ position: "absolute", inset: 0, backgroundColor: "#1A1A1A" }} />
 
-          {/* Light text — same padding as base so it sits exactly on top */}
+          {/* Red text — same padding as base so it sits exactly on top */}
           <p
             style={{
               ...textStyle,
-              color:        "#C0BCB8",
+              color:        "#DA291C",
               paddingLeft:  "64px",
               paddingRight: "64px",
               position:     "relative", /* renders above dark fill */

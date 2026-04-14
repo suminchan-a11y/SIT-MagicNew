@@ -41,7 +41,7 @@ export default function BPWhatWeStandFor() {
             color: "#242424",
           }}
         >
-          What we stand for
+          This is SIT
         </h2>
         <p
           style={{
@@ -117,7 +117,7 @@ export default function BPWhatWeStandFor() {
           flexShrink: 0,
         }}
       >
-        What we stand for
+        This is SIT
       </h2>
 
       {/* ── Right column: brand manifesto body ── */}
