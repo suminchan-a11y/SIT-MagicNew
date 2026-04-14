@@ -3068,17 +3068,31 @@ We are building a future we can call our own.</p>
       gifEl.className = 'manifesto-gif';
       chrome.appendChild(gifEl);
       const hoverWords = content.querySelectorAll('.manifesto-hover-word');
-      const showGif = () => {
+      const showGif = (word) => {
         const cw = chrome.clientWidth, ch = chrome.clientHeight;
         const gw = gifEl.offsetWidth, gh = gifEl.offsetHeight;
         const pad = 40;
-        gifEl.style.left = (pad + Math.random() * (cw - gw - pad * 2)) + 'px';
-        gifEl.style.top  = (pad + Math.random() * (ch - gh - pad * 2)) + 'px';
+        const chromeRect = chrome.getBoundingClientRect();
+        const wordRect   = word.getBoundingClientRect();
+        // Word position relative to chrome, with a small buffer
+        const buf = 16;
+        const wx1 = wordRect.left   - chromeRect.left - buf;
+        const wy1 = wordRect.top    - chromeRect.top  - buf;
+        const wx2 = wordRect.right  - chromeRect.left + buf;
+        const wy2 = wordRect.bottom - chromeRect.top  + buf;
+        let x, y, tries = 0;
+        do {
+          x = pad + Math.random() * (cw - gw - pad * 2);
+          y = pad + Math.random() * (ch - gh - pad * 2);
+          tries++;
+        } while (tries < 20 && x < wx2 && x + gw > wx1 && y < wy2 && y + gh > wy1);
+        gifEl.style.left = x + 'px';
+        gifEl.style.top  = y + 'px';
         gifEl.classList.add('visible');
       };
       const hideGif = () => gifEl.classList.remove('visible');
       hoverWords.forEach(w => {
-        w.addEventListener('mouseenter', showGif);
+        w.addEventListener('mouseenter', () => showGif(w));
         w.addEventListener('mouseleave', hideGif);
       });
       content._manifestoGifCleanup = () => { gifEl.remove(); };
