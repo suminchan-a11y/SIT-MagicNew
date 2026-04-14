@@ -43,8 +43,6 @@ export function ChatArea({ conversation, personas, title, isTyping, onSendMessag
   const [attachments, setAttachments] = useState<Attachment[]>([]);
   const [isDragging, setIsDragging] = useState(false);
   const [showGroupInfo, setShowGroupInfo] = useState(false);
-  const [figmaUrl, setFigmaUrl] = useState('');
-  const [showFigmaInput, setShowFigmaInput] = useState(false);
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
@@ -75,22 +73,18 @@ export function ChatArea({ conversation, personas, title, isTyping, onSendMessag
     if (fileInputRef.current) fileInputRef.current.value = '';
   }, []);
 
-  const handleFigmaSubmit = useCallback(async () => {
-    if (!figmaUrl.trim()) return;
-    try {
-      const res = await fetch('/api/figma-screenshot', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ url: figmaUrl }),
-      });
-      const json = await res.json() as { data: string; filename: string };
-      setAttachments(prev => [...prev, { type: 'figma', data: json.data, filename: json.filename }]);
-      setFigmaUrl('');
-      setShowFigmaInput(false);
-    } catch {
-      // silent — user will see no card appear
+  const handlePaste = useCallback(async (e: React.ClipboardEvent) => {
+    const items = Array.from(e.clipboardData.items).filter(item => item.type.startsWith('image/'));
+    if (items.length === 0) return;
+    e.preventDefault();
+    for (const item of items) {
+      const file = item.getAsFile();
+      if (!file) continue;
+      const data = await fileToBase64(file);
+      const filename = `pasted-image-${Date.now()}.png`;
+      setAttachments(prev => [...prev, { type: 'image', data, filename }]);
     }
-  }, [figmaUrl]);
+  }, []);
 
   const handleSend = useCallback(() => {
     if (!input.trim() && attachments.length === 0) return;
@@ -177,36 +171,6 @@ export function ChatArea({ conversation, personas, title, isTyping, onSendMessag
         </div>
       )}
 
-      {/* Figma URL input */}
-      {showFigmaInput && (
-        <div style={{ padding: '8px 24px 0', display: 'flex', gap: 8 }}>
-          <input
-            value={figmaUrl}
-            onChange={e => setFigmaUrl(e.target.value)}
-            onKeyDown={e => { if (e.key === 'Enter') handleFigmaSubmit(); if (e.key === 'Escape') setShowFigmaInput(false); }}
-            placeholder="Paste Figma URL…"
-            style={{
-              flex: 1, padding: '8px 12px', borderRadius: 8,
-              border: '1px solid rgba(0,0,0,0.12)', fontSize: 13,
-              outline: 'none', fontFamily: 'inherit',
-            }}
-            autoFocus
-          />
-          <button
-            onClick={handleFigmaSubmit}
-            style={{ padding: '8px 14px', borderRadius: 8, background: '#E4002B', color: '#fff', border: 'none', fontSize: 13, cursor: 'pointer', fontFamily: 'inherit' }}
-          >
-            Attach
-          </button>
-          <button
-            onClick={() => setShowFigmaInput(false)}
-            style={{ padding: '8px 14px', borderRadius: 8, border: '1px solid rgba(0,0,0,0.12)', background: 'transparent', fontSize: 13, cursor: 'pointer', fontFamily: 'inherit' }}
-          >
-            Cancel
-          </button>
-        </div>
-      )}
-
       {/* Input area */}
       <div style={{ padding: '12px 24px 20px', flexShrink: 0 }}>
         <div style={{
@@ -225,20 +189,6 @@ export function ChatArea({ conversation, personas, title, isTyping, onSendMessag
               <path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/>
             </svg>
           </button>
-          {/* Figma logo */}
-          <button
-            onClick={() => setShowFigmaInput(v => !v)}
-            title="Attach Figma frame"
-            style={{ background: 'transparent', border: 'none', cursor: 'pointer', padding: '2px 4px', color: 'rgba(0,0,0,0.35)', display: 'flex', alignItems: 'center', flexShrink: 0 }}
-          >
-            <svg width="12" height="16" viewBox="0 0 38 57" fill="currentColor">
-              <path d="M19 28.5A9.5 9.5 0 1 1 28.5 19 9.5 9.5 0 0 1 19 28.5z"/>
-              <path d="M9.5 57A9.5 9.5 0 0 1 9.5 38h9.5v9.5A9.5 9.5 0 0 1 9.5 57z"/>
-              <path d="M0 19A9.5 9.5 0 0 1 9.5 9.5H19V28.5H9.5A9.5 9.5 0 0 1 0 19z"/>
-              <path d="M0 9.5A9.5 9.5 0 0 1 9.5 0H19V19H9.5A9.5 9.5 0 0 1 0 9.5z"/>
-              <path d="M19 0H28.5A9.5 9.5 0 0 1 28.5 19H19z"/>
-            </svg>
-          </button>
 
           <textarea
             value={input}
@@ -254,6 +204,7 @@ export function ChatArea({ conversation, personas, title, isTyping, onSendMessag
                 handleSend();
               }
             }}
+            onPaste={handlePaste}
             placeholder="Message or drag and drop"
             rows={1}
             style={{
