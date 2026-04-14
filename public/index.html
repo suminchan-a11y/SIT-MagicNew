@@ -2338,7 +2338,7 @@
           width: 280px;
           height: 200px;
           border-radius: 16px;
-          background: rgba(0,0,0,0.08);
+          object-fit: cover;
           opacity: 0;
           pointer-events: none;
           transition: opacity 0.4s ease;
@@ -3063,9 +3063,24 @@ We are building a future we can call our <span class="manifesto-hover-word" styl
       }
 
       // Manifesto gif overlay — fades in on .manifesto-hover-word hover
+      const gifMap = {
+        changing:    '/images/university-for-industry/changing.gif',
+        directions:  '/images/university-for-industry/directions.gif',
+        world:       '/images/university-for-industry/world.gif',
+        visionaries: '/images/university-for-industry/visionaries.gif',
+        strategists: '/images/university-for-industry/strategists.gif',
+        launchpad:   '/images/university-for-industry/launchpad.gif',
+        cutting:     '/images/university-for-industry/cutting.gif',
+        action:      '/images/university-for-industry/action.gif',
+        reality:     '/images/university-for-industry/reality.gif',
+        chase:       '/images/university-for-industry/chase.gif',
+        trailblazers:'/images/university-for-industry/trailblazers.gif',
+        own:         '/images/university-for-industry/own.gif',
+      };
       const chrome = document.getElementById('zoomedChrome');
-      const gifEl = document.createElement('div');
+      const gifEl = document.createElement('img');
       gifEl.className = 'manifesto-gif';
+      gifEl.alt = '';
       chrome.appendChild(gifEl);
       const hoverWords = content.querySelectorAll('.manifesto-hover-word');
       const showGif = (word) => {
@@ -3086,6 +3101,10 @@ We are building a future we can call our <span class="manifesto-hover-word" styl
           y = pad + Math.random() * (ch - gh - pad * 2);
           tries++;
         } while (tries < 20 && x < wx2 && x + gw > wx1 && y < wy2 && y + gh > wy1);
+        const key = word.textContent.trim().toLowerCase();
+        const src = gifMap[key];
+        if (src) { gifEl.src = src; gifEl.style.background = 'none'; }
+        else      { gifEl.src = ''; gifEl.style.background = 'rgba(0,0,0,0.08)'; }
         gifEl.style.left = x + 'px';
         gifEl.style.top  = y + 'px';
         gifEl.classList.add('visible');
