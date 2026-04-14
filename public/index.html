@@ -2335,6 +2335,8 @@
         }
         .manifesto-gif {
           position: absolute;
+          top: 40px;
+          right: 40px;
           width: 280px;
           height: 200px;
           border-radius: 16px;
@@ -3084,29 +3086,10 @@ We are building a future we can call our <span class="manifesto-hover-word" styl
       chrome.appendChild(gifEl);
       const hoverWords = content.querySelectorAll('.manifesto-hover-word');
       const showGif = (word) => {
-        const cw = chrome.clientWidth, ch = chrome.clientHeight;
-        const gw = gifEl.offsetWidth, gh = gifEl.offsetHeight;
-        const pad = 40;
-        const chromeRect = chrome.getBoundingClientRect();
-        const wordRect   = word.getBoundingClientRect();
-        // Word position relative to chrome, with a small buffer
-        const buf = 16;
-        const wx1 = wordRect.left   - chromeRect.left - buf;
-        const wy1 = wordRect.top    - chromeRect.top  - buf;
-        const wx2 = wordRect.right  - chromeRect.left + buf;
-        const wy2 = wordRect.bottom - chromeRect.top  + buf;
-        let x, y, tries = 0;
-        do {
-          x = pad + Math.random() * (cw - gw - pad * 2);
-          y = pad + Math.random() * (ch - gh - pad * 2);
-          tries++;
-        } while (tries < 20 && x < wx2 && x + gw > wx1 && y < wy2 && y + gh > wy1);
         const key = word.textContent.trim().toLowerCase();
         const src = gifMap[key];
         if (src) { gifEl.src = src; gifEl.style.background = 'none'; }
         else      { gifEl.src = ''; gifEl.style.background = 'rgba(0,0,0,0.08)'; }
-        gifEl.style.left = x + 'px';
-        gifEl.style.top  = y + 'px';
         gifEl.classList.add('visible');
       };
       const hideGif = () => gifEl.classList.remove('visible');
