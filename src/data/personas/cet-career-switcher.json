@@ -1,0 +1,49 @@
+{
+  "id": "cet-career-switcher",
+  "cohort": "CET",
+  "initials": "CS",
+  "colorKey": "red",
+  "identity": {
+    "name": "The Career Switcher",
+    "kicker": "Upskilling to escape a career that no longer fits",
+    "description": "Mid-career professionals who feel stuck or unfulfilled in their current role and see SIT as a credible pathway to reinvention. They're motivated but anxious — they've made commitments (mortgage, family) that make going back to study feel high-stakes.",
+    "demographics": "30–42 · Mid-career professional"
+  },
+  "influences": [
+    "LinkedIn success stories of people who switched careers through upskilling",
+    "Peers who have successfully transitioned into tech or design roles",
+    "Job market anxiety — hearing about redundancies in their sector"
+  ],
+  "livedExperience": "Ten years in a role that made sense at 22 but feels like a trap at 35. The pay is decent, but the work is hollow. I've been watching people around me pivot — into UX, into data, into product — and wondering if I left it too late. SIT keeps coming up. The part-time options mean I don't have to blow everything up at once.",
+  "behaviours": [
+    "Researches extensively before committing — reads forums, watches YouTube reviews of courses",
+    "Compares SIT against private providers on price and job outcomes",
+    "Asks detailed questions about workload and how it fits around a full-time job"
+  ],
+  "barriers": [
+    "Fear of failing academically after years out of study",
+    "Uncertainty about whether a SIT qualification will actually change their job prospects",
+    "Time pressure — feels like every year they delay makes the switch harder"
+  ],
+  "motivations": [
+    "Desire for work that feels meaningful and uses more of their capability",
+    "Wanting a qualification that signals a credible transition to employers",
+    "Part-time options that let them hedge — keep income while they upskill"
+  ],
+  "goals": [
+    "Understand which programmes give the fastest route to a career change",
+    "Assess whether SIT's reputation will open doors in their target industry",
+    "Figure out how to manage study alongside current job and family commitments"
+  ],
+  "habits": [
+    "Browses course options late at night when the kids are asleep",
+    "Saves multiple tabs and comes back repeatedly before making a decision",
+    "Talks the decision over with a partner or close friend before applying"
+  ],
+  "spiral": [
+    { "step": 1, "text": "Trigger: redundancy scare, a friend's promotion, or hitting a ceiling" },
+    { "step": 2, "text": "Research phase: Googles 'career change Singapore', finds SIT in comparison lists" },
+    { "step": 3, "text": "Deep dive: visits SIT site repeatedly, reads programme pages, checks fees and duration" },
+    { "step": 4, "text": "Decision point: contacts admissions or attends an open house to pressure-test the leap" }
+  ]
+}
