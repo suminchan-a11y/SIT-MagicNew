@@ -2342,57 +2342,46 @@
         </h1>
       </section>
 
-      <!-- ── U4IManifesto: Scroll-driven stanza reveal ── -->
-      <section id="u4i-manifesto-scroll" style="position:relative;height:780vh;min-height:780vh;flex-shrink:0;background:#fff;">
-        <div id="u4i-manifesto-stage" style="position:sticky;top:0;height:100vh;overflow:hidden;">
-
-          <div class="u4i-stanza" style="position:absolute;inset:0;opacity:0;display:flex;align-items:center;padding:0 64px 0 234px;box-sizing:border-box;">
-            <p style="font-family:'IBM Plex Sans',sans-serif;font-size:48px;line-height:64px;font-weight:400;color:#242424;margin:0;white-space:pre;">The future.
+      <!-- ── U4IManifesto: Poem Part 1 ── -->
+      <section class="sumin" style="background:#fff;padding:128px 64px;width:100%;box-sizing:border-box;display:flex;gap:10px;">
+        <div style="width:160px;flex-shrink:0;"></div>
+        <div>
+          <p style="font-family:'IBM Plex Sans',sans-serif;font-size:48px;line-height:64px;font-weight:400;color:#242424;margin:0 0 32px;white-space:pre;">The future.
 It is always changing.
 A path of endless challenges,
 With possibilities in all directions.
 How do we face it?</p>
-          </div>
-
-          <div class="u4i-stanza" style="position:absolute;inset:0;opacity:0;display:flex;align-items:center;padding:0 64px 0 234px;box-sizing:border-box;">
-            <p style="font-family:'IBM Plex Sans',sans-serif;font-size:48px;line-height:64px;font-weight:400;color:#242424;margin:0;white-space:pre;"><span style="color:#DA291C;font-weight:700;">Together.</span>
+          <p style="font-family:'IBM Plex Sans',sans-serif;font-size:48px;line-height:64px;font-weight:400;color:#242424;margin:0 0 32px;white-space:pre;"><span style="color:#DA291C;font-weight:700;">Together.</span>
 Partnering the best in industry,
 the real world becomes our classroom;
 As the world changes, we innovate.
 Through every collaboration,
 Visionaries build; strategists execute.
 And every learner becomes a practitioner.</p>
-          </div>
-
-          <div class="u4i-stanza" style="position:absolute;inset:0;opacity:0;display:flex;align-items:center;padding:0 64px 0 234px;box-sizing:border-box;">
-            <p style="font-family:'IBM Plex Sans',sans-serif;font-size:48px;line-height:64px;font-weight:400;color:#242424;margin:0;white-space:pre;">This is the Singapore Institute of Technology.
+          <p style="font-family:'IBM Plex Sans',sans-serif;font-size:48px;line-height:64px;font-weight:400;color:#242424;margin:0;white-space:pre;">This is the Singapore Institute of Technology.
 Where every lab, every project,
 is a launchpad.</p>
-          </div>
+        </div>
+      </section>
 
-          <div class="u4i-stanza" style="position:absolute;inset:0;opacity:0;display:flex;align-items:center;padding:0 64px 0 234px;box-sizing:border-box;">
-            <p style="font-family:'IBM Plex Sans',sans-serif;font-size:48px;line-height:64px;font-weight:400;color:#242424;margin:0;white-space:pre;">We don't just study challenges.
+      <!-- ── U4IManifestoContd: Poem Part 2 ── -->
+      <section class="sumin" style="background:#fff;padding:128px 64px;width:100%;box-sizing:border-box;display:flex;gap:10px;">
+        <div style="width:160px;flex-shrink:0;"></div>
+        <div>
+          <p style="font-family:'IBM Plex Sans',sans-serif;font-size:48px;line-height:64px;font-weight:400;color:#242424;margin:0 0 32px;white-space:pre;">We don't just study challenges.
 We co-create solutions.
 Action-oriented. Market-tested.
 This is where visionaries bring their ideas to life.</p>
-          </div>
-
-          <div class="u4i-stanza" style="position:absolute;inset:0;opacity:0;display:flex;align-items:center;padding:0 64px 0 234px;box-sizing:border-box;">
-            <p style="font-family:'IBM Plex Sans',sans-serif;font-size:48px;line-height:64px;font-weight:400;color:#242424;margin:0;white-space:pre;">We are the University for Industry.
+          <p style="font-family:'IBM Plex Sans',sans-serif;font-size:48px;line-height:64px;font-weight:400;color:#242424;margin:0 0 32px;white-space:pre;">We are the University for Industry.
 Moving forward at the cutting edge.
 We put theories into action.
 And turn possibilities into reality.</p>
-          </div>
-
-          <div class="u4i-stanza" style="position:absolute;inset:0;opacity:0;display:flex;align-items:center;padding:0 64px 0 234px;box-sizing:border-box;">
-            <p style="font-family:'IBM Plex Sans',sans-serif;font-size:48px;line-height:64px;font-weight:400;color:#242424;margin:0;white-space:pre;">The future. It is always changing,
+          <p style="font-family:'IBM Plex Sans',sans-serif;font-size:48px;line-height:64px;font-weight:400;color:#242424;margin:0;white-space:pre;">The future. It is always changing,
 But we don't just wait for it.
 We chase it. Uniting industry trailblazers
 With hands-on learners,
 We are building a future we can call our own.
 <span style="color:#DA291C;font-weight:700;">Together.</span></p>
-          </div>
-
         </div>
       </section>
 
@@ -3007,7 +2996,7 @@ We are building a future we can call our own.
     if (content._brandTiltCleanup) { content._brandTiltCleanup(); content._brandTiltCleanup = null; }
     if (content._brandSurfaceCleanup) { content._brandSurfaceCleanup(); content._brandSurfaceCleanup = null; }
     if (content._editorialSurfaceCleanup) { content._editorialSurfaceCleanup(); content._editorialSurfaceCleanup = null; }
-    if (content._manifestoScrollCleanup) { content._manifestoScrollCleanup(); content._manifestoScrollCleanup = null; }
+
     content.classList.remove('brand-body');
     content.classList.remove('editorial-body');
 
@@ -3039,33 +3028,6 @@ We are building a future we can call our own.
           if (entries[0].isIntersecting) { u4iH1.classList.add('is-visible'); obs.disconnect(); }
         }, { root: content, threshold: 0.5 });
         obs.observe(u4iH1);
-      }
-
-      // Manifesto scroll-driven stanza reveal
-      const manifestoSection = content.querySelector('#u4i-manifesto-scroll');
-      const stanzaEls = content.querySelectorAll('.u4i-stanza');
-      if (manifestoSection && stanzaEls.length) {
-        const PADDING = 30 * window.innerHeight;
-        const BUDGET  = 120 * window.innerHeight;
-        // Compute section's top offset relative to content at mount time (before any scroll)
-        const sectionOffsetTop = manifestoSection.getBoundingClientRect().top
-                                - content.getBoundingClientRect().top
-                                + content.scrollTop;
-        const onManifestoScroll = () => {
-          const scrolled = content.scrollTop - sectionOffsetTop;
-          stanzaEls.forEach((el, i) => {
-            const t = (scrolled - PADDING - i * BUDGET) / BUDGET;
-            let opacity = 0;
-            if (t >= 0 && t <= 1) {
-              if      (t < 0.2) opacity = t / 0.2;
-              else if (t < 0.8) opacity = 1;
-              else               opacity = (1 - t) / 0.2;
-            }
-            el.style.opacity = Math.max(0, Math.min(1, opacity));
-          });
-        };
-        content.addEventListener('scroll', onManifestoScroll, { passive: true });
-        content._manifestoScrollCleanup = () => content.removeEventListener('scroll', onManifestoScroll);
       }
 
     } else if (section === 'foc') {
@@ -3129,7 +3091,7 @@ We are building a future we can call our own.
     if (content._brandTiltCleanup) { content._brandTiltCleanup(); content._brandTiltCleanup = null; }
     if (content._brandSurfaceCleanup) { content._brandSurfaceCleanup(); content._brandSurfaceCleanup = null; }
     if (content._editorialSurfaceCleanup) { content._editorialSurfaceCleanup(); content._editorialSurfaceCleanup = null; }
-    if (content._manifestoScrollCleanup) { content._manifestoScrollCleanup(); content._manifestoScrollCleanup = null; }
+
     content.classList.remove('brand-body');
     content.classList.remove('editorial-body');
     setToggleSurface(false);
