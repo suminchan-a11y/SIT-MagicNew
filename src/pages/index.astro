@@ -4,6 +4,7 @@ import FOCPillars from '../components/future-of-comms/FOCPillars';
 import FOCPhoto from '../components/future-of-comms/FOCPhoto';
 import FOCDimensionSection from '../components/future-of-comms/FOCDimensionSection';
 import FOCClosing from '../components/future-of-comms/FOCClosing';
+import BrandPlaybookClient from '../components/brand-playbook/BrandPlaybookClient';
 ---
 <!doctype html>
 <html lang="en">
@@ -1380,6 +1381,11 @@ import FOCClosing from '../components/future-of-comms/FOCClosing';
     <FOCPhoto client:load />
     <FOCDimensionSection client:load />
     <FOCClosing client:load />
+  </div>
+
+  <!-- Pre-mounted Brand Playbook (hidden until Brand section is zoomed in) -->
+  <div id="brand-react-mount" style="display:none; width:100%;">
+    <BrandPlaybookClient client:load />
   </div>
 
   <script is:inline>
@@ -3711,8 +3717,14 @@ We are building a future we can call our <span class="manifesto-hover-word" styl
     btn.className = `minimize-btn ${config.btnClass} visible`;
 
     if (section === 'brand') {
-      content.classList.add('editorial-body');
-      content.innerHTML = renderBrandContent_sumin();
+      // Move the pre-mounted BrandPlaybookClient into the zoomed content area
+      const brandMount = document.getElementById('brand-react-mount');
+      brandMount.style.display = 'block';
+      content.appendChild(brandMount);
+      content._brandTiltCleanup = () => {
+        brandMount.style.display = 'none';
+        document.body.appendChild(brandMount);
+      };
     } else if (section === 'u4i') {
       content.classList.add('editorial-body');
       content.innerHTML = renderU4IContent();
@@ -3807,7 +3819,7 @@ We are building a future we can call our <span class="manifesto-hover-word" styl
     content._editorialSurfaceCleanup = () => content.removeEventListener('scroll', onEditorialScroll);
 
     if (section === 'brand') {
-      // Brand also wires its 3D tilt scroll handler — keep both
+      // Brand reuses the editorial surface scroll handler
       content._brandSurfaceCleanup = content._editorialSurfaceCleanup;
     }
   }
