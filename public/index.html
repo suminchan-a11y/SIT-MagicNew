@@ -262,7 +262,6 @@
     margin: 40px;
     border-radius: 16px;
     overflow: hidden;
-    background: #fff;
     transition: margin 0.5s cubic-bezier(0.4, 0, 0.2, 1), border-radius 0.5s cubic-bezier(0.4, 0, 0.2, 1);
   }
 
@@ -277,7 +276,6 @@
     overflow-y: auto;
     display: flex;
     flex-direction: column;
-    z-index: 2;
   }
 
   /* Minimize button */
@@ -2336,7 +2334,7 @@
           transform: translateY(0);
         }
         .manifesto-gif {
-          position: absolute;
+          position: fixed;
           bottom: 50px;
           right: 50px;
           width: 340px;
@@ -2346,10 +2344,10 @@
           opacity: 0;
           pointer-events: none;
           transition: opacity 0.4s ease;
-          z-index: 1;
+          z-index: 99;
         }
         .manifesto-gif.visible {
-          opacity: 1;
+          opacity: 0.85;
         }
       </style>
 
@@ -2370,7 +2368,7 @@
       </section>
 
       <!-- ── U4IManifesto: Poem ── -->
-      <section class="sumin" style="background:transparent;padding:128px 64px 192px;width:100%;box-sizing:border-box;display:flex;gap:10px;">
+      <section class="sumin" style="background:#fff;padding:128px 64px 192px;width:100%;box-sizing:border-box;display:flex;gap:10px;">
         <div style="width:160px;flex-shrink:0;"></div>
         <div style="display:flex;flex-direction:column;gap:96px;">
           <p class="manifesto-stanza" style="font-family:'IBM Plex Sans',sans-serif;font-size:48px;line-height:64px;font-weight:400;color:#242424;margin:0;white-space:pre;">The future.
@@ -3085,7 +3083,7 @@ We are building a future we can call our <span class="manifesto-hover-word" styl
       const gifEl = document.createElement('img');
       gifEl.className = 'manifesto-gif';
       gifEl.alt = '';
-      chrome.insertBefore(gifEl, content);
+      chrome.appendChild(gifEl);
       const hoverWords = content.querySelectorAll('.manifesto-hover-word');
       const showGif = (word) => {
         const key = word.textContent.trim().toLowerCase();
