@@ -80,3 +80,19 @@ Each section has a distinct role. Use this to decide what content goes where:
 - Treat `/Users/ethan/Desktop/sit-magic-prototype.html` as the latest visual truth for FoC interactions unless the vault markdown explicitly supersedes it
 - Avoid rewriting FoC body copy unilaterally; the user wants to work through story tightening together
 - If continuing FoC work, inspect both the vault note and the prototype before making structural changes
+
+## Prototype Gotchas (public/index.html)
+
+### `position: sticky` inside a flex column scroll container
+The zoomed content div (`#zoomedContent`) is `display: flex; flex-direction: column; overflow-y: auto`. Any section that uses `position: sticky` internally needs its parent section to opt out of flex shrinking:
+- Add `flex-shrink: 0` and `min-height: [intended height]` to the section element
+- Without this, `flex-shrink: 1` (default) compresses the section down to its content height, destroying the scroll range that sticky needs to operate
+
+### Scroll offset calculation inside flex containers
+`el.offsetTop` can be unreliable inside flex containers (offsetParent chain ambiguity). For scroll-driven animations, compute the section's offset once at mount using:
+```js
+const sectionOffsetTop = section.getBoundingClientRect().top
+                        - content.getBoundingClientRect().top
+                        + content.scrollTop;
+```
+Then use `content.scrollTop - sectionOffsetTop` as the scroll progress base.

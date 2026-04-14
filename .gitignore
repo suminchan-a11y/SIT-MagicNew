@@ -26,6 +26,9 @@ pnpm-debug.log*
 # git worktrees
 .worktrees/
 
+# visual brainstorming companion
+.superpowers/
+
 # Research materials — not committed to repo
 research/transcripts/
 research/deliverables/
