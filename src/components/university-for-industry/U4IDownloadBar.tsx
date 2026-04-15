@@ -34,7 +34,7 @@ export default function U4IDownloadBar() {
         display: "flex",
         alignItems: "center",
         justifyContent: "flex-end",
-        padding: `0 ${isMobile ? 16 : 64}px`,
+        padding: `0 ${isMobile ? 24 : 64}px`,
         boxSizing: "border-box",
         width: "100%",
       }}

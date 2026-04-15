@@ -76,7 +76,7 @@ export default function BPHero() {
             </motion.span>
           </span>
           {/* Natural space between words — outside the clip so it's always visible */}
-          {i < WORDS.length - 1 && "\u00A0"}
+          {i < WORDS.length - 1 && " "}
         </React.Fragment>
       ))}
     </h1>

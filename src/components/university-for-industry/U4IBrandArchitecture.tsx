@@ -1,390 +1,223 @@
-// U4IBrandArchitecture
+// U4IBrandArchitecture — v2 (Figma node 323:1541)
 //
-// 7 concentric squares, VISION at the core (innermost), TONALITY outermost.
-// Each square has a label at its top border.
-// On hover: a line grows OUT from the label, alternating LEFT and RIGHT.
-// Content panels appear on the left or right side depending on direction.
+// Black section. "Our Brand Architecture" is pinned at centre.
+// Five photos are scattered around it, matching Figma layout exactly.
 //
-// Line mechanic:
-//   Left-going lines: scaleX grows from transformOrigin "right" → extends leftward
-//   Right-going lines: scaleX grows from transformOrigin "left" → extends rightward
-//   The label's solid background masks the line near center, making it appear
-//   to emerge directly from the label text.
+// Scroll animation (300vh wrapper → 200vh of actual scroll):
 //
-// Mobile: simple stacked list.
+//   Entry  (progress 0 → 0.35)
+//     Headline drifts up 40px + fades in.
+//     Each image bursts from the headline's centre to its Figma position.
+//     Images stagger by 0.03 each so they don't all land simultaneously.
+//
+//   Hold   (progress 0.35 → 0.65)
+//     Everything at rest.
+//
+//   Exit   (progress 0.55 → 1.0)
+//     Images drift straight up 350px + fade out.
+//     Headline drifts up 200px + fades out simultaneously.
+//
+// Image positions use:
+//   left: calc(50% + {img_cx − 756}px − {w/2}px)
+//   top:  calc(50% + {img_cy − 400}px − {h/2}px)
+// which keeps them centred relative to the Figma frame centre (756, 400).
+//
+// Mobile: headline + 2-column image grid, no animation.
 
-import { useState } from "react";
+import { useState, useEffect, useRef } from "react";
 import { useIsMobile } from "../../hooks/useIsMobile";
 
-// ── Content ───────────────────────────────────────────────────────────────────
-// Ordered outermost → innermost. dir alternates so lines alternate left/right.
-const ITEMS = [
-  {
-    id: "tonality",
-    num: "07",
-    label: "Tonality",
-    size: 680,
-    dir: "left" as const,
-    headline: "Confident, Authentic, Forward-looking",
-    accent: false,
-  },
-  {
-    id: "advantage",
-    num: "06",
-    label: "Sit Advantage",
-    size: 580,
-    dir: "right" as const,
-    headline: "Lifelong & Authentic Learning, Industry, Impact",
-    accent: true,
-  },
-  {
-    id: "tagline",
-    num: "05",
-    label: "Tagline",
-    size: 480,
-    dir: "left" as const,
-    headline: "We create impact, together.",
-    taglineAccent: "together." as const,
-    accent: false,
-  },
-  {
-    id: "positioning",
-    num: "04",
-    label: "Brand Positioning",
-    size: 380,
-    dir: "right" as const,
-    headline: "Where future leaders create impact with industry",
-    accent: true,
-  },
-  {
-    id: "proposition",
-    num: "03",
-    label: "Proposition",
-    size: 280,
-    dir: "left" as const,
-    headline: "The University for Industry",
-    accent: false,
-  },
-  {
-    id: "purpose",
-    num: "02",
-    label: "Purpose",
-    size: 180,
-    dir: "right" as const,
-    headline: "To maximise the potential of our learners and to innovate with industry through applied learning, research and community.",
-    accent: false,
-  },
-  {
-    id: "vision",
-    num: "01",
-    label: "Vision",
-    size: 80,
-    dir: "left" as const,
-    headline: "Be cemented as the 'University for Industry'",
-    accent: false,
-  },
+const SANS = "'IBM Plex Sans', sans-serif";
+
+// Figma frame: 1512 × 800 px. Centre = (756, 400).
+const FCX = 756;
+const FCY = 400;
+
+function clamp(v: number, lo: number, hi: number) {
+  return Math.min(hi, Math.max(lo, v));
+}
+
+// ── Image positions (exactly from Figma) ──────────────────────────────────────
+// Each entry: Figma x/y = top-left corner, w/h = size
+const IMAGES = [
+  // top-left — classroom group
+  { src: "/images/university-for-industry/ba-classroom.jpg", figX: 218,  figY: 82,  figW: 283, figH: 216 },
+  // top-right — industry meeting
+  { src: "/images/university-for-industry/ba-industry.jpg",  figX: 1079, figY: 51,  figW: 323, figH: 247 },
+  // bottom-left — portrait
+  { src: "/images/university-for-industry/ba-portrait.jpg",  figX: 134,  figY: 527, figW: 225, figH: 172 },
+  // bottom-right — two people
+  { src: "/images/university-for-industry/ba-together.jpg",  figX: 1154, figY: 527, figW: 225, figH: 172 },
+  // bottom-centre — factory workers
+  { src: "/images/university-for-industry/ba-factory.jpg",   figX: 634,  figY: 613, figW: 245, figH: 187 },
 ] as const;
 
-type Item = (typeof ITEMS)[number];
-
-// ── Tokens ────────────────────────────────────────────────────────────────────
-const BG       = "#080808";
-const SANS     = "'IBM Plex Sans', sans-serif";
-const MONO     = "'IBM Plex Mono', monospace";
-const RED      = "#DA291C";
-const RED_GLOW = "0 0 40px rgba(218,41,28,0.35)";
-const DOT      = "radial-gradient(rgba(255,255,255,0.045) 1px, transparent 1px)";
-const DOT_SZ   = "28px 28px";
-const DIVIDER  = "rgba(255,255,255,0.07)";
-
-const AREA        = 680;  // outermost square size (px)
-const LINE_LENGTH = 700;  // how far each connector extends from the label (px)
-// Section height = AREA + top/bottom breathing room
-const SECTION_H   = AREA + 300;
-
-// ── Component ─────────────────────────────────────────────────────────────────
 export default function U4IBrandArchitecture() {
   const isMobile = useIsMobile();
-  const [activeId, setActiveId] = useState<string | null>(null);
+  const wrapperRef = useRef<HTMLDivElement>(null);
+  const [progress, setProgress] = useState(0);
 
-  const active = ITEMS.find((d) => d.id === activeId) ?? null;
-  const leftItem  = active?.dir === "left"  ? active : null;
-  const rightItem = active?.dir === "right" ? active : null;
+  useEffect(() => {
+    if (isMobile) return;
+    const onScroll = () => {
+      if (!wrapperRef.current) return;
+      const rect      = wrapperRef.current.getBoundingClientRect();
+      const scrollable = wrapperRef.current.offsetHeight - window.innerHeight;
+      const scrolled   = -rect.top;
+      setProgress(clamp(scrolled / scrollable, 0, 1));
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, [isMobile]);
+
+  // Global phase progress
+  const entryP = clamp(progress / 0.35, 0, 1);
+  const exitP  = clamp((progress - 0.55) / 0.45, 0, 1);  // exit starts earlier
+
+  // Headline — floats up and fades out with images on exit
+  const headlineOpacity = entryP * (1 - exitP);
+  const headlineY       = (1 - entryP) * 40 + exitP * -200;
 
   // ── Mobile ────────────────────────────────────────────────────────────────
   if (isMobile) {
     return (
       <section
         style={{
-          backgroundColor: BG,
-          backgroundImage: DOT,
-          backgroundSize: DOT_SZ,
+          backgroundColor: "#000",
           padding: "64px 16px",
           width: "100%",
           boxSizing: "border-box",
         }}
       >
-        {[...ITEMS].reverse().map((item) => (
-          <div
-            key={item.id}
-            style={{ borderTop: `1px solid ${DIVIDER}`, padding: "28px 0" }}
-          >
-            <div
+        <h2
+          style={{
+            fontFamily: SANS,
+            fontSize: 32,
+            fontWeight: 600,
+            color: "#ffffff",
+            margin: "0 0 40px",
+            letterSpacing: "-0.02em",
+          }}
+        >
+          Our Brand Architecture
+        </h2>
+        <div
+          style={{
+            display: "grid",
+            gridTemplateColumns: "1fr 1fr",
+            gap: 12,
+          }}
+        >
+          {IMAGES.map((img, i) => (
+            <img
+              key={i}
+              src={img.src}
+              alt=""
               style={{
-                fontFamily: MONO,
-                fontSize: 10,
-                letterSpacing: "0.12em",
-                color: "#3a3a3a",
-                marginBottom: 10,
+                width: "100%",
+                aspectRatio: `${img.figW} / ${img.figH}`,
+                objectFit: "cover",
               }}
-            >
-              {item.label}
-            </div>
-            <HeadlineText item={item} fontSize={18} lineHeight="26px" />
-          </div>
-        ))}
-        <div style={{ borderTop: `1px solid ${DIVIDER}` }} />
+            />
+          ))}
+        </div>
       </section>
     );
   }
 
   // ── Desktop ───────────────────────────────────────────────────────────────
   return (
-    <section
-      style={{
-        backgroundColor: BG,
-        backgroundImage: DOT,
-        backgroundSize: DOT_SZ,
-        width: "100%",
-        boxSizing: "border-box",
-        position: "relative",
-        height: SECTION_H,
-        // Clips the long connector lines at the section boundary
-        overflow: "hidden",
-      }}
-    >
-      {/* Section identifier — top left */}
+    // 200vh wrapper — 100vh of scroll drives the animation
+    <div ref={wrapperRef} style={{ height: "200vh", position: "relative" }}>
       <div
-        aria-hidden="true"
         style={{
-          position: "absolute",
-          top: 48,
-          left: 64,
-          fontFamily: MONO,
-          fontSize: 11,
-          letterSpacing: "0.12em",
-          textTransform: "uppercase",
-          color: "#222",
-          lineHeight: "18px",
-          zIndex: 10,
+          position: "sticky",
+          top: 0,
+          height: "100vh",
+          overflow: "hidden",
+          backgroundColor: "#000",
         }}
       >
-        OUR BRAND
-        <br />
-        ARCHITECTURE
-      </div>
+        {/* ── Images ────────────────────────────────────────────────────── */}
+        {IMAGES.map((img, i) => {
+          // Image centre in Figma frame
+          const cx = img.figX + img.figW / 2;
+          const cy = img.figY + img.figH / 2;
+          // Offset from Figma frame centre
+          const dx = cx - FCX;
+          const dy = cy - FCY;
 
-      {/* ── Concentric squares — centred in the section ─────────────────── */}
-      <div
-        style={{
-          position: "absolute",
-          top: "50%",
-          left: "50%",
-          width: AREA,
-          height: AREA,
-          transform: "translate(-50%, -50%)",
-        }}
-      >
-        {/* ── Connector lines — rendered FIRST so labels sit on top ──────── */}
-        {ITEMS.map((item) => {
-          const isActive = item.id === activeId;
-          const isLeft   = item.dir === "left";
+          // ── Entry: burst from centre ────────────────────────────────── //
+          const stagger  = i * 0.03;
+          const imgEntry = clamp((progress - stagger) / 0.35, 0, 1);
+
+          const tX_entry    = (1 - imgEntry) * (-dx);
+          const tY_entry    = (1 - imgEntry) * (-dy);
+          const entryScale  = 0.15 + imgEntry * 0.85;   // 0.15 → 1.0
+          const entryAlpha  = imgEntry;
+
+          // ── Exit: straight upward float + fade ─────────────────────── //
+          const driftUp   = exitP * -350;   // all images rise 350px upward together
+          const exitAlpha = 1 - exitP;
+
+          // ── Combined ────────────────────────────────────────────────── //
+          const translateX = tX_entry;
+          const translateY = tY_entry + driftUp;
+          const scale      = entryScale;
+          const opacity    = entryAlpha * exitAlpha;
 
           return (
-            <div
-              key={`line-${item.id}`}
-              aria-hidden="true"
+            <img
+              key={img.src}
+              src={img.src}
+              alt=""
               style={{
                 position: "absolute",
-                top: AREA / 2 - 0.5,
-                height: 1,
-                width: LINE_LENGTH,
-                // Left-going: right edge anchored at centre, line extends left
-                // Right-going: left edge anchored at centre, line extends right
-                ...(isLeft
-                  ? { right: AREA / 2 }
-                  : { left:  AREA / 2 }),
-                backgroundColor: "rgba(255,255,255,0.6)",
-                transform: `scaleX(${isActive ? 1 : 0})`,
-                transformOrigin: isLeft ? "right center" : "left center",
-                transition: "transform 550ms cubic-bezier(0.4, 0, 0.2, 1)",
+                // Centred-relative positioning — images sit exactly where Figma places them
+                left: `calc(50% + ${dx}px - ${img.figW / 2}px)`,
+                top:  `calc(50% + ${dy}px - ${img.figH / 2}px)`,
+                width: img.figW,
+                height: img.figH,
+                objectFit: "cover",
+                transform: `translateX(${translateX.toFixed(2)}px) translateY(${translateY.toFixed(2)}px) scale(${scale.toFixed(4)})`,
+                opacity,
+                willChange: "transform, opacity",
                 pointerEvents: "none",
               }}
             />
           );
         })}
 
-        {/* ── Squares — rendered AFTER lines so labels mask line centres ─── */}
-        {ITEMS.map((item) => {
-          const isActive  = item.id === activeId;
-          const hasActive = activeId !== null;
-          const offset    = (AREA - item.size) / 2;
-
-          return (
-            <div
-              key={item.id}
-              style={{
-                position: "absolute",
-                top: offset,
-                left: offset,
-                width: item.size,
-                height: item.size,
-                boxSizing: "border-box",
-                border: `1px solid ${
-                  isActive
-                    ? "rgba(255,255,255,0.55)"
-                    : hasActive
-                    ? "rgba(255,255,255,0.04)"
-                    : "rgba(255,255,255,0.1)"
-                }`,
-                backgroundColor: isActive ? "rgba(255,255,255,0.04)" : "transparent",
-                transition: "border-color 180ms ease, background-color 180ms ease",
-                pointerEvents: "none",
-              }}
-            >
-              {/* Label — solid BG masks the line near centre. pointerEvents:auto overrides parent "none" */}
-              <div
-                onMouseEnter={() => setActiveId(item.id)}
-                onMouseLeave={() => setActiveId(null)}
-                style={{
-                  position: "absolute",
-                  top: 0,
-                  left: "50%",
-                  transform: "translate(-50%, -50%)",
-                  backgroundColor: BG,
-                  padding: "0 8px",
-                  whiteSpace: "nowrap",
-                  pointerEvents: "auto",
-                  cursor: "default",
-                }}
-              >
-                <span
-                  style={{
-                    fontFamily: SANS,
-                    fontSize: 14,
-                    fontWeight: 500,
-                    letterSpacing: "-0.03em",
-                    color: isActive
-                      ? "rgba(255,255,255,1)"
-                      : hasActive
-                      ? "rgba(255,255,255,0.15)"
-                      : "rgba(255,255,255,0.6)",
-                    transition: "color 180ms ease",
-                  }}
-                >
-                  {item.label}
-                </span>
-              </div>
-            </div>
-          );
-        })}
+        {/* ── Headline ──────────────────────────────────────────────────── */}
+        <div
+          style={{
+            position: "absolute",
+            inset: 0,
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            zIndex: 10,
+            pointerEvents: "none",
+          }}
+        >
+          <h2
+            style={{
+              fontFamily: SANS,
+              fontSize: 56,
+              fontWeight: 600,
+              color: "#ffffff",
+              margin: 0,
+              letterSpacing: "-0.02em",
+              textAlign: "center",
+              opacity: headlineOpacity,
+              transform: `translateY(${headlineY.toFixed(2)}px)`,
+              willChange: "opacity, transform",
+            }}
+          >
+            Our Brand Architecture
+          </h2>
+        </div>
       </div>
-
-      {/* ── Left content panel ───────────────────────────────────────────── */}
-      <div
-        style={{
-          position: "absolute",
-          left: 64,
-          top: "50%",
-          width: 260,
-          transform: `translateY(-50%) translateX(${leftItem ? 0 : -16}px)`,
-          opacity: leftItem ? 1 : 0,
-          transition: "opacity 220ms ease, transform 220ms ease",
-          pointerEvents: "none",
-          zIndex: 10,
-        }}
-      >
-        {leftItem && <ContentBlock item={leftItem} key={leftItem.id} />}
-      </div>
-
-      {/* ── Right content panel ──────────────────────────────────────────── */}
-      <div
-        style={{
-          position: "absolute",
-          right: 64,
-          top: "50%",
-          width: 260,
-          transform: `translateY(-50%) translateX(${rightItem ? 0 : 16}px)`,
-          opacity: rightItem ? 1 : 0,
-          transition: "opacity 220ms ease, transform 220ms ease",
-          pointerEvents: "none",
-          zIndex: 10,
-        }}
-      >
-        {rightItem && <ContentBlock item={rightItem} key={rightItem.id} />}
-      </div>
-    </section>
-  );
-}
-
-// ── ContentBlock ──────────────────────────────────────────────────────────────
-function ContentBlock({ item }: { item: Item }) {
-  return (
-    <div>
-      {/* Label in red */}
-      <div
-        style={{
-          fontFamily: MONO,
-          fontSize: 11,
-          letterSpacing: "0.12em",
-          color: RED,
-          textShadow: RED_GLOW,
-          marginBottom: 16,
-        }}
-      >
-        {item.label}
-      </div>
-      {/* Headline */}
-      <HeadlineText
-        item={item}
-        fontSize={item.id === "tagline" ? 28 : 20}
-        lineHeight={item.id === "tagline" ? "34px" : "30px"}
-      />
     </div>
   );
-}
-
-// ── HeadlineText ──────────────────────────────────────────────────────────────
-function HeadlineText({
-  item,
-  fontSize,
-  lineHeight,
-}: {
-  item: Item;
-  fontSize: number;
-  lineHeight: string;
-}) {
-  const base: React.CSSProperties = {
-    fontFamily: SANS,
-    fontSize,
-    lineHeight,
-    fontWeight: 400,
-    color: "#e8e8e8",
-    margin: 0,
-  };
-
-  // Tagline: semibold, "together." in red
-  if ("taglineAccent" in item && item.taglineAccent) {
-    const accent = item.taglineAccent as string;
-    const [before, after = ""] = item.headline.split(accent);
-    return (
-      <p style={{ ...base, fontWeight: 600, letterSpacing: "-0.01em" }}>
-        {before}
-        <span style={{ color: RED, textShadow: RED_GLOW }}>{accent}</span>
-        {after}
-      </p>
-    );
-  }
-
-  return <p style={base}>{item.headline}</p>;
 }

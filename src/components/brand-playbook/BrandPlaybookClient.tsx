@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { useIsMobile } from "../../hooks/useIsMobile";
 import BPHero from "./BPHero";
 import BPWhatWeStandFor from "./BPWhatWeStandFor";
 import BPTypefaceHeader from "./BPTypefaceHeader";
@@ -28,6 +29,7 @@ import BPClosing from "./BPClosing";
  * Used with client:load in brand.astro.
  */
 export default function BrandPlaybookClient() {
+  const isMobile = useIsMobile();
   /* Default 500 (Medium) matches the Figma character set specimen weight */
   const [sansFontWeight, setSansFontWeight] = useState(500);
   const [monoFontWeight, setMonoFontWeight] = useState(400);
@@ -52,8 +54,8 @@ export default function BrandPlaybookClient() {
         alt="SIT students collaborating with industry — applied learning in action"
         style={{
           display:        "block",
-          width:          "1512px",
-          height:         "868px",
+          width:          "100%",
+          height:         isMobile ? "280px" : "868px",
           objectFit:      "cover",
           objectPosition: "center",
         }}
@@ -119,7 +121,7 @@ export default function BrandPlaybookClient() {
         style={{
           display:        "block",
           width:          "100%",
-          height:         "868px",
+          height:         isMobile ? "280px" : "868px",
           objectFit:      "cover",
           objectPosition: "center",
         }}
@@ -135,7 +137,7 @@ export default function BrandPlaybookClient() {
         style={{
           display:        "block",
           width:          "100%",
-          height:         "868px",
+          height:         isMobile ? "280px" : "868px",
           objectFit:      "cover",
           objectPosition: "center",
         }}

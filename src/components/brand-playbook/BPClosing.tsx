@@ -1,24 +1,45 @@
 import React from "react";
 import { useIsMobile } from "../../hooks/useIsMobile";
 
-const fontBase: React.CSSProperties = {
-  fontFamily: "var(--font-sans), 'IBM Plex Sans', sans-serif",
-};
+const SANS = "var(--font-sans), 'IBM Plex Sans', sans-serif";
 
 export default function BPClosing() {
   const isMobile = useIsMobile();
 
-  const fontSize   = isMobile ? 52 : 140;
-  const lineHeight = isMobile ? "73px" : "140px";
-  const paddingH   = isMobile ? 16 : 64;
-  const minHeight  = isMobile ? 500 : 817;
-  const logoW      = isMobile ? 126 : 251;
-  const logoH      = isMobile ? 58 : 116;
+  /* ── Mobile: column layout — headline full-width, logo bottom-right ── */
+  if (isMobile) {
+    return (
+      <section
+        style={{
+          backgroundColor: "#ffffff",
+          minHeight:       400,
+          display:         "flex",
+          flexDirection:   "column",
+          justifyContent:  "flex-end",
+          gap:             "32px",
+          padding:         "64px 24px 80px",
+          boxSizing:       "border-box",
+          width:           "100%",
+        }}
+      >
+        <div>
+          <span style={{ fontFamily: SANS, fontSize: 44, lineHeight: "52px", fontWeight: 700, letterSpacing: "-0.03em", display: "block", color: "#1a1a1a" }}>The University</span>
+          <span style={{ fontFamily: SANS, fontSize: 44, lineHeight: "52px", fontWeight: 700, letterSpacing: "-0.03em", display: "block", color: "#1a1a1a" }}>for <span style={{ color: "#DA291C" }}>Industry</span></span>
+        </div>
+        <img
+          src="/images/brand-playbook/sit-logo.png"
+          alt="Singapore Institute of Technology"
+          style={{ width: 100, height: 46, objectFit: "contain", alignSelf: "flex-end" }}
+        />
+      </section>
+    );
+  }
 
+  /* ── Desktop: headline bottom-left, logo bottom-right ── */
   const lineStyle: React.CSSProperties = {
-    ...fontBase,
-    fontSize,
-    lineHeight,
+    fontFamily:    SANS,
+    fontSize:      140,
+    lineHeight:    "140px",
     fontWeight:    700,
     letterSpacing: "-0.03em",
     margin:        0,
@@ -29,31 +50,23 @@ export default function BPClosing() {
     <section
       style={{
         backgroundColor: "#ffffff",
-        minHeight,
-        display:        "flex",
-        alignItems:     "flex-end",
-        justifyContent: "space-between",
-        padding:        `0 ${paddingH}px 80px`,
-        boxSizing:      "border-box",
-        width:          "100%",
+        minHeight:       817,
+        display:         "flex",
+        alignItems:      "flex-end",
+        justifyContent:  "space-between",
+        padding:         "0 64px 80px",
+        boxSizing:       "border-box",
+        width:           "100%",
       }}
     >
-      {/* Headline — bottom-left */}
       <div>
         <span style={{ ...lineStyle, color: "#1a1a1a" }}>The University</span>
         <span style={{ ...lineStyle, color: "#1a1a1a" }}>for <span style={{ color: "#DA291C" }}>Industry</span></span>
       </div>
-
-      {/* SIT logo — bottom-right, aligned to same baseline */}
       <img
         src="/images/brand-playbook/sit-logo.png"
         alt="Singapore Institute of Technology"
-        style={{
-          width:      logoW,
-          height:     logoH,
-          objectFit:  "contain",
-          flexShrink: 0,
-        }}
+        style={{ width: 251, height: 116, objectFit: "contain", flexShrink: 0 }}
       />
     </section>
   );
