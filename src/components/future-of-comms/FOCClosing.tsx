@@ -43,8 +43,8 @@ export default function FOCClosing() {
     >
       {/* Headline — bottom-left */}
       <div>
-        <span style={lineStyle}>This is the</span>
-        <span style={lineStyle}>future of</span>
+        <span style={lineStyle}>This Is The</span>
+        <span style={lineStyle}>Future Of</span>
         <span style={lineStyle}>Communication</span>
       </div>
 
