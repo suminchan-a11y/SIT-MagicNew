@@ -3717,8 +3717,14 @@ We are building a future we can call our <span class="manifesto-hover-word" styl
     btn.className = `minimize-btn ${config.btnClass} visible`;
 
     if (section === 'brand') {
-      // Clear any leftover HTML from a previous section (e.g. FoC hero)
-      content.innerHTML = '';
+      content.classList.add('brand-body');
+      content.innerHTML = `
+        <div class="section-hero" style="position:relative;overflow:hidden;background:#E4002B;">
+          <canvas id="canvas-zoomed" style="position:absolute;inset:0;width:100%;height:100%;z-index:0;"></canvas>
+          <h1 style="position:relative;z-index:1;color:#000;">Brand<br>Playbook.</h1>
+          <p class="hero-sub" style="position:absolute;bottom:36px;left:50%;transform:translateX(-50%);margin:0;color:rgba(0,0,0,0.5);">Singapore Institute of Technology · Our Brand</p>
+        </div>
+      `;
       // Move the pre-mounted BrandPlaybookClient into the zoomed content area
       const brandMount = document.getElementById('brand-react-mount');
       brandMount.style.display = 'block';
