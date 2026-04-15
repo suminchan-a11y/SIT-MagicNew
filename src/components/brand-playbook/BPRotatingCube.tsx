@@ -181,7 +181,7 @@ export default function BPRotatingCube() {
   /* ── Mobile — vertical card stack with title header ── */
   if (isMobile) {
     return (
-      <section style={{ backgroundColor: "#000000", padding: "64px 16px", boxSizing: "border-box" }}>
+      <section style={{ backgroundColor: "#000000", padding: "64px 24px", boxSizing: "border-box" }}>
         <p
           style={{
             fontFamily:    "'IBM Plex Sans', sans-serif",

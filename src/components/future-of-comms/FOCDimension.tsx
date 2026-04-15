@@ -1,44 +1,23 @@
-// FOCDimension — "Dimension" intro bar
-// Figma node: 224:218 (within 188:1593, Brand canvas)
+// FOCDimension — "Five Dimensions of SIT Communication" header bar
+// Figma node: 308:1147
 //
-// LEARNERS active = black bg, white text, white outline toggle.
-// INDUSTRY active = white bg, black text, black outline toggle.
+// Two-column horizontal layout — heading left (683px), body right.
+// Black background, white text. Padding 128px top, 64px sides, 0 bottom.
 
-import { useState } from "react";
 import { useIsMobile } from "../../hooks/useIsMobile";
 
 const font: React.CSSProperties = {
   fontFamily: "'IBM Plex Sans', system-ui, sans-serif",
 };
 
-export type ActiveTab = "LEARNERS" | "INDUSTRY";
-
-interface Props {
-  activeTab?: ActiveTab;
-  onTabChange?: (tab: ActiveTab) => void;
-}
-
-export default function FOCDimension({ activeTab, onTabChange }: Props = {}) {
-  const [localTab, setLocalTab] = useState<ActiveTab>("LEARNERS");
+export default function FOCDimension() {
   const isMobile = useIsMobile();
-
-  const active = activeTab ?? localTab;
-  const isIndustry = active === "INDUSTRY";
-  const bg        = isIndustry ? "#ffffff" : "#000000";
-  const textColor = isIndustry ? "#000000" : "#ffffff";
-
-  function handleTab(tab: ActiveTab) {
-    setLocalTab(tab);
-    onTabChange?.(tab);
-  }
-
-  const tabs: ActiveTab[] = ["LEARNERS", "INDUSTRY"];
 
   if (isMobile) {
     return (
       <section
         style={{
-          backgroundColor: bg,
+          backgroundColor: "#000000",
           padding: "48px 20px 32px",
           boxSizing: "border-box",
           width: "100%",
@@ -47,142 +26,76 @@ export default function FOCDimension({ activeTab, onTabChange }: Props = {}) {
         <h2
           style={{
             ...font,
-            fontSize: 52,
+            fontSize: 32,
             fontWeight: 500,
-            lineHeight: "52px",
-            color: textColor,
+            lineHeight: "40px",
+            color: "#ffffff",
             margin: "0 0 16px",
           }}
         >
-          Dimension
+          Five Dimensions of SIT Communication
         </h2>
         <p
           style={{
             ...font,
             fontSize: 16,
             fontWeight: 400,
-            lineHeight: "22px",
-            color: textColor,
-            margin: "0 0 32px",
+            lineHeight: "24px",
+            color: "#ffffff",
+            margin: 0,
           }}
         >
-          To turn these capabilities into action, we mapped everything that needs
-          to happen across five dimensions of SIT's ecosystem.
+          From individual experience to institutional governance — each dimension
+          shapes how SIT communicates, and how effectively that communication lands.
         </p>
-
-        <Toggle tabs={tabs} active={active} onTab={handleTab} textColor={textColor} />
       </section>
     );
   }
 
-  // Desktop
+  // Desktop — matches Figma 308:1147
   return (
     <section
       style={{
-        backgroundColor: bg,
-        padding: "80px 64px 0",
+        backgroundColor: "#000000",
+        padding: "128px 64px 0",
         boxSizing: "border-box",
         width: "100%",
         display: "flex",
         flexDirection: "row",
-        justifyContent: "space-between",
-        alignItems: "flex-end",
+        alignItems: "flex-start",
+        gap: 10,
       }}
     >
-      {/* Left: heading + body — max 503px */}
-      <div
+      {/* Left: heading — 683px fixed */}
+      <h2
         style={{
-          display: "flex",
-          flexDirection: "column",
-          gap: 16,
-          maxWidth: 503,
+          ...font,
+          fontSize: 40,
+          fontWeight: 500,
+          lineHeight: "48px",
+          color: "#ffffff",
+          margin: 0,
+          width: 683,
+          flexShrink: 0,
         }}
       >
-        <h2
-          style={{
-            ...font,
-            fontSize: 80,
-            fontWeight: 500,
-            lineHeight: "80px",
-            color: textColor,
-            margin: 0,
-            letterSpacing: 0,
-          }}
-        >
-          Dimension
-        </h2>
-        <p
-          style={{
-            ...font,
-            fontSize: 24,
-            fontWeight: 400,
-            lineHeight: "28px",
-            color: textColor,
-            margin: 0,
-          }}
-        >
-          To turn these capabilities into action, we mapped everything that
-          needs to happen across five dimensions of SIT's ecosystem.
-        </p>
-      </div>
+        Five Dimensions of SIT Communication
+      </h2>
 
-      {/* Bottom-right: toggle */}
-      <Toggle tabs={tabs} active={active} onTab={handleTab} textColor={textColor} />
+      {/* Right: body text */}
+      <p
+        style={{
+          ...font,
+          fontSize: 24,
+          fontWeight: 400,
+          color: "#ffffff",
+          margin: 0,
+          flex: 1,
+        }}
+      >
+        From individual experience to institutional governance — each dimension
+        shapes how SIT communicates, and how effectively that communication lands.
+      </p>
     </section>
-  );
-}
-
-// ── Toggle ───────────────────────────────────────────────────────────────────
-function Toggle({
-  tabs,
-  active,
-  onTab,
-  textColor,
-}: {
-  tabs: ActiveTab[];
-  active: ActiveTab;
-  onTab: (t: ActiveTab) => void;
-  textColor: string;
-}) {
-  return (
-    <div
-      style={{
-        display: "flex",
-        flexDirection: "row",
-        alignItems: "center",
-        gap: 16,
-        padding: 8,
-        borderRadius: 4,
-      }}
-    >
-      {tabs.map((tab) => {
-        const isActive = tab === active;
-        return (
-          <button
-            key={tab}
-            onClick={() => onTab(tab)}
-            style={{
-              fontFamily: "'IBM Plex Sans', system-ui, sans-serif",
-              fontSize: 16,
-              fontWeight: 500,
-              lineHeight: "24px",
-              letterSpacing: "0.03em",
-              cursor: "pointer",
-              border: "none",
-              borderRadius: 4,
-              padding: isActive ? "8px 16px" : "8px 0",
-              transition: "background 0.2s, color 0.2s, outline 0.2s",
-              backgroundColor: "transparent",
-              color: textColor,
-              ...(isActive
-                ? { outline: `1px solid ${textColor}` }
-                : { opacity: 0.6 }),
-            }}
-          >
-            {tab}
-          </button>
-        );
-      })}
-    </div>
   );
 }

@@ -7,10 +7,61 @@ Vault context: /Users/ethan/Vault/01 Projects/Work/SIT/Magic.md
 - Spec: `docs/superpowers/specs/2026-04-06-sit-magic-design.md`
 - Plan: `docs/superpowers/plans/2026-04-06-sit-magic.md`
 
+## MCP Server
+
+The MCP server lives at `mcp-server.ts` (project root). Run with `npm run mcp` or `npx tsx mcp-server.ts`.
+
+**6 tools** — all read-only, zero compute:
+- `list_skills` / `get_skill` — markdown instruction sets from `docs/tools/`
+- `list_knowledge` / `get_knowledge` — strategy docs from `docs/` (u4i, foc, brand, brand-voice, brand-terminology)
+- `list_personas` / `get_persona` — persona blueprints from `src/data/personas/`
+
+**Claude Code config snippet** (for agencies connecting to this MCP):
+```json
+{
+  "mcpServers": {
+    "sit-magic": {
+      "command": "npx",
+      "args": ["tsx", "/absolute/path/to/sit-magic/mcp-server.ts"]
+    }
+  }
+}
+```
+
 ## Astro 6 Gotchas
 - `output: 'hybrid'` is DEPRECATED — use `output: 'server'` with per-page `export const prerender = true`
 - `@astrojs/tailwind` is DEPRECATED — use `@tailwindcss/vite` plugin in `astro.config.mjs`
 - Tailwind v4 uses `@theme` directive in CSS for design tokens, NOT `tailwind.config.mjs`
+
+## Env Vars in API Routes
+
+`locals.runtime.env` was removed in Astro v6. `import { env } from 'cloudflare:workers'` requires platformProxy/miniflare and crashes in `astro dev`. The working pattern:
+
+```ts
+function getVar(key: string): string {
+  return (typeof process !== 'undefined' && process.env[key]) || (import.meta.env[key] as string) || '';
+}
+```
+
+- Dev: reads from `.env` via `import.meta.env`
+- Production: reads from Cloudflare Pages env vars via `process.env` (requires `nodejs_compat` in wrangler.jsonc)
+- Do NOT use `platformProxy: { enabled: true }` — it crashes the miniflare worker runner on missing vite cache files
+
+## Middleware + Cloudflare Gotchas
+
+- In `astro dev`, the Cloudflare adapter registers a `runtime` object in `context.locals` but accessing `.env` on it **throws** — optional chaining (`?.`) is not enough. Always wrap in try/catch and fall back to `import.meta.env`.
+- When no password env var is set (dev mode), bypass any auth gate entirely — don't render a password form with no valid password.
+
+```ts
+let password = '';
+try {
+  const env = (context.locals as any).runtime?.env ?? import.meta.env;
+  password = env.MY_SECRET ?? '';
+} catch {
+  password = import.meta.env.MY_SECRET ?? '';
+}
+if (!password) return next(); // open access in dev
+```
 
 ## Cloudflare Pages Gotchas
 - Symlinks in git break on Cloudflare build — use file copies instead (e.g. `public/docs/` is a copy of `docs/`, not a symlink)
@@ -96,3 +147,6 @@ const sectionOffsetTop = section.getBoundingClientRect().top
                         + content.scrollTop;
 ```
 Then use `content.scrollTop - sectionOffsetTop` as the scroll progress base.
+
+### Moving hydrated React roots in the DOM
+Moving a React root container to a new DOM parent via `appendChild` does **not** break hydration. React's fiber tree is tied to the container element, not its position in the document — you can freely reparent it. Used by the FoC and Brand zoom pattern: components pre-mount as `client:load` islands in a hidden `<div>`, then get moved into `#zoomedContent` on card click and back to `document.body` on close.

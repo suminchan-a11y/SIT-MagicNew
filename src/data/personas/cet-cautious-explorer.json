@@ -1,0 +1,52 @@
+{
+  "id": "cet-cautious-explorer",
+  "cohort": "CET",
+  "initials": "CE",
+  "colorKey": "green",
+  "identity": {
+    "name": "The Cautious Explorer",
+    "kicker": "Open to returning to study but needs the website itself to do the convincing — because they wouldn't know where else to look.",
+    "description": "They are working professionals — often in service industries, with degrees from non-local universities — who have heard of SIT without knowing it well, and whose default assumption is that it is primarily for undergraduates or full-time students. They arrive with low prior knowledge and moderate motivation, needing the website to orient them, explain what is on offer, and make an accessible case before they will spend time investigating further. They are not resistant to upskilling — but they need to feel invited before they engage.",
+    "demographics": "Early–mid 30s · service sector professional, often non-Singaporean or with an international education background · not yet sure if SIT is even the right kind of institution"
+  },
+  "influences": [
+    "Occasional exposure to SIT through graduate resumes encountered at work (creates vague brand recognition without any clear picture of what SIT actually offers working adults)",
+    "General awareness of SMU, NTU, and NUS as reference institutions (SIT is perceived as less prestigious but potentially more flexible — a low-confidence assumption, not a researched one)",
+    "Word-of-mouth from peers who have completed short courses or professional certifications elsewhere (sets a baseline for what re-entry to study looks like)"
+  ],
+  "livedExperience": "I keep meaning to look into this properly but I never quite get around to it. When I finally land on the SIT site, I don't really know where to go — I'm not even sure if they do the kind of short course I'm thinking of. I end up clicking around hoping something will click into place. The moment I see something that feels like it's talking to me — a working adult, not a fresh grad — I lean in. But most of the time the page just doesn't seem to know I exist.",
+  "behaviours": [
+    "Does slow, cautious navigation — clicks one category at a time, reads the label and visual before deciding whether to go deeper",
+    "Does early disqualification — dismisses sections that appear research-heavy or visually associated with STEM as 'not for me' based on imagery alone",
+    "Does positive response to testimonials and success stories, especially mid-career switchers — these are the only content that makes them feel the site is relevant to them",
+    "Does low-commitment browsing — skims without intent to apply, looking for a reason to stay engaged rather than a reason to act"
+  ],
+  "barriers": [
+    "Homepage design that foregrounds undergraduate or student-facing content makes them feel they've arrived at the wrong place — they disengage before finding the CET pathway",
+    "Terminology unfamiliar to non-Singaporean or non-institutional audiences ('SkillsFuture', 'micro-credentials', 'CBE') creates confusion rather than orientation and signals the site wasn't built for them",
+    "Lack of a clear 'start here if you're a working adult' signal means navigation is guesswork — they expend patience they don't have on finding the right section",
+    "Generic campus imagery does not build the emotional connection that might sustain their interest through the confusion — they need to see people who look like them"
+  ],
+  "motivations": [
+    "Staying relevant and employable across a long career, without necessarily committing to a full degree",
+    "Gaining credentials that are recognised by current or prospective employers — not just internally meaningful",
+    "The latent aspiration to 'do something about upskilling' that periodically resurfaces but rarely tips into action on its own"
+  ],
+  "goals": [
+    "Confirm quickly that SIT has something relevant for working adults — not just undergraduates — before investing more time",
+    "Understand what a short course or certificate from SIT would look like in practice: format, time commitment, cost",
+    "Walk away with enough to mention to a colleague or research further — a single clear, memorable takeaway"
+  ],
+  "habits": [
+    "Does not start research on the university website — relies on Google, incidental discovery, or peer referral before visiting directly",
+    "Browses with low intent and high sensitivity to irrelevance — concludes 'this isn't for me' quickly if first impressions don't fit",
+    "Engages more readily with visual content (photos, testimonials, infographics) than dense prose"
+  ],
+  "spiral": [
+    { "step": 1, "text": "A vague but recurring sense that they should upskill — prompted by a performance review, a job ad they didn't quite qualify for, or a colleague's certification — finally tips into a first visit to the SIT website." },
+    { "step": 2, "text": "They arrive without a specific course in mind, relying on the homepage to orient them. They scan section labels and look for signals that the site is relevant to working adults. They don't find them quickly." },
+    { "step": 3, "text": "They eventually reach Lifelong Learning but find the category taxonomy confusing. They click through a few options without a clear map, occasionally finding something interesting before losing the thread." },
+    { "step": 4, "text": "They leave with a mildly positive impression but no concrete next step. The session doesn't convert because the site never made a clear, confident case for why SIT is the right place for someone at their career stage." },
+    { "step": 5, "text": "Break: A dedicated working adult entry point on the homepage — or a single prominent success story featuring someone their age in their industry — gives them the 'this is for me' signal that sustains the session long enough to find something actionable." }
+  ]
+}

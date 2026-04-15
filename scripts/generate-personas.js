@@ -27,16 +27,31 @@ const client = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY });
 const COLOR_KEYS = ['red', 'blue', 'green', 'slate'];
 
 async function extractText(filePath) {
-  const buffer = await readFile(filePath);
-  const { value } = await mammoth.extractRawText({ buffer });
-  return value.trim();
+  const ext = extname(filePath).toLowerCase();
+  if (ext === '.docx') {
+    const buffer = await readFile(filePath);
+    const { value } = await mammoth.extractRawText({ buffer });
+    return value.trim();
+  }
+  // .md and .txt — read as plain text
+  return (await readFile(filePath, 'utf8')).trim();
 }
 
+const COHORT_MAP = {
+  farah: 'CET', 'wei xian': 'CET', izzati: 'CET', tobias: 'CET', debra: 'CET', claudia: 'CET',
+  glenton: 'PET', lydia: 'PET', tristen: 'PET', kelvin: 'PET', fizah: 'PET',
+};
+
 function detectCohort(filename) {
-  const lower = filename.toLowerCase();
+  const lower = filename.toLowerCase().replace(/\.[^.]+$/, ''); // strip extension
+  // Check explicit map first (match by first word / full name)
+  for (const [name, cohort] of Object.entries(COHORT_MAP)) {
+    if (lower.startsWith(name) || lower.includes(name)) return cohort;
+  }
+  // Fallback to inline label
   if (lower.includes('cet')) return 'CET';
   if (lower.includes('pet')) return 'PET';
-  return 'CET'; // default
+  return 'CET';
 }
 
 function makeInitials(name) {
@@ -105,9 +120,9 @@ async function run() {
 
   await mkdir(outputDir, { recursive: true });
 
-  const files = (await readdir(inputDir)).filter(f => extname(f).toLowerCase() === '.docx');
+  const files = (await readdir(inputDir)).filter(f => ['.docx', '.md', '.txt'].includes(extname(f).toLowerCase()));
   if (files.length === 0) {
-    console.error(`No .docx files found in ${inputDir}`);
+    console.error(`No .docx/.md/.txt files found in ${inputDir}`);
     process.exit(1);
   }
 

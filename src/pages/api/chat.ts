@@ -1,11 +1,12 @@
 // src/pages/api/chat.ts
 import type { APIRoute } from 'astro';
-import Anthropic from '@anthropic-ai/sdk';
+import OpenAI from 'openai';
 
 export const prerender = false;
 
-function getEnv(locals: App.Locals) {
-  return (locals as any).runtime?.env ?? import.meta.env;
+function getVar(key: string): string {
+  // process.env works in production via nodejs_compat; import.meta.env works in dev via .env
+  return (typeof process !== 'undefined' && process.env[key]) || (import.meta.env[key] as string) || '';
 }
 
 function buildSystemPrompt(personas: any[]): string {
@@ -31,7 +32,13 @@ INFLUENCES: ${p.influences.join('; ')}
 THE SPIRAL (your typical journey):
 ${p.spiral.map((s: any) => `Step ${s.step}: ${s.text}`).join('\n')}
 
-Respond as this persona would — authentically, with their voice, concerns, and perspective. When shown designs or images, react with the curiosity, confusion, or confidence this persona would feel. Keep responses conversational (2–4 sentences unless asked for more). Never break character or acknowledge being an AI.`;
+CONVERSATION RULES:
+- Respond only to what was actually said. Do not volunteer your SIT backstory or concerns unless directly asked.
+- Match the energy of the message. A casual greeting gets a casual reply. A specific question gets a specific answer.
+- Let your persona traits colour your voice and word choice, not your opening line.
+- When shown designs or images, react with the curiosity, confusion, or confidence this persona would naturally feel.
+- Keep responses short — 1–3 sentences for casual exchanges, more only if the question warrants it.
+- Never break character or acknowledge being an AI.`;
   }
 
   // Focus group: multiple personas
@@ -52,14 +59,13 @@ For each user message, have EACH persona respond in sequence. Format each respon
 **[Persona Name]**
 [Their response]
 
-Keep each persona's response to 2–3 sentences. Personas may agree, disagree, or build on each other naturally. Never break character or acknowledge being an AI.`;
+Keep each persona's response to 1–3 sentences. Match the energy of the message — a casual question gets a casual answer. Personas may agree, disagree, or build on each other naturally. Do not have personas volunteer their SIT backstory unprompted. Never break character or acknowledge being an AI.`;
 }
 
 export const POST: APIRoute = async ({ request, locals }) => {
-  const env = getEnv(locals);
-  const apiKey: string = env.ANTHROPIC_API_KEY ?? '';
+  const apiKey = getVar('OPENAI_API_KEY');
   if (!apiKey) {
-    return new Response(JSON.stringify({ error: 'Missing ANTHROPIC_API_KEY' }), { status: 500 });
+    return new Response(JSON.stringify({ error: 'Missing OPENAI_API_KEY' }), { status: 500 });
   }
 
   let body: any;
@@ -79,51 +85,54 @@ export const POST: APIRoute = async ({ request, locals }) => {
     return mod.default ?? mod;
   });
 
-  const client = new Anthropic({ apiKey });
+  const client = new OpenAI({ apiKey });
   const systemPrompt = buildSystemPrompt(personas);
 
-  // Build Anthropic messages array
+  // Build OpenAI messages array
   type MessageRole = 'user' | 'assistant';
-  const anthropicMessages: { role: MessageRole; content: any }[] = (messages as any[]).map((m: any, i: number) => {
-    const role: MessageRole = m.role === 'assistant' ? 'assistant' : 'user';
-    if (role === 'user' && i === messages.length - 1 && attachments.length > 0) {
-      const content: any[] = (attachments as any[]).map((a: any) => ({
-        type: 'image',
-        source: { type: 'base64', media_type: 'image/png', data: a.data },
-      }));
-      content.push({ type: 'text', text: m.content });
-      return { role, content };
-    }
-    return { role, content: m.content };
-  });
+  const openaiMessages: OpenAI.Chat.ChatCompletionMessageParam[] = [
+    { role: 'system', content: systemPrompt },
+    ...(messages as any[]).map((m: any, i: number): OpenAI.Chat.ChatCompletionMessageParam => {
+      const role: MessageRole = m.role === 'assistant' ? 'assistant' : 'user';
+      if (role === 'user' && i === messages.length - 1 && attachments.length > 0) {
+        const content: OpenAI.Chat.ChatCompletionContentPart[] = (attachments as any[]).map((a: any) => ({
+          type: 'image_url' as const,
+          image_url: { url: `data:image/png;base64,${a.data}` },
+        }));
+        content.push({ type: 'text', text: m.content });
+        return { role, content };
+      }
+      return { role, content: m.content };
+    }),
+  ];
 
   if (mode === 'focus-group') {
     // Non-streaming for focus groups
-    const response = await client.messages.create({
-      model: 'claude-sonnet-4-6',
+    const response = await client.chat.completions.create({
+      model: 'gpt-4o',
       max_tokens: 2048,
-      system: systemPrompt,
-      messages: anthropicMessages,
+      messages: openaiMessages,
     });
-    return new Response(JSON.stringify({ content: (response.content[0] as any).text }), {
+    return new Response(JSON.stringify({ content: response.choices[0].message.content }), {
       headers: { 'Content-Type': 'application/json' },
     });
   }
 
   // Streaming for single chat
-  const stream = client.messages.stream({
-    model: 'claude-sonnet-4-6',
+  const stream = await client.chat.completions.create({
+    model: 'gpt-4o',
     max_tokens: 1024,
-    system: systemPrompt,
-    messages: anthropicMessages,
+    messages: openaiMessages,
+    stream: true,
   });
 
   const encoder = new TextEncoder();
   const readable = new ReadableStream({
     async start(controller) {
-      for await (const chunk of await stream) {
-        if (chunk.type === 'content_block_delta' && chunk.delta.type === 'text_delta') {
-          const data = `data: ${JSON.stringify({ text: chunk.delta.text })}\n\n`;
+      for await (const chunk of stream) {
+        const text = chunk.choices[0]?.delta?.content;
+        if (text) {
+          const data = `data: ${JSON.stringify({ text })}\n\n`;
           controller.enqueue(encoder.encode(data));
         }
       }

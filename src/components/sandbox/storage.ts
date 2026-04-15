@@ -18,7 +18,21 @@ export function saveConversations(convs: Conversation[]): void {
   const pruned = [...convs]
     .sort((a, b) => b.updatedAt - a.updatedAt)
     .slice(0, MAX);
-  localStorage.setItem(KEY, JSON.stringify(pruned));
+  try {
+    localStorage.setItem(KEY, JSON.stringify(pruned));
+  } catch {
+    // localStorage full — drop oldest conversations until it fits
+    let trimmed = pruned;
+    while (trimmed.length > 0) {
+      trimmed = trimmed.slice(0, trimmed.length - 1);
+      try {
+        localStorage.setItem(KEY, JSON.stringify(trimmed));
+        return;
+      } catch {
+        continue;
+      }
+    }
+  }
 }
 
 export function upsertConversation(conv: Conversation): Conversation[] {
@@ -30,7 +44,9 @@ export function upsertConversation(conv: Conversation): Conversation[] {
     all.unshift(conv);
   }
   saveConversations(all);
-  return loadConversations();
+  // Return the in-memory array, not a re-read from localStorage,
+  // so the caller always gets the full up-to-date list even if storage trimmed it.
+  return all.slice(0, 50);
 }
 
 export function deleteConversation(id: string): Conversation[] {

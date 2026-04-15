@@ -4,13 +4,9 @@ export const onRequest = defineMiddleware(async (context, next) => {
   const { pathname } = context.url;
 
   if (pathname === '/tools/sandbox' || pathname.startsWith('/tools/sandbox/')) {
-    let password = '';
-    try {
-      const env = (context.locals as any).runtime?.env ?? import.meta.env;
-      password = env.SANDBOX_PASSWORD ?? '';
-    } catch {
-      password = import.meta.env.SANDBOX_PASSWORD ?? '';
-    }
+    const password: string = (typeof process !== 'undefined' && process.env.SANDBOX_PASSWORD)
+      || (import.meta.env.SANDBOX_PASSWORD as string)
+      || '';
 
     // No password configured — open access (dev mode or unconfigured)
     if (!password) return next();

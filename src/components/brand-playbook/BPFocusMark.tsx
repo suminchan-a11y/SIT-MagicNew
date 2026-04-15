@@ -29,32 +29,35 @@ export default function BPFocusMark() {
   const isMobile   = useIsMobile();
   const sectionRef = useRef<HTMLElement>(null);
 
+  // "center end" = progress 0 when the section's centre hits the viewport bottom
+  // (section is already half visible). This ensures the entrance animation plays
+  // while the band is actually in the viewport, not while it's below the fold.
   const { scrollYProgress } = useScroll({
     target:  sectionRef,
-    offset:  ["start end", "end start"],
+    offset:  ["center end", "end start"],
   });
 
   /* ── Band (rectangle) ── */
   const bandY = useTransform(
     scrollYProgress,
-    [0.05, 0.20, 0.72, 0.86],
-    [150,  0,    0,   -120],
+    [0,    0.30, 0.70, 0.90],
+    [120,  0,    0,   -120],
   );
   const bandOpacity = useTransform(
     scrollYProgress,
-    [0.05, 0.20, 0.72, 0.86],
+    [0,    0.30, 0.70, 0.90],
     [0,    1,    1,    0],
   );
 
   /* ── Text — entrance and exit both slightly later than the band ── */
   const textY = useTransform(
     scrollYProgress,
-    [0.13, 0.27, 0.79, 0.92],
+    [0.08, 0.35, 0.75, 0.92],
     [24,   0,    0,   -24],
   );
   const textOpacity = useTransform(
     scrollYProgress,
-    [0.13, 0.27, 0.79, 0.92],
+    [0.08, 0.35, 0.75, 0.92],
     [0,    1,    1,    0],
   );
 

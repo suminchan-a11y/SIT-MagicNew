@@ -1,0 +1,42 @@
+---
+export const prerender = true;
+import '../styles/global.css';
+import '../styles/tokens.css';
+import FOCPillars from '../components/future-of-comms/FOCPillars';
+import FOCPhoto from '../components/future-of-comms/FOCPhoto';
+import FOCDimensionSection from '../components/future-of-comms/FOCDimensionSection';
+import FOCClosing from '../components/future-of-comms/FOCClosing';
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Future of Communications — SIT Magic</title>
+    <link rel="icon" href="/favicon.ico" />
+    <style>
+      html, body { margin: 0; padding: 0; overflow: hidden; }
+    </style>
+  </head>
+  <body style="margin: 0; padding: 0; background: #ffffff;">
+    <FOCPillars client:load />
+    <FOCPhoto client:load />
+    <FOCDimensionSection client:load />
+    <FOCClosing client:load />
+
+    <script>
+      // Tell parent the real content height so it can size the iframe correctly
+      function postHeight() {
+        const h = document.body.scrollHeight;
+        window.parent.postMessage({ type: 'foc-embed-height', height: h }, '*');
+      }
+      window.addEventListener('load', () => {
+        postHeight();
+        // Re-post after a short delay to catch deferred renders
+        setTimeout(postHeight, 800);
+      });
+      new ResizeObserver(postHeight).observe(document.body);
+    </script>
+  </body>
+</html>

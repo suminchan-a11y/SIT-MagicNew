@@ -1,12 +1,21 @@
-<!DOCTYPE html>
-<!-- saved from url=(0140)file:///Users/poon/Library/Containers/net.whatsapp.WhatsApp/Data/tmp/documents/DB0DEA77-E6B1-4B90-A7E6-3D687A00A295/sit-magic-prototype.html -->
-<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SIT Magic — Index Prototype</title>
-<style>
-  @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap');
-  @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap');
+---
+export const prerender = true;
+import FOCPillars from '../components/future-of-comms/FOCPillars';
+import FOCPhoto from '../components/future-of-comms/FOCPhoto';
+import FOCDimensionSection from '../components/future-of-comms/FOCDimensionSection';
+import FOCClosing from '../components/future-of-comms/FOCClosing';
+import BrandPlaybookClient from '../components/brand-playbook/BrandPlaybookClient';
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SIT Magic — Index Prototype</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+  <style is:global>
 
   * { margin: 0; padding: 0; box-sizing: border-box; }
 
@@ -1279,8 +1288,9 @@
   }
   .agent-text-body strong { color: rgba(255,255,255,0.92); font-weight: 600; }
   .agent-text-body em { color: rgba(255,255,255,0.75); font-style: italic; }
-</style>
+  </style>
 </head>
+<body>
 <body>
 
 <!-- ════════════════ INDEX VIEW ════════════════ -->
@@ -1364,7 +1374,21 @@
   </svg>
 </button>
 
-<script>
+
+  <!-- Pre-mounted FoC React components (hidden until FoC section is zoomed in) -->
+  <div id="foc-react-mount" style="display:none; flex-direction:column; width:100%; background:#fafaf8;">
+    <FOCPillars client:load />
+    <FOCPhoto client:load />
+    <FOCDimensionSection client:load />
+    <FOCClosing client:load />
+  </div>
+
+  <!-- Pre-mounted Brand Playbook (hidden until Brand section is zoomed in) -->
+  <div id="brand-react-mount" style="display:none; width:100%;">
+    <BrandPlaybookClient client:load />
+  </div>
+
+  <script is:inline>
   let agentMode = false;
   let currentSection = null;
   let isFlush = false;
@@ -1400,161 +1424,800 @@
     },
     '/u4i.md': {
       name: '/docs/u4i.md',
-      content: `<div class="md-h1"># University for Industry — Brand Strategy</div>
-<div class="md-p">SIT is Singapore's University of Applied Learning, established in 2009 and granted autonomous university status in 2014.</div>
-<hr class="md-hr">
-<div class="md-h2">## Positioning</div>
-<div class="md-p">SIT occupies a unique position in Singapore's higher education landscape — the only university built from the ground up around applied, industry-integrated learning. Every programme includes an Integrated Work Study Programme (IWSP), embedding students in real industry roles.</div>
-<div class="md-h2">## Strategic Narrative</div>
-<div class="md-p">The "University for Industry" positioning is not a tagline — it is a structural truth. SIT's curriculum, pedagogy, research, and partnerships are all oriented around producing graduates who are workplace-ready from day one.</div>
-<div class="md-h3">### Key Proof Points</div>
+      content: `<div class="md-h1"># University for Industry</div>
+<div class="md-h2">## Overview</div>
+<div class="md-p">This document describes SIT's University for Industry (U4I) positioning — the architecture vision for what SIT IS and what it stands for. It covers institutional identity, the SIT2034 strategic vision, brand manifesto, complete positioning system, communication goal, and target audience framing.</div>
+<div class="md-p">U4I is the architecture vision: what the building is and what it stands for. It is distinct from FoC (how the communications systems work), Our Brand (exact visual and verbal specifications), and Tools (machinery for execution). Everything downstream — tone, design, messaging, tooling — should be grounded in this document.</div>
+<div class="md-h2">## Institution</div>
+<div class="md-p"><strong>Full name:</strong> Singapore Institute of Technology</div>
+<div class="md-p"><strong>Short form:</strong> SIT</div>
+<div class="md-p"><strong>Founded:</strong> 2009</div>
+<div class="md-p"><strong>Type:</strong> Singapore's first applied learning university; Autonomous University (AU)</div>
+<div class="md-p"><strong>Scale:</strong> Third largest AU in Singapore by enrolment</div>
+<div class="md-p"><strong>Campus:</strong> Punggol Digital District (opened 2024)</div>
+<div class="md-p"><strong>Scope:</strong> Pre-Employment Training (PET) degree programmes, Continuing Education and Training (CET), Applied Research, partnerships with Overseas Universities (OUs)</div>
+<div class="md-p">SIT was established as Singapore's first applied learning university — purpose-built to close the gap between education and industry. It operates in partnership with established Overseas Universities, offering degree programmes grounded in applied, hands-on learning. Over its first decade, SIT expanded from PET into CET and Applied Research, growing into a full-lifecycle learning institution.</div>
+<div class="md-h2">## SIT2034 Strategic Vision</div>
+<div class="md-p"><strong>Vision:</strong> A vibrant Applied Learning university for lifelong learning.</div>
+<div class="md-p"><strong>Mission:</strong> To maximise the potential of our learners and to innovate with industry, focused on outcomes through applied learning, research and community, so as to contribute to the economy and society.</div>
+<div class="md-p">SIT2034 is SIT's strategic roadmap for its second decade as an autonomous university. It names what the institution is building toward: applied learning as the standard, not the exception, serving learners across their entire career lifecycle — not just at entry.</div>
+<div class="md-h3">### Strategic Objectives</div>
+<div class="md-p"><code>SO-01</code> through <code>SO-04</code> are Focus Areas — what SIT actively prioritises. <code>SO-05</code> through <code>SO-08</code> are Enablers — what the institution must sustain internally to deliver on the focus areas.</div>
 <ul class="md-list">
-  <li>94.4% overall employment rate (2024 Graduate Employment Survey)</li>
-  <li>2,700+ industry partners across all sectors</li>
-  <li>8–12 month IWSP embedded in every degree programme</li>
-  <li>Applied research centres solving real industry problems</li>
+  <li><strong><code>SO-01</code> — Competency-based Education &amp; Stackable Micro-credentials:</strong> Shift from time-bounded degrees toward competency-verified, modular learning paths that learners build incrementally across their careers. Credentials stack — each one builds on verified foundations rather than starting over.</li>
 </ul>
-<div class="md-h2">## Target Audiences</div>
 <ul class="md-list">
-  <li><strong>PET learners</strong> — polytechnic graduates and A-level students seeking applied degrees</li>
-  <li><strong>CET learners</strong> — working professionals upskilling via SkillsFuture and part-time programmes</li>
-  <li><strong>Industry partners</strong> — companies seeking talent pipelines, research collaboration, and training</li>
-  <li><strong>Public</strong> — parents, educators, and policymakers shaping perceptions of SIT</li>
-</ul>`
+  <li><strong><code>SO-02</code> — Demand-led Continuing Education and Training:</strong> Build CET programmes driven by live industry demand — upskilling and reskilling the workforce through direct partnership with employers, not curriculum-first design. Industry names the need; SIT builds the path.</li>
+</ul>
+<ul class="md-list">
+  <li><strong><code>SO-03</code> — Impactful Applied Research:</strong> Conduct research that solves real industry problems, produces measurable outcomes, and feeds directly back into teaching and learning. The output is not only papers — it is solutions that enter the market.</li>
+</ul>
+<ul class="md-list">
+  <li><strong><code>SO-04</code> — Community Engagement:</strong> Deepen SIT's role in Singapore's social fabric as an institution that contributes to community, not just the economy. Punggol as a living lab; SIT as a civic actor.</li>
+</ul>
+<ul class="md-list">
+  <li><strong><code>SO-05</code> — Digital Transformation:</strong> Modernise SIT's systems, platforms, and processes to support an agile, data-driven, digitally-native institution capable of scaling its mission.</li>
+</ul>
+<ul class="md-list">
+  <li><strong><code>SO-06</code> — Organisational Excellence:</strong> Build the internal culture, capability, and processes that allow SIT to perform at its ambition level. The institution must be excellent to produce excellence.</li>
+</ul>
+<ul class="md-list">
+  <li><strong><code>SO-07</code> — Financial Sustainability:</strong> Ensure SIT's funding model, partnerships, and revenue streams support long-term independence and mission delivery without compromising access or quality.</li>
+</ul>
+<ul class="md-list">
+  <li><strong><code>SO-08</code> — Platform of Partners:</strong> Grow SIT's network of industry, academic, and community partners as a strategic asset. The ecosystem makes applied learning credible — without it, the model does not hold.</li>
+</ul>
+<div class="md-h2">## Manifesto</div>
+<div class="md-p">SIT's "Building Our Future" manifesto orients the institution's identity through its partnership with industry and its belief in applied learning. The manifesto establishes:</div>
+<ul class="md-list">
+  <li>Industry is not the destination after education — it is the classroom itself</li>
+  <li>SIT and its partners learn and build together in real time, not in sequence</li>
+  <li>Theory finds its meaning only when tested against real conditions</li>
+  <li>Every graduate is evidence that education can hold up in the real world</li>
+  <li>The institution's measure of success is not academic prestige but the confidence and capability of people it sends into the world</li>
+</ul>
+<div class="md-p">The manifesto is used as an internal orientation document — a reminder of what SIT is building and why. It should inform the spirit of all external communications without being quoted directly as a headline claim.</div>
+<div class="md-h2">## Brand Positioning</div>
+<div class="md-p">SIT's brand positioning is defined across six interconnected layers. These are stable and should not be reinterpreted without governance approval from Corporate Communications.</div>
+<ul class="md-list">
+  <li><strong><code>POS-01</code> — Vision:</strong> <em>The University for Industry.</em> SIT's North Star — a ten-year ambition to own this position in Singapore and internationally. Every campaign, every communication, every design decision should be tested against this.</li>
+</ul>
+<ul class="md-list">
+  <li><strong><code>POS-02</code> — Purpose:</strong> Maximise the potential of learners and innovate with industry, focused on outcomes through applied learning, research and community, contributing to the economy and society.</li>
+</ul>
+<ul class="md-list">
+  <li><strong><code>POS-03</code> — Brand Positioning:</strong> <em>Where future leaders create impact with industry.</em> SIT is the catalyst for future change-makers — driven by passion, lifelong and applied learning, and deep industry partnership.</li>
+</ul>
+<ul class="md-list">
+  <li><strong><code>POS-04</code> — Tagline:</strong> <em>We create impact, together.</em> "together" is always rendered in SIT Red to signal the collaborative model between learners, SIT, and industry. The full stop is integral — it reads as one complete thought.</li>
+</ul>
+<ul class="md-list">
+  <li><strong><code>POS-05</code> — SIT Advantage:</strong> Three proof points that ground the positioning in verifiable evidence:</li>
+  <li><strong><code>ADV-01</code> — Lifelong &amp; Authentic Learning:</strong> SIT's pedagogy is applied from day one. Learning is not theoretical preparation; it is real, practised, tested in industry-live environments.</li>
+  <li><strong><code>ADV-02</code> — Industry:</strong> SIT's programmes are co-designed with, validated by, and connected to industry. Not an add-on — the foundation.</li>
+  <li><strong><code>ADV-03</code> — Impact:</strong> SIT's measure is outcomes — graduate employment, industry capability built, research applied, society contributed to. 90% of graduates secure jobs within 6 months, 80% in full-time roles.</li>
+</ul>
+<ul class="md-list">
+  <li><strong><code>POS-06</code> — Tonality:</strong> Confident, Authentic, Forward-looking. Not elitist or academic. Not bureaucratic or distant. SIT communicates like an institution that has earned its credibility through work, not rank.</li>
+</ul>
+<div class="md-h2">## Brand Promise</div>
+<blockquote class="md-blockquote">"As the University for Industry, SIT stands for education that holds up in the real world. We work to maximise the potential of our learners and to innovate with industry, focused on outcomes through applied learning, research and community, so as to contribute to the economy and society. SIT is where future leaders create impact with industry."</blockquote>
+<div class="md-p">The brand promise is SIT's internal contract — it defines what the institution commits to for every learner, every industry partner, and every stakeholder. It is not marketing copy; it is the standard against which every programme, service, and communication should be tested.</div>
+<div class="md-h2">## Communication Goal &amp; White Space</div>
+<div class="md-p"><strong>Communication goal:</strong> To design confidence through outcomes validated with the industry.</div>
+<div class="md-p"><strong>White space:</strong> SIT anchors learners with the confidence to succeed in industry.</div>
+<div class="md-p">The white space defines SIT's unique territory in the Singapore education landscape. Where other institutions may promise prestige, flexibility, or innovation, SIT's ownable position is the <em>confidence</em> its learners earn through industry-validated outcomes. No other institution can credibly make this claim with the same depth of industry integration.</div>
+<div class="md-p">This white space should inform headline copy, campaign themes, and any communication that explains what SIT does differently.</div>
+<div class="md-h2">## Target Audiences</div>
+<div class="md-p">SIT communicates to five distinct audience groups, each with distinct needs, decision triggers, and communication contexts. Agents should pattern-match content against these groups to determine appropriate tone and emphasis.</div>
+<table class="md-table"><thead><tr><th>ID</th><th>Group</th><th>Representative persona</th><th>Core need</th></tr></thead><tbody>
+<tr><td><code>AUD-01</code></td><td>CET Learners</td><td>Nicole, 16 years working</td><td>Upskill without disrupting work and family</td></tr>
+<tr><td><code>AUD-02</code></td><td>PET Learners</td><td>Shawn, recent JC/Poly graduate</td><td>Build a career grounded in real industry experience</td></tr>
+<tr><td><code>AUD-03</code></td><td>Parents</td><td>Jenny, mother of prospective learner</td><td>Know their child will graduate work-ready with clear prospects</td></tr>
+<tr><td><code>AUD-04</code></td><td>Industry Partners</td><td>John, Senior Manager in Healthcare</td><td>Build workforce capability through credible, practical education</td></tr>
+<tr><td><code>AUD-05</code></td><td>Alumni</td><td>Terrence, 6 years post-graduation</td><td>Stay connected, keep growing, leverage the SIT network</td></tr>
+</tbody></table>
+<div class="md-h3">### \`AUD-01\`: CET Learners</div>
+<ul class="md-list">
+  <li><strong>Profile:</strong> Working adults balancing job, family, and upskilling ambitions</li>
+  <li><strong>Context:</strong> Technology evolving faster than current skills; need programmes that map clearly to career trajectory</li>
+  <li><strong>Decision filters:</strong> Relevance (connected to my work?), Feasibility (can I finish this?), Credibility (will this be recognised?), Outcome (what changes after I enrol, and how soon?)</li>
+  <li><strong>Communication approach:</strong> Practical and grounded, never motivational-for-its-own-sake. Acknowledge life's commitments and time pressure without dramatisation. Show milestones, not just missions. Make SIT's support and expectations clear so learners feel in control.</li>
+  <li><strong>Subcategories:</strong> Career building professionals upskilling for new opportunities; experienced professionals reskilling for career transitions; fresh graduates wanting to stack certifications; employers (HR/L&amp;D) sending staff for training; SME leaders seeking capability and business growth</li>
+</ul>
+<div class="md-h3">### \`AUD-02\`: PET Learners</div>
+<ul class="md-list">
+  <li><strong>Profile:</strong> Recent school leavers (JC, Polytechnic) entering their first degree programme</li>
+  <li><strong>Context:</strong> Making a major life decision; want to know where SIT leads in industry terms</li>
+  <li><strong>Decision filters:</strong> Industry exposure early, clear career pathways, confidence that the education is respected by employers</li>
+  <li><strong>Communication approach:</strong> Forward-looking and aspirational, always grounded in what real industry partners say. Show career entry points and job outcomes. Demonstrate that peers are succeeding in the real world.</li>
+</ul>
+<div class="md-h3">### \`AUD-03\`: Parents</div>
+<ul class="md-list">
+  <li><strong>Profile:</strong> Influencers in their child's university decision, anxious about career outcomes</li>
+  <li><strong>Context:</strong> Comparing SIT against perceived prestige of other AUs; want proof that SIT graduates are employed and respected</li>
+  <li><strong>Decision filters:</strong> Reputable institution with clear industry pathways; graduates who leave knowing how to learn, unlearn, and relearn; a connected alumni and industry network</li>
+  <li><strong>Communication approach:</strong> Reassurance through evidence. Graduate employment rates, industry partnership depth, alumni success stories. Lead with outcomes, not features.</li>
+</ul>
+<div class="md-h3">### \`AUD-04\`: Industry Partners</div>
+<ul class="md-list">
+  <li><strong>Profile:</strong> HR, L&amp;D, or business unit leaders building workforce capability</li>
+  <li><strong>Context:</strong> Need to reduce onboarding time, build fresh talent pipelines, or upskill existing teams at scale</li>
+  <li><strong>Decision filters:</strong> Practical programme delivery, measurable skill outcomes, ease of partnering with SIT</li>
+  <li><strong>Communication approach:</strong> Professional and outcome-focused. Lead with capability built, not just credentialing. Speak their language — workforce ROI, talent readiness, scale. Behind every CET learner is an employer and an HR manager; communicate to both sides.</li>
+</ul>
+<div class="md-h3">### \`AUD-05\`: Alumni</div>
+<ul class="md-list">
+  <li><strong>Profile:</strong> Graduates 2–10+ years into their careers</li>
+  <li><strong>Context:</strong> Looking to stay relevant, access new opportunities, or give back to the SIT community</li>
+  <li><strong>Decision filters:</strong> Continued learning access, industry network value, alumni community belonging</li>
+  <li><strong>Communication approach:</strong> Peer-to-peer in tone. Celebrate their achievements. Position SIT as a career-long partner, not just a graduation credential. Growing with learnings relevant to work.</li>
+</ul>
+<div class="md-h2">## SIT Advantage — Evidence Layer</div>
+<div class="md-p">The three SIT Advantage pillars (<code>ADV-01</code>, <code>ADV-02</code>, <code>ADV-03</code>) each have a supporting evidence layer that grounds the positioning in verifiable outcomes.</div>
+<div class="md-h3">### \`ADV-01\`: Lifelong &amp; Authentic Learning</div>
+<div class="md-p">SIT's Integrated Work Study Programme (IWSP) gives students up to 12 months of real industry experience embedded in the degree — not as an elective, but as a core component. Students apply knowledge in live environments, with real stakes, for real employers. This is authentic learning.</div>
+<div class="md-p">The lifelong dimension is served through CET and stackable micro-credentials — learners can return to SIT across multiple career stages, each time building on a verified, industry-recognised foundation.</div>
+<div class="md-h3">### \`ADV-02\`: Industry</div>
+<div class="md-p">SIT's programmes are co-designed with industry and validated against what employers actually need. The institution maintains active partnerships with over 293 organisations for applied research projects. Students graduate with competencies that industry recognises because industry helped define them.</div>
+<div class="md-h3">### \`ADV-03\`: Impact</div>
+<div class="md-p">90% of SIT graduates secure jobs within 6 months, with 80% in full-time roles. Impact is not aspirational — it is measurable, tracked, and publicly reported. SIT's research produces not just papers but solutions that enter the market. Learning at SIT is not only theoretical — it is applied, and it continues after graduates leave.</div>`
     },
     '/foc.md': {
       name: '/docs/foc.md',
       content: `<div class="md-h1"># Future of Communications</div>
-<div class="md-p">A strategic discovery into SIT's digital communications ecosystem — mapping every touchpoint, surfacing friction, and charting the path toward omnichannel coherence, CRM precision, and AI-powered engagement.</div>
-<hr class="md-hr">
-<div class="md-h2">## Ambition</div>
-<div class="md-p">Make SIT the best-in-the-world for how a university is experienced — where every learner, partner, staff member, and guest is seamlessly connected through one intelligent ecosystem, proving the University for Industry doesn't just teach the future, it runs on it.</div>
-<div class="md-p">As SIT shapes its 2034 vision as the University for Industry, the institution's communications must catch up with its ambition. The platforms exist, the channels are active, but the experience across them is fragmented. The Future of Communications is the plan to change that.</div>
-<div class="md-h2">## Three Enabling Pillars</div>
-<div class="md-h3">### 1. AI-Powered Capabilities</div>
-<div class="md-p">Hyper-personalised content and experiences based on customer profiles. Proactive communications at scale through AI agents. Data-driven insights that continuously optimise communication strategy.</div>
-<div class="md-h3">### 2. Omnichannel Experiences</div>
-<div class="md-p">A digital ecosystem that integrates all communication channels. Consistent and seamless experience across every touchpoint. Personalised and targeted communications that meet users where they are.</div>
-<div class="md-h3">### 3. CRM</div>
-<div class="md-p">A unified customer view built by centralising digital interaction history with customer data. Targeted digital engagements powered by customer segmentation across the full lifecycle.</div>
-<div class="md-h2">## Five Dimensions</div>
-<div class="md-p">To turn these capabilities into action, we mapped everything that needs to happen across five dimensions of SIT's ecosystem.</div>
-<div class="md-h3">### Experience (EX)</div>
-<div class="md-p"><strong>Where can SIT make every interaction feel effortless?</strong> Journey continuity, entry-point clarity, handoff quality. A hub experience — consolidated entry point with task-based navigation — replaces reliance on informal workarounds. Decision support tools embedded at high-intent moments.</div>
-<div class="md-p"><em>Insight:</em> Learner journey interviews show that students rely on senior advice and classmates as the "fastest map to navigate ambiguity" — not out of preference, but because informal networks currently fill the gap where guidance is absent.</div>
-<div class="md-h3">### Information (IN)</div>
-<div class="md-p"><strong>Is the right content reaching the right user at the right time?</strong> Mental models, labels, scannability, canonical answers. Establishing "canonical answers" — consistent, authoritative responses to questions that matter most — and distributing them across every channel.</div>
-<div class="md-p"><em>Insight:</em> Discovery has become slower than it should be. Users expect key facts instantly via search and social. Inconsistency across sources is treated as risk. Key information is frequently trapped inside video content without text summaries.</div>
-<div class="md-h3">### Channels (CH)</div>
-<div class="md-p"><strong>Does each channel have a clear role and a clear handoff to the next?</strong> Role clarity, routing logic, handoffs across platforms. Priority moves: shared CTA and routing standards; journey wayfinding for prospective students; one-glance caption structure for video; TikTok native Q&amp;A series; EDMs refocused around a single primary action.</div>
-<div class="md-p"><em>Insight:</em> High-intent moments — Open House, admissions periods — do not consistently instruct the next step. TikTok risks remaining a reposting channel rather than TikTok-native content.</div>
-<div class="md-h3">### Systems (SY)</div>
-<div class="md-p"><strong>Do platforms work together as one ecosystem?</strong> Technical integration, data flow, platform coherence. SSO and a unified identity layer connecting SharePoint, D2L Brightspace, inSITE, and CRM. Cross-system behaviour stitching transforms siloed data into a unified blue/space lane.</div>
-<div class="md-p"><em>Insight:</em> The LMS draws ~165,000 visits via Google means ~10,000 via the Intranet — students navigate to SIT's tools through external search rather than institutional pathways. "There is no deliberate ecosystem entry architecture."</div>
-<div class="md-h3">### Governance (GV)</div>
-<div class="md-p"><strong>Who owns what, and how is trust built and maintained?</strong> Ownership clarity, consent, content review cadences. A governance layer defining content ownership, routing rules, and update cadences — combined with a consent architecture giving users visible control over their data.</div>
-<div class="md-p"><em>Insight:</em> Without clear boundaries and rules for what goes where, any new channel can increase duplication and noise. Students are keen to sharing but want control over what, how, and when.</div>
-<div class="md-h2">## Learner Opportunity Spaces</div>
+<div class="md-h2">## Overview</div>
+<div class="md-p">This document describes SIT's Future of Communications (FoC) strategy — a comprehensive plan to transform how the Singapore Institute of Technology communicates with every audience it serves. It covers the strategic vision, three enabling pillars, five framework dimensions, all identified opportunities (learner and industry), user groups, channel ecosystem, evidence base, landscape comparators, stakeholder insights, and macro trends.</div>
+<div class="md-p">FoC is the engineering blueprint for SIT's communications ecosystem — how systems, channels, and journeys work together. It is distinct from brand identity (covered in U4I and Our Brand documents) and from tooling (covered in Tools documentation).</div>
+<div class="md-h2">## Strategic Vision</div>
+<div class="md-p"><strong>Vision statement:</strong> Make SIT the global benchmark for how a university is experienced — where every learner, partner, staff member, and guest is seamlessly connected through one intelligent ecosystem, proving the University for Industry doesn't just teach the future, it runs on it.</div>
+<div class="md-p"><strong>Context:</strong> In its first decade as an Autonomous University, SIT moved into a purpose-built Punggol campus, grew to Singapore's third largest AU by enrolment, and expanded into CET and Applied Research. As SIT shapes its SIT2034 vision, the institution's communications need to catch up with its ambition. The platforms exist, the channels are active, but the experience across them is fragmented.</div>
+<div class="md-p"><strong>Objective:</strong> Deliver a holistic, seamless, and personalised user experience across all digital touchpoints for each audience group — Learners, Industry Partners, and the Public — by building on the strong operational foundations SIT already has in place.</div>
+<div class="md-h3">### Principles</div>
 <ul class="md-list">
-  <li><strong>Digital Wayfinding</strong> (Ex, In · T01, T02) — Unified navigation taxonomy across all learner-facing channels; task-based entry points organised around what learners need to do; cross-platform breadcrumbs and wayfinding cues; progressive disclosure → most-relevant options first.</li>
-  <li><strong>Channel Clarity</strong> (Ch · T02) — Channel-role charter defining each platform's job; routing standards — every post or email includes an explicit next step; reduce accidental overlap.</li>
-  <li><strong>Trust &amp; Privacy</strong> (Gv · T01, T02, T03) — Consent and privacy framework — clear opt-in/opt-out; learner identity standards — make naming official explicit; consent ownership map — clear accountability; community features with transparent data use.</li>
-  <li><strong>Platform Coherence</strong> (Sy · T02, T03) — Unified student home base; cross-system data flow between inSITE, IRIS, MeetSITConnect; lifecycle trigger engine using SIS milestone data.</li>
-  <li><strong>Community Engine</strong> (Ch, Sy · T03) — Peer connection features with clear content boundaries; ambassador and creator systems for authentic peer proof; interest-based community spaces with privacy-respecting defaults.</li>
+  <li><strong>Simple</strong> — reduce steps and cognitive load at every touchpoint</li>
+  <li><strong>Contextual</strong> — deliver the right content at the right moment in the right channel</li>
+  <li><strong>Consistent</strong> — maintain factual accuracy and tonal coherence across all surfaces</li>
+  <li><strong>Inclusive</strong> — respect diverse audiences, accessibility needs, and privacy expectations</li>
 </ul>
-<div class="md-h2">## Industry Opportunity Spaces</div>
+<div class="md-h2">## Current State</div>
+<div class="md-p">SIT's digital ecosystem is functionally capable but experientially fragmented. Platforms exist. Channels work. But they don't talk to each other.</div>
+<div class="md-p"><strong>What works:</strong></div>
 <ul class="md-list">
-  <li><strong>Partner Intelligence Hub</strong> (Ex, In · T01, T02) — Unified partner view, single interface consolidating all relationship data; cross-division relationship mapping and contact history; partner profile dashboard with engagement timeline.</li>
-  <li><strong>Routing &amp; Ownership</strong> (Gv · T01, T02, T03) — Cross-division routing protocol; accountability charter for partner engagement; coordinated outreach calendar to prevent partner fatigue.</li>
-  <li><strong>Partner Segmentation</strong> (Ch · T03, T04) — Segment-driven engagement tiers; differentiated communication cadences by partner segment.</li>
-  <li><strong>Responsiveness Engine</strong> (Sy · T03, T04) — Automated follow-up triggers after partner interactions; SLA-driven response tracking.</li>
-  <li><strong>Insight &amp; Support Layer</strong> (Ex, In · T04, T05) — Partner-facing data dashboards; self-service access to reports and engagement history.</li>
-  <li><strong>Personalisation Engine</strong> (Ch, Sy, Gv · T05) — Behaviour-driven content adaptation; consent-managed data sharing between partner-facing systems.</li>
+  <li>Core systems — D2L Brightspace (LMS), SharePoint (intranet), In4SIT (SIS), ReadyTalent (career portal) — support academic, career, and administrative workflows</li>
+  <li>Integrations exist between In4SIT, the LMS, and HR systems</li>
+  <li>Channel ecosystem has breadth: TikTok, Instagram, LinkedIn, EDMs, Telegram, public website</li>
+  <li>Graduates are well-regarded by industry for technical preparedness and work attitudes</li>
 </ul>
-<hr class="md-hr">
-<div class="md-p">See <span class="md-link">/docs/foc/findings.md</span> for full research data, interview transcripts, and dimension scores.</div>`
+<div class="md-p"><strong>What's fragmented:</strong></div>
+<ul class="md-list">
+  <li>A prospective learner discovers SIT on Instagram, researches programmes on the public website, applies through a portal, and onboards via email — each time starting from zero</li>
+  <li>Industry partners navigate overlapping contacts across divisions with no shared memory</li>
+  <li>The LMS draws ~165,000 visits via Google versus ~10,000 via the intranet — students navigate through external search rather than institutional pathways</li>
+  <li>No deliberate ecosystem entry architecture — access is behaviour-driven rather than strategy-driven</li>
+  <li>Channel overlap across website, app, portal, and EDMs creates duplication and noise</li>
+  <li>Key information is frequently trapped inside video content without text summaries</li>
+</ul>
+<div class="md-p"><strong>The opportunity:</strong> Not system replacement but experience optimisation — connecting existing platforms, channels, and data into coherent, lifecycle-aware journeys.</div>
+<div class="md-h2">## Pillars</div>
+<div class="md-h3">### \`PILLAR-01\`: AI-Powered Capabilities</div>
+<div class="md-p">Intelligent systems that personalise content, automate routine interactions, and generate actionable insights from engagement data.</div>
+<ul class="md-list">
+  <li><strong>Hyper-personalised content</strong> and experiences based on customer profiles</li>
+  <li><strong>Proactive communications</strong> at scale through AI agents</li>
+  <li><strong>Data-driven insights</strong> that continuously optimise communication strategy</li>
+</ul>
+<div class="md-p">SIT already has AI initiatives in motion — chat tutors, D2L Loomi, STLA explorations. The opportunity is to unify these under a coherent AI narrative and deploy them where they matter most: answering the high-frequency questions that drive most enquiries (fees, deadlines, eligibility, IWSP basics) and surfacing lifecycle data from In4SIT (year of study, internship eligibility, academic status) to power proactive, personalised communication.</div>
+<div class="md-h3">### \`PILLAR-02\`: Omnichannel Experiences</div>
+<div class="md-p">A digital ecosystem that integrates all communication channels into a consistent, seamless experience — regardless of where the user enters or what device they use.</div>
+<ul class="md-list">
+  <li><strong>Integrated channels</strong> across all communication touchpoints</li>
+  <li><strong>Consistent and seamless experience</strong> across every touchpoint</li>
+  <li><strong>Personalised and targeted</strong> communications that meet users where they are</li>
+</ul>
+<div class="md-p">SIT's channel ecosystem already has breadth: TikTok for awareness, Instagram for richer storytelling, LinkedIn for industry credibility, EDMs for direct engagement, and Telegram for real-time student communication. The opportunity is to orchestrate these into a unified journey — so that a prospective student who discovers SIT on TikTok, explores programmes on the website, and later opens an EDM encounters continuity, not repetition.</div>
+<div class="md-h3">### \`PILLAR-03\`: Customer-Centricity through CRM</div>
+<div class="md-p">A unified customer view that centralises all digital interaction history, enabling targeted engagement through intelligent segmentation across the full lifecycle.</div>
+<ul class="md-list">
+  <li><strong>Unified customer view</strong> by centralising digital interaction history with customer data</li>
+  <li><strong>Targeted digital engagements</strong> through customer segmentation across the full lifecycle</li>
+</ul>
+<div class="md-p">For learners, In4SIT holds the richest structured data in the ecosystem — but this data is not yet surfaced to power personalised communications. For industry partners, engagement history currently spans ICMS, ReadyTalent2, and departmental trackers. The opportunity is a single source of truth: a CRM that creates a longitudinal record from first enquiry through graduation and into alumni engagement, and consolidates partner intelligence so every division sees the full picture.</div>
+<div class="md-h2">## Dimensions</div>
+<div class="md-h3">### \`DIM-01\`: Experience</div>
+<ul class="md-list">
+  <li><strong>Strategic question:</strong> Where can SIT make every interaction feel effortless?</li>
+  <li><strong>Related pillars:</strong> <code>PILLAR-02</code> — Omnichannel, <code>PILLAR-03</code> — CRM</li>
+  <li><strong>Focus:</strong> Journey continuity, entry-point clarity, handoff quality</li>
+</ul>
+<div class="md-p">SIT's systems already support the full range of academic, career, and administrative workflows. The opportunity is to connect them into a coherent entry experience — a dependable "front door" that reduces searching, remembering, and switching across platforms.</div>
+<blockquote class="md-blockquote">"Students rely on seniors and classmates as the fastest way to navigate ambiguity — not out of preference, but because informal networks currently fill the gap where guided navigation is absent." — Learner interviews</blockquote>
+<div class="md-p">A hub experience — consolidated entry point with task-based navigation — replaces reliance on informal workarounds. Decision-support tools (eligibility explainers, fee scenarios, programme comparisons) embedded at high-intent moments guide users through the journey.</div>
+<div class="md-h3">### \`DIM-02\`: Information</div>
+<ul class="md-list">
+  <li><strong>Strategic question:</strong> Is the right content reaching the right user at the right time?</li>
+  <li><strong>Related pillars:</strong> <code>PILLAR-01</code> — AI, <code>PILLAR-02</code> — Omnichannel</li>
+  <li><strong>Focus:</strong> Mental models, labels, scannability, canonical answers</li>
+</ul>
+<div class="md-p">SIT produces substantial, credible content across channels. The opportunity is to structure it around user tasks and decision stages — and ensure consistency across every surface where it appears.</div>
+<blockquote class="md-blockquote">"Discovery has become answer-first. Users expect key facts instantly via search and social. Inconsistency across sources is treated as risk." — Trends Analysis</blockquote>
+<div class="md-p">Establishing "canonical answers" — consistent, authoritative responses to the questions that matter most (fees, deadlines, eligibility, IWSP) — and distributing them across every channel creates a single source of truth.</div>
+<div class="md-h3">### \`DIM-03\`: Channels</div>
+<ul class="md-list">
+  <li><strong>Strategic question:</strong> Does each channel have a clear role and a clear handoff to the next?</li>
+  <li><strong>Related pillars:</strong> <code>PILLAR-02</code> — Omnichannel</li>
+  <li><strong>Focus:</strong> Role clarity, routing logic, handoffs across platforms</li>
+</ul>
+<div class="md-p">SIT's channel portfolio has strong reach. The opportunity is to define the division of labour explicitly and ensure conversion handoffs are consistent.</div>
+<blockquote class="md-blockquote">"High-intent moments — Open House, admissions periods — do not consistently instruct the next step. TikTok risks remaining a reposting channel rather than TikTok-native content." — Social Review</blockquote>
+<div class="md-p">Five priority moves: shared CTA and routing standards; journey wayfinding for prospective students; one-glance caption structure for video; TikTok-native Q&amp;A series; EDMs refocused around a single primary action.</div>
+<div class="md-h3">### \`DIM-04\`: Systems</div>
+<ul class="md-list">
+  <li><strong>Strategic question:</strong> Do platforms work together as one ecosystem?</li>
+  <li><strong>Related pillars:</strong> <code>PILLAR-02</code> — Omnichannel, <code>PILLAR-03</code> — CRM</li>
+  <li><strong>Focus:</strong> Technical integration, data flow, platform coherence</li>
+</ul>
+<div class="md-p">SIT's core platforms — D2L Brightspace (LMS, since 2014), SharePoint (intranet), In4SIT (SIS), ReadyTalent (career portal) — are functionally strong. The opportunity is ecosystem coherence.</div>
+<blockquote class="md-blockquote">"The LMS draws ~165,000 visits via Google versus ~10,000 via the intranet. There is no deliberate ecosystem entry architecture. Access is behaviour-driven rather than strategy-driven." — Platforms Review</blockquote>
+<div class="md-p">SSO and a unified identity layer connecting SharePoint, D2L Brightspace, In4SIT, and CRM create a single login experience. Cross-system behaviour stitching transforms siloed data into a unified intelligence layer.</div>
+<div class="md-h3">### \`DIM-05\`: Governance</div>
+<ul class="md-list">
+  <li><strong>Strategic question:</strong> Who owns what, and how is trust built and maintained?</li>
+  <li><strong>Related pillars:</strong> <code>PILLAR-03</code> — CRM</li>
+  <li><strong>Focus:</strong> Ownership clarity, consent, content review cadences</li>
+</ul>
+<div class="md-p">SIT's distributed model gives divisions ownership of their content and processes. The opportunity is to complement this with shared standards that reduce duplication and build user trust.</div>
+<blockquote class="md-blockquote">"Without clear boundaries and rules for what goes where, any new channel can increase duplication and noise." — Stakeholder Insights</blockquote>
+<blockquote class="md-blockquote">"Students are open to sharing but want control over what is shared, how, and when." — Learner Research</blockquote>
+<div class="md-p">A governance layer defining content ownership, routing rules, and update cadences — combined with a consent architecture giving users visible control over their data.</div>
+<div class="md-h2">## User Groups</div>
+<table class="md-table"><thead><tr><th>ID</th><th>Group</th><th>Description</th><th>Key Needs</th><th>Primary Channels</th></tr></thead><tbody>
+<tr><td><code>UG-01</code></td><td>Prospective students (PET)</td><td>Pre-enrolment learners exploring SIT programmes</td><td>Programme discovery, eligibility clarity, application guidance, peer proof</td><td>TikTok, Instagram, PWeb, Open House, EDM</td></tr>
+<tr><td><code>UG-02</code></td><td>Current learners</td><td>Enrolled students navigating academic life</td><td>Timetables, grades, internship info, campus services, career prep</td><td>D2L Brightspace, In4SIT, SharePoint, Telegram, EDM</td></tr>
+<tr><td><code>UG-03</code></td><td>CET learners</td><td>Continuing education and training participants</td><td>Course discovery, scheduling, career relevance, employer alignment</td><td>PWeb, SITLearn, EDM, LinkedIn</td></tr>
+<tr><td><code>UG-04</code></td><td>Alumni</td><td>Graduated students maintaining SIT connection</td><td>Lifelong learning, networking, career advancement, giving back</td><td>EDM, LinkedIn, alumni portal</td></tr>
+<tr><td><code>UG-05</code></td><td>Industry partners</td><td>Companies collaborating with SIT on research, hiring, IWSP</td><td>Talent pipeline access, research collaboration, single point of contact</td><td>LinkedIn, partner portal, direct engagement</td></tr>
+<tr><td><code>UG-06</code></td><td>Staff</td><td>Faculty and administrative staff</td><td>Internal comms, system access, content publishing</td><td>SharePoint, email, internal tools</td></tr>
+<tr><td><code>UG-07</code></td><td>Public</td><td>General public, media, government</td><td>Institutional information, news, reputation</td><td>PWeb, social media, media relations</td></tr>
+</tbody></table>
+<div class="md-h2">## Channel Ecosystem</div>
+<table class="md-table"><thead><tr><th>Channel</th><th>Primary User Groups</th><th>Current Role</th><th>Intended Role</th><th>Pillar Alignment</th></tr></thead><tbody>
+<tr><td>TikTok</td><td><code>UG-01</code>, <code>UG-03</code></td><td>Awareness, reposted content</td><td>Activation layer — TikTok-native Q&amp;A, campus life, programme teasers</td><td><code>PILLAR-02</code></td></tr>
+<tr><td>Instagram</td><td><code>UG-01</code>, <code>UG-02</code></td><td>Richer storytelling, event promotion</td><td>Consideration layer — programme deep-dives, student stories, carousel explainers</td><td><code>PILLAR-02</code></td></tr>
+<tr><td>LinkedIn</td><td><code>UG-05</code>, <code>UG-04</code>, <code>UG-03</code></td><td>Industry credibility, hiring</td><td>Sustain layer — thought leadership, partner showcases, alumni success</td><td><code>PILLAR-02</code></td></tr>
+<tr><td>EDM</td><td>All</td><td>Content-rich newsletters</td><td>Targeted lifecycle communications — single primary action, clear subject-line labelling</td><td><code>PILLAR-01</code>, <code>PILLAR-02</code>, <code>PILLAR-03</code></td></tr>
+<tr><td>Telegram</td><td><code>UG-02</code></td><td>Real-time student communication</td><td>Operational channel — timetable alerts, campus updates, peer community</td><td><code>PILLAR-02</code></td></tr>
+<tr><td>Public website (PWeb)</td><td><code>UG-01</code>, <code>UG-03</code>, <code>UG-07</code></td><td>Programme info, institutional content</td><td>Hub experience — task-based IA, decision-support tools, canonical answers</td><td><code>PILLAR-02</code>, <code>PILLAR-01</code></td></tr>
+<tr><td>D2L Brightspace (LMS)</td><td><code>UG-02</code></td><td>Learning management</td><td>Integrated learning environment — connected to SIS and career data</td><td><code>PILLAR-02</code>, <code>PILLAR-03</code></td></tr>
+<tr><td>In4SIT (SIS)</td><td><code>UG-02</code></td><td>Student information system</td><td>Lifecycle data engine — powers personalisation and triggers across channels</td><td><code>PILLAR-01</code>, <code>PILLAR-03</code></td></tr>
+<tr><td>SharePoint</td><td><code>UG-06</code>, <code>UG-02</code></td><td>Intranet</td><td>Internal hub — deliberate entry architecture, SSO integration</td><td><code>PILLAR-02</code></td></tr>
+<tr><td>ReadyTalent</td><td><code>UG-02</code>, <code>UG-05</code></td><td>Career portal, IWSP matching</td><td>Integrated career ecosystem — connected to CRM and partner data</td><td><code>PILLAR-03</code></td></tr>
+<tr><td>SIT Connects (Salesforce)</td><td><code>UG-05</code>, internal</td><td>CRM</td><td>Unified identity layer — single source of truth for all relationship data</td><td><code>PILLAR-03</code></td></tr>
+</tbody></table>
+<div class="md-h2">## Opportunities — Learner</div>
+<div class="md-h3">### \`OPP-L01\`: Digital Wayfinding</div>
+<ul class="md-list">
+  <li><strong>Dimensions:</strong> <code>DIM-01</code> — Experience, <code>DIM-02</code> — Information</li>
+  <li><strong>Pillars:</strong> <code>PILLAR-02</code> — Omnichannel</li>
+  <li><strong>Description:</strong> Unified navigation taxonomy across all learner-facing channels. Task-based entry points organised around what learners need to do. Cross-platform breadcrumbs and wayfinding cues. Progressive disclosure — most relevant options first.</li>
+</ul>
+<div class="md-h3">### \`OPP-L02\`: Channel Clarity</div>
+<ul class="md-list">
+  <li><strong>Dimensions:</strong> <code>DIM-03</code> — Channels</li>
+  <li><strong>Pillars:</strong> <code>PILLAR-02</code> — Omnichannel</li>
+  <li><strong>Description:</strong> Channel role charter defining each platform's job. Routing standards — every post or email includes an explicit next step. Reduce accidental overlap between channels.</li>
+</ul>
+<div class="md-h3">### \`OPP-L03\`: Trust &amp; Privacy</div>
+<ul class="md-list">
+  <li><strong>Dimensions:</strong> <code>DIM-05</code> — Governance</li>
+  <li><strong>Pillars:</strong> <code>PILLAR-03</code> — CRM</li>
+  <li><strong>Description:</strong> Consent and privacy framework with clear opt-in/opt-out. Sender identity standards making the sending office explicit. Content ownership map with clear accountability. Community features with transparent data use.</li>
+</ul>
+<div class="md-h3">### \`OPP-L04\`: Platform Coherence</div>
+<ul class="md-list">
+  <li><strong>Dimensions:</strong> <code>DIM-04</code> — Systems</li>
+  <li><strong>Pillars:</strong> <code>PILLAR-02</code> — Omnichannel, <code>PILLAR-03</code> — CRM</li>
+  <li><strong>Description:</strong> Unified student home base. Cross-system data flow between In4SIT, XSite, ReadyTalent, SIT Connects. Lifecycle trigger engine using SIS milestone data.</li>
+</ul>
+<div class="md-h3">### \`OPP-L05\`: Community Engine</div>
+<ul class="md-list">
+  <li><strong>Dimensions:</strong> <code>DIM-03</code> — Channels, <code>DIM-04</code> — Systems</li>
+  <li><strong>Pillars:</strong> <code>PILLAR-02</code> — Omnichannel, <code>PILLAR-03</code> — CRM</li>
+  <li><strong>Description:</strong> Peer connection features with clear consent boundaries. Ambassador and creator systems for authentic peer proof. Interest-based community spaces with privacy-respecting defaults.</li>
+</ul>
+<div class="md-h2">## Opportunities — Industry</div>
+<div class="md-h3">### \`OPP-I01\`: Partner Intelligence Hub</div>
+<ul class="md-list">
+  <li><strong>Dimensions:</strong> <code>DIM-01</code> — Experience, <code>DIM-02</code> — Information</li>
+  <li><strong>Pillars:</strong> <code>PILLAR-03</code> — CRM</li>
+  <li><strong>Description:</strong> Unified partner view — single interface consolidating all relationship data. Cross-division relationship mapping and contact history. Partner profile dashboard with engagement timeline.</li>
+</ul>
+<div class="md-h3">### \`OPP-I02\`: Routing &amp; Ownership</div>
+<ul class="md-list">
+  <li><strong>Dimensions:</strong> <code>DIM-05</code> — Governance</li>
+  <li><strong>Pillars:</strong> <code>PILLAR-03</code> — CRM</li>
+  <li><strong>Description:</strong> Cross-division routing protocol. Accountability charter for partner engagement. Coordinated outreach calendar to prevent partner fatigue.</li>
+</ul>
+<div class="md-h3">### \`OPP-I03\`: Partner Segmentation</div>
+<ul class="md-list">
+  <li><strong>Dimensions:</strong> <code>DIM-03</code> — Channels</li>
+  <li><strong>Pillars:</strong> <code>PILLAR-03</code> — CRM</li>
+  <li><strong>Description:</strong> Segment-driven engagement tiers. Differentiated communication cadences by partner segment.</li>
+</ul>
+<div class="md-h3">### \`OPP-I04\`: Responsiveness Engine</div>
+<ul class="md-list">
+  <li><strong>Dimensions:</strong> <code>DIM-04</code> — Systems</li>
+  <li><strong>Pillars:</strong> <code>PILLAR-01</code> — AI, <code>PILLAR-03</code> — CRM</li>
+  <li><strong>Description:</strong> Automated follow-up triggers after partner interactions. SLA-driven response tracking.</li>
+</ul>
+<div class="md-h3">### \`OPP-I05\`: Insight &amp; Support Layer</div>
+<ul class="md-list">
+  <li><strong>Dimensions:</strong> <code>DIM-01</code> — Experience, <code>DIM-02</code> — Information</li>
+  <li><strong>Pillars:</strong> <code>PILLAR-01</code> — AI, <code>PILLAR-03</code> — CRM</li>
+  <li><strong>Description:</strong> Partner-facing data dashboards. Self-service access to reports and engagement history.</li>
+</ul>
+<div class="md-h3">### \`OPP-I06\`: Personalisation Engine</div>
+<ul class="md-list">
+  <li><strong>Dimensions:</strong> <code>DIM-03</code> — Channels, <code>DIM-04</code> — Systems, <code>DIM-05</code> — Governance</li>
+  <li><strong>Pillars:</strong> <code>PILLAR-01</code> — AI, <code>PILLAR-03</code> — CRM</li>
+  <li><strong>Description:</strong> Behaviour-driven content adaptation. Consent-managed data sharing between partner-facing systems.</li>
+</ul>
+<div class="md-h2">## ACCS Lifecycle</div>
+<div class="md-p">The ACCS lifecycle operates across all five dimensions, ensuring communications are designed for the stage the user is in.</div>
+<table class="md-table"><thead><tr><th>Stage</th><th>Purpose</th><th>User State</th><th>Communication Focus</th></tr></thead><tbody>
+<tr><td><strong>Activate</strong></td><td>Create awareness and initial interest</td><td>Unaware or passively aware of SIT</td><td>Brand visibility, programme discovery, social proof. Channels: TikTok, Instagram, PWeb SEO</td></tr>
+<tr><td><strong>Consider</strong></td><td>Support active evaluation and comparison</td><td>Actively researching, comparing options</td><td>Programme details, eligibility tools, student stories, canonical answers. Channels: PWeb, EDM, Open House</td></tr>
+<tr><td><strong>Commit</strong></td><td>Enable decision and action</td><td>Ready to apply or engage</td><td>Application guidance, fee scenarios, deadline reminders, conversion CTAs. Channels: PWeb, EDM, Telegram</td></tr>
+<tr><td><strong>Sustain</strong></td><td>Maintain and deepen engagement</td><td>Enrolled, graduated, or partnered</td><td>Lifecycle communications, career support, alumni networking, partner relationship management. Channels: EDM, LinkedIn, portals</td></tr>
+</tbody></table>
+<div class="md-h2">## Evidence Base</div>
+<div class="md-h3">### Research Statistics</div>
+<ul class="md-list">
+  <li>BCG 2026: AI is a "once-in-a-generation opportunity" for higher education institutions ready to pursue end-to-end transformation</li>
+  <li>McKinsey: Organisations excelling at personalisation generate <strong>40% more revenue</strong> than average performers</li>
+  <li>McKinsey: <strong>76% of customers</strong> expect personalised interactions; <strong>71%</strong> say generic service frustrates them</li>
+  <li>McKinsey: Organisations redesigning workflows alongside AI deployment see <strong>3.6× greater EBIT impact</strong> than those layering technology onto existing processes</li>
+  <li>McKinsey: AI-powered "next best experience" capability enhances satisfaction <strong>15–20%</strong>, increases revenue <strong>5–8%</strong>, and reduces cost to serve <strong>20–30%</strong></li>
+  <li>Bain: True omnichannel strategies yield <strong>23× higher customer satisfaction</strong> compared to disconnected multichannel support</li>
+</ul>
+<div class="md-h3">### Sources</div>
+<ul class="md-list">
+  <li>SIT Phase 2: Trends Analysis, Stakeholder Insights (Learners and Industry Partners), Digital Platforms Review, Social &amp; EDM Review, Systems Review, Analysis Framework. Aleph Labs, 2025–2026.</li>
+  <li>McKinsey &amp; Company: "The State of AI," 2025; "The Value of Getting Personalisation Right," 2024; "Next Best Experience," 2024.</li>
+  <li>Boston Consulting Group: "How AI Can Help Higher Education Capture a Once-in-a-Generation Opportunity," 2026.</li>
+  <li>Bain &amp; Company: Customer Experience Transformation and Omnichannel Strategy Research, 2025.</li>
+  <li>Deloitte: "2025 Higher Education Trends," Center for Higher Education Excellence.</li>
+</ul>
+<div class="md-h2">## Landscape Comparators</div>
+<table class="md-table"><thead><tr><th>Institution</th><th>Key Practice</th><th>Relevance to SIT</th></tr></thead><tbody>
+<tr><td>NUS</td><td>Integrated student portal with single sign-on, AI chatbot for enquiries, personalised dashboard</td><td>Benchmark for <code>DIM-04</code> — Systems and <code>PILLAR-01</code> — AI</td></tr>
+<tr><td>NTU</td><td>Omnichannel campaign orchestration, lifecycle-based EDM segmentation</td><td>Benchmark for <code>PILLAR-02</code> — Omnichannel and <code>DIM-03</code> — Channels</td></tr>
+<tr><td>SMU</td><td>CRM-driven alumni engagement, industry partner portal with relationship tracking</td><td>Benchmark for <code>PILLAR-03</code> — CRM and <code>OPP-I01</code> — Partner Intelligence Hub</td></tr>
+<tr><td>Olin College</td><td>Task-based website IA organised around student decisions, not departments</td><td>Benchmark for <code>DIM-01</code> — Experience and <code>DIM-02</code> — Information</td></tr>
+</tbody></table>
+<div class="md-h2">## Key Stakeholder Insights</div>
+<div class="md-h3">### DTO (Digital Transformation Office)</div>
+<ul class="md-list">
+  <li>"One portal, one login" is the strategic direction</li>
+  <li>Phased SSO rollout connecting SharePoint, D2L Brightspace, In4SIT, and CRM</li>
+  <li>Service catalogue identified as the "closest organising artifact to map services across the student journey"</li>
+</ul>
+<div class="md-h3">### CIT (Centre for IT)</div>
+<ul class="md-list">
+  <li>Cross-system behaviour stitching is technically feasible but requires governance alignment</li>
+  <li>LMS traffic patterns (165K Google vs 10K intranet) indicate opportunity for deliberate entry architecture</li>
+  <li>Identity layer connecting existing systems is the foundation for personalisation</li>
+</ul>
+<div class="md-h3">### MARCOM (Marketing &amp; Communications)</div>
+<ul class="md-list">
+  <li>Channel overlap across website, app, portal, and EDMs creates duplication risk</li>
+  <li>"Without clear boundaries and rules for what goes where, any new channel can increase duplication and noise"</li>
+  <li>Subject-line labelling and sender identity standards needed for EDM trust</li>
+</ul>
+<div class="md-h3">### Faculty &amp; Programme Leads</div>
+<ul class="md-list">
+  <li>Content ownership is distributed — divisions own their content and processes</li>
+  <li>Shared standards (routing protocols, update cadences) needed to complement distributed ownership</li>
+  <li>Decision-support tools at high-intent moments would reduce repetitive enquiry handling</li>
+</ul>
+<div class="md-h3">### Learners (from user research)</div>
+<ul class="md-list">
+  <li>Students rely on seniors and classmates as primary navigation aid — informal networks fill gaps where guided navigation is absent</li>
+  <li>Privacy matters — students are open to sharing but want control over what, how, and when</li>
+  <li>Discovery is answer-first — key facts expected instantly via search and social</li>
+  <li>Peer proof (student stories, ambassador content) is more trusted than institutional messaging</li>
+</ul>
+<div class="md-h3">### Industry Partners (from user research)</div>
+<ul class="md-list">
+  <li>Cross-division engagement creates partner fatigue when contacts are uncoordinated</li>
+  <li>Single point of contact or unified relationship view is the top request</li>
+  <li>Self-service access to reports and engagement history would reduce friction</li>
+  <li>Segmented communication cadences preferred over one-size-fits-all outreach</li>
+</ul>
+<div class="md-h2">## Trends</div>
+<table class="md-table"><thead><tr><th>#</th><th>Trend</th><th>Implication for SIT</th></tr></thead><tbody>
+<tr><td>T01</td><td><strong>Task-based information architecture</strong> — Users organise around decisions ("Can I get in?"), not departments</td><td>Website IA should map to user tasks. Affects <code>DIM-01</code>, <code>DIM-02</code></td></tr>
+<tr><td>T02</td><td><strong>Answer-first discovery</strong> — Users expect instant canonical answers via search and social</td><td>Canonical answer management across all channels. Affects <code>DIM-02</code>, <code>DIM-03</code></td></tr>
+<tr><td>T03</td><td><strong>Privacy-forward engagement</strong> — Users expect visible control over their data</td><td>Consent architecture and opt-in defaults. Affects <code>DIM-05</code></td></tr>
+<tr><td>T04</td><td><strong>AI-augmented service</strong> — AI chatbots and virtual assistants handling high-frequency queries</td><td>Virtual assistant for fees, deadlines, eligibility. Affects <code>PILLAR-01</code></td></tr>
+<tr><td>T05</td><td><strong>Lifecycle personalisation</strong> — Communications triggered by lifecycle milestones, not broadcast schedules</td><td>Segment- and milestone-based triggers using SIS data. Affects <code>PILLAR-01</code>, <code>PILLAR-03</code></td></tr>
+<tr><td>T06</td><td><strong>Omnichannel orchestration</strong> — Channels with explicit roles and designed handoffs</td><td>Channel role charter with routing standards. Affects <code>PILLAR-02</code>, <code>DIM-03</code></td></tr>
+<tr><td>T07</td><td><strong>Platform-native content</strong> — Content designed for each platform's native format, not repurposed</td><td>TikTok-native Q&amp;A, carousel explainers, one-glance captions. Affects <code>DIM-03</code></td></tr>
+<tr><td>T08</td><td><strong>Unified identity layers</strong> — SSO and cross-system data stitching</td><td>Single login, deliberate entry architecture. Affects <code>DIM-04</code>, <code>PILLAR-03</code></td></tr>
+<tr><td>T09</td><td><strong>CRM as engagement backbone</strong> — CRM powering all personalised communications</td><td>SIT Connects (Salesforce) as single source of truth. Affects <code>PILLAR-03</code></td></tr>
+</tbody></table>`
     },
     '/brand.md': {
       name: '/docs/brand.md',
-      content: `<div class="md-h1"># Brand Playbook — SIT 2026</div>
-<div class="md-p">The specification sheet for how SIT looks, speaks, and shows up in the world. Built around one idea: <strong>We create impact, together.</strong></div>
-<hr class="md-hr">
-<div class="md-h2">## Vision &amp; Positioning</div>
+      content: `<div class="md-h1"># Our Brand</div>
+<div class="md-h2">## Overview</div>
+<div class="md-p">This document is SIT's brand specification — the exact rules for verbal identity, visual identity, and communication application. It covers the tagline system, communication pillars, audience-specific messaging, keywords, tone of voice, logo usage, colour palette, typography, photography direction, and social media guidelines.</div>
+<div class="md-p">Our Brand is the spec sheet: exact colours, fonts, voice, materials. It is the translation of U4I positioning (u4i.md) into executable rules. Agents producing or evaluating SIT communications should treat this document as the compliance standard.</div>
+<div class="md-p">Audience identifiers <code>AUD-01</code> through <code>AUD-05</code> are shared with u4i.md — refer there for full audience profiles.</div>
+<div class="md-p">Source: SIT Brand Guidelines 2026 (v5, dated 2026-04-13).</div>
+<div class="md-h2">## Tagline</div>
+<div class="md-p"><strong>Tagline:</strong> We create impact, together.</div>
+<div class="md-p">The tagline is SIT's brand promise in compressed form: education that produces outcomes, built in collaboration between learners, the institution, and industry.</div>
+<div class="md-p"><strong>Usage rules:</strong></div>
 <ul class="md-list">
-  <li><strong>Vision</strong> — Be cemented as the "University for Industry" (our North Star for the next 10 years)</li>
-  <li><strong>Proposition</strong> — The University for Industry</li>
-  <li><strong>Brand positioning</strong> — Where future leaders create impact with industry</li>
-  <li><strong>Tagline</strong> — We create impact, together.</li>
-  <li><strong>SIT advantage</strong> — Lifelong &amp; Authentic Learning, Industry, Impact</li>
+  <li>"together" is always styled in SIT Red (<code>COL-01</code>, #DA291C) on white or light backgrounds</li>
+  <li>The full stop is always included — it reads as one complete thought, not a fragment</li>
+  <li>The red full stop blends with "together" so the eye reads smoothly through the sentence as a single statement</li>
+  <li>Do not break the tagline across lines if avoidable</li>
+  <li>Do not abbreviate or paraphrase the tagline in branded communications</li>
 </ul>
-<div class="md-h2">## Brand Promise</div>
-<div class="md-p">As the University for Industry, SIT stands for education that holds up in the real world. We maximise the potential of our learners and innovate with industry, focused on outcomes through applied learning, research and community — so as to contribute to the economy and society.</div>
+<div class="md-p"><strong>Tagline anatomy:</strong></div>
+<ul class="md-list">
+  <li><strong>"We create"</strong> — Active, first-person plural. SIT speaks as a community, not an institution.</li>
+  <li><strong>"impact"</strong> — The measure of SIT's work. Not knowledge transfer, not credentials — impact.</li>
+  <li><strong>"together"</strong> — The collaborative model: learners, SIT, industry. Red emphasis makes this the emotional core of the line.</li>
+</ul>
 <div class="md-h2">## Communication Pillars</div>
+<div class="md-p">SIT's messaging is organised around three communication pillars. Every piece of branded communication should connect to at least one pillar. Pillar identifiers here (<code>CPILLAR-01</code> through <code>CPILLAR-03</code>) are distinct from the FoC strategic pillars defined in foc.md.</div>
+<div class="md-h3">### \`CPILLAR-01\`: Lifelong, Authentic Learning</div>
+<div class="md-p">SIT provides specialised, interdisciplinary programmes offering learners clear, structured paths to success — combining technical expertise with industry-relevant, transferable skills. Through real-world projects and experience in industry, students transition from education to meaningful, lasting careers.</div>
+<div class="md-p"><strong>Messages under <code>CPILLAR-01</code>:</strong></div>
 <ul class="md-list">
-  <li><strong>Lifelong &amp; Authentic Learning</strong> — We provide clear pathways to industry success. Learners grow through real-world projects, industry-relevant skills, and programmes co-designed for the real world.</li>
-  <li><strong>Industry</strong> — We help industry solve for tomorrow while preparing learners for it. Partnerships connect us with companies who understand where markets are heading.</li>
-  <li><strong>Impact</strong> — We continually drive change in industry and society. Through CET courses, applied work, and market-ready products, SIT helps organisations improve and scale.</li>
+  <li><strong><code>MSG-01</code> — Clear pathways to industry success:</strong> SIT's specialised and interdisciplinary programmes offer learners clear, structured paths to success — combining technical expertise with industry-relevant, transferable skills. Through real-world projects and experience in industry, students can seamlessly transition from education to meaningful careers.</li>
 </ul>
-<div class="md-h2">## Audiences</div>
 <ul class="md-list">
-  <li><strong>CETs</strong> — Working adults balancing career, family, and time. Speak with practical tones. Show programmes that are flexible <em>and</em> finishable.</li>
-  <li><strong>PETs</strong> — Fresh poly/JC graduates seeking applied degrees. Emphasise employment outcomes, industry exposure, and specialised technical build-up.</li>
-  <li><strong>Parents</strong> — Outcome-focused. Lead with clear pathways from study to industry roles.</li>
-  <li><strong>Industry</strong> — Build capability pipelines that reduce onboarding time.</li>
-  <li><strong>Alumni</strong> — Stay connected to the SIT network; keep learning relevant to work.</li>
+  <li><strong><code>MSG-04</code> — Leaders through soft skills applied with technical proficiency:</strong> SIT's IRSF builds a foundation of technical proficiency and essential soft skills, empowering graduates to drive change, lead teams, and solve real-world problems. SIT's support and the tech foundations it provides help graduates set change in motion.</li>
 </ul>
-<div class="md-h2">## Tone of Voice</div>
-<div class="md-h3">### Our voice is</div>
+<div class="md-h3">### \`CPILLAR-02\`: Industry</div>
+<div class="md-p">SIT's extensive industry partnerships connect learners with companies that understand where the market is heading and what it demands. Together, SIT co-creates education programmes that equip learners with the skills companies need — helping them enter the workforce, grow within it, or pivot into new careers with confidence.</div>
+<div class="md-p"><strong>Messages under <code>CPILLAR-02</code>:</strong></div>
 <ul class="md-list">
-  <li>Confident · Authentic · Forward-looking</li>
-  <li>Inclusive · Approachable · Purposeful · Industry-relevant</li>
+  <li><strong><code>MSG-02</code> — Help industry solve for tomorrow while preparing learners for it:</strong> SIT's extensive industry partnerships connect learners with companies that understand where the market is heading and what it demands. Together, SIT creates education programmes that equip learners with the skills companies need, helping them enter the workforce, grow within it, or pivot into new careers.</li>
 </ul>
-<div class="md-h3">### Our voice is not</div>
 <ul class="md-list">
-  <li>Elitist · Overly academic · Detached · Abstract</li>
-  <li>Jargon-heavy · Bureaucratic · Impersonal</li>
+  <li><strong><code>MSG-05</code> — Help industry build the skills it needs, at scale:</strong> By scaling Competency-based Education (CBE) through stackable, industry-relevant competency blocks, SIT helps industry build broader and more responsive talent pipelines — by developing talent across different career stages, whether through fresh graduates, upskillers, or career switchers.</li>
 </ul>
-<div class="md-h3">### Example — rewrite in the SIT voice</div>
+<div class="md-h3">### \`CPILLAR-03\`: Impact</div>
+<div class="md-p">SIT supports change by educating learners and helping industry act on what it needs next. Through technical CET courses, applied work on industry processes, and scale innovations, SIT helps organisations improve operations for industry and society.</div>
+<div class="md-p"><strong>Messages under <code>CPILLAR-03</code>:</strong></div>
 <ul class="md-list">
-  <li><strong>Not this:</strong> "Missing a deadline isn't fun. Don't forget to check your course portal regularly so you don't miss important updates."</li>
-  <li><strong>This:</strong> "Stay ahead. Your updates and deadlines are ready on your course portal."</li>
+  <li><strong><code>MSG-03</code> — Continually drive change in industry and society:</strong> SIT supports change by educating learners and helping industry act on what comes next. Through technical CET courses, applied work on industry processes, and scale innovations, SIT helps organisations improve operations and scale innovations for industry and society.</li>
+</ul>
+<ul class="md-list">
+  <li><strong><code>MSG-06</code> — Show how education and innovation can lead to more sustainable outcomes:</strong> Sustainability is built into teaching, upskilling, research, and campus design. Learners have access to sustainability knowledge through flexible courses, while our Punggol Campus puts sustainable innovation into practice. Learning at SIT is not only theoretical — it is applied, and it continues after graduates leave.</li>
+</ul>
+<div class="md-h2">## Audience Messaging</div>
+<div class="md-p">SIT communicates differently to each of its five audience groups. The following frameworks guide how to reach each group.</div>
+<div class="md-h3">### \`AUD-01\`: CET Learners</div>
+<div class="md-p">Behind every CET learner is an employer, an HR manager, or an industry partner who saw a gap and acted on it. SIT's programmes are built around real workforce challenges, and communication speaks to both sides of that decision — what changes for the person, and what that change means for the organisation.</div>
+<div class="md-p"><strong>Communicate with practical tones:</strong></div>
+<div class="md-p">CET learners are working adults balancing work, family, and time. They respond to learning that feels realistic within life's commitments. Tone should be direct and grounded; never motivational-for-its-own-sake. Acknowledge commitments and time pressure without dramatisation. Make SIT's support and expectations clear so learners feel in control.</div>
+<div class="md-p"><strong>Show that programmes are not just flexible, but finishable:</strong></div>
+<div class="md-p">CETs know life does not pause for learning. Choose programmes that fit into real weeks, with milestones they can commit to, and outcomes they can reach — not just flexibility to claim.</div>
+<div class="md-p"><strong>Step into their decision-making shoes:</strong></div>
+<ul class="md-list">
+  <li><strong>Relevance</strong> — Is this connected to my work or next step, or is it general interest?</li>
+  <li><strong>Feasibility</strong> — Can I actually complete this with my schedule, energy, and obligations?</li>
+  <li><strong>Credibility</strong> — Are the learnings substantiated, and will they be recognised?</li>
+  <li><strong>Outcome</strong> — What will change after I enrol, and how soon will I feel it?</li>
+</ul>
+<div class="md-h3">### \`AUD-02\`: PET Learners</div>
+<ul class="md-list">
+  <li>Graduate with experience that employers recognise</li>
+  <li>Get industry exposure early to build confidence</li>
+  <li>Prepare for careers that exist now — and those yet to be created</li>
+</ul>
+<div class="md-h3">### \`AUD-03\`: Parents</div>
+<ul class="md-list">
+  <li>A degree that prepares your child for real working life</li>
+  <li>Clear pathways from study to roles in industry</li>
+  <li>A reputable university with industry-backed programmes</li>
+  <li>Graduates leave knowing how to learn, unlearn, and relearn</li>
+</ul>
+<div class="md-h3">### \`AUD-04\`: Industry Partners</div>
+<ul class="md-list">
+  <li>Build capability pipelines that reduce onboarding time</li>
+  <li>Work with students who are trained to deliver from day one</li>
+  <li>Develop your workforce's capability at scale with SIT</li>
+</ul>
+<div class="md-h3">### \`AUD-05\`: Alumni</div>
+<ul class="md-list">
+  <li>Stay connected to the SIT network in industry</li>
+  <li>Keep growing with learnings relevant to your current work</li>
+  <li>Upgrade your skills without stepping away from your career</li>
 </ul>
 <div class="md-h2">## Keywords</div>
+<div class="md-p">These words reflect who SIT is — The University for Industry. Use them as vocabulary guardrails, not an exhaustive list. Prioritise them naturally; they fit best when they are true. Do not use all of them everywhere — choose the ones that fit the specific communication context.</div>
+<div class="md-h3">### \`KW-LAL\`: Lifelong &amp; Authentic Learning</div>
+<div class="md-p">Terms that articulate SIT's core differentiators — these are the terms that articulate SIT as the University for Industry for learners:</div>
+<div class="md-p">Lifelong learning · Continuous growth · Real-world · Hands-on · Experiential · Future-ready · Adaptive · Resilient · Purposeful · Relevant</div>
+<div class="md-h3">### \`KW-IND\`: Industry</div>
+<div class="md-p">Terms that speak to SIT's deep industry integration and co-creation model:</div>
+<div class="md-p">Enterprise · Partnership · Collaboration · Co-create · Work-study · Applied learning · Applied research · Innovation · Capability · Expertise · Solution-driven · Practice-led</div>
+<div class="md-h3">### \`KW-IMP\`: Impact</div>
+<div class="md-p">Terms that express SIT's measurable outcomes for learners, industry, and society:</div>
+<div class="md-p">Deliver · Achieve · Advance · Drive · Build · Create · Transform · Progress · Results · Outcomes · Measurable · Societal</div>
+<div class="md-h2">## Tone of Voice</div>
+<div class="md-p">Audiences should recognise SIT's brand voice as confident, authentic, and forward-looking — defined by its industry relevance, focus on real-world impact, and inclusive community spirit. SIT communicates with clarity and purpose, reflecting its identity as The University for Industry.</div>
+<div class="md-h3">### Voice Attributes</div>
+<table class="md-table"><thead><tr><th>SIT's voice IS</th><th>SIT's voice is NOT</th></tr></thead><tbody>
+<tr><td>Confident</td><td>Elitist</td></tr>
+<tr><td>Authentic</td><td>Overly academic</td></tr>
+<tr><td>Forward-looking</td><td>Detached</td></tr>
+<tr><td>Inclusive</td><td>Abstract</td></tr>
+<tr><td>Approachable</td><td>Jargon-heavy</td></tr>
+<tr><td>Purposeful</td><td>Bureaucratic</td></tr>
+<tr><td>Industry-relevant</td><td>Impersonal</td></tr>
+</tbody></table>
+<div class="md-h3">### Voice in Practice</div>
+<div class="md-p"><strong>Not:</strong> "Missing a deadline isn't fun. Don't forget to check your course portal regularly so you don't miss important updates."</div>
+<div class="md-p"><strong>Rather:</strong> "Stay ahead. Your updates and deadlines are ready on your course portal."</div>
+<div class="md-p"><strong>Not:</strong> "Whether you're exploring new interests, building industry connections, or looking to grow beyond the classroom, SIT offers a wide range of opportunities to support your journey. Simply reach out to our team to learn more."</div>
+<div class="md-p"><strong>Rather:</strong> "Your journey, your pace. We've got the people and the tools to help you move forward, on your terms."</div>
+<div class="md-p"><strong>Writing principles:</strong></div>
 <ul class="md-list">
-  <li><strong>Lifelong &amp; Authentic Learning</strong> — lifelong learning, continuous growth, real-world, hands-on, experiential, future-ready, adaptive, resilient, purposeful, relevant</li>
-  <li><strong>Industry</strong> — enterprise, partnership, collaboration, co-create, work-study, applied learning, applied research, innovation, capability, expertise, solution-driven, practice-led</li>
-  <li><strong>Impact</strong> — deliver, achieve, advance, drive, build, create, transform, progress, results, outcomes, measurable, societal</li>
-</ul>
-<div class="md-h2">## Visual Identity</div>
-<div class="md-h3">### Primary Colours</div>
-<ul class="md-list">
-  <li><strong>Zest Red</strong> — #DA291C · RGB 218 41 28 · PANTONE 485C (aspirations, vibrancy)</li>
-  <li><strong>Dynamic Black</strong> — #27251F · RGB 39 37 31 · PANTONE BLACK C (professional, forward-thinking)</li>
-  <li><strong>White</strong> — #FFFFFF · PANTONE 000C (clarity, openness)</li>
-</ul>
-<div class="md-h3">### Typography</div>
-<ul class="md-list">
-  <li><strong>IBM Plex Sans</strong> — headings &amp; body. Clarity, hierarchy, professional &amp; approachable.</li>
-  <li><strong>IBM Plex Mono</strong> — eyebrows &amp; labels. Technical precision without overpowering layout.</li>
-  <li><strong>Noto Sans SC / TC</strong> — Simplified &amp; Traditional Chinese. Harmonises with IBM Plex Sans.</li>
-</ul>
-<div class="md-h3">### Focus Mark</div>
-<div class="md-p">SIT's signature visual device — a red highlight block set at a <strong>1° angle</strong>. It is <em>not decorative; it is directional</em>. Used to spotlight a key word or short phrase (max four words), anchor headlines, create visual rhythm, and mark moments of change.</div>
-<ul class="md-list">
-  <li>Always appears in Zest Red with white text inside.</li>
-  <li>Reserved for headings &amp; subheadings — never on the tagline.</li>
-  <li>Never distort the angle, use unapproved colours, or apply decoratively.</li>
-</ul>
-<div class="md-h3">### Photography</div>
-<ul class="md-list">
-  <li><strong>Is:</strong> practical, people-centred, authentic, professional, mixing adult learners with younger students.</li>
-  <li><strong>Is not:</strong> polished for show, abstract, intimidating, or purely academic.</li>
-  <li>Three pillars: (1) Lifelong &amp; Authentic Learning — the internal experience, (2) Industry — professional context, tools, technical immersion, (3) Impact — tangible evidence of contribution and progress.</li>
+  <li>Active voice, short sentences, first-person plural ("we", "our")</li>
+  <li>Lead with outcomes, not process</li>
+  <li>Write to the person, not the policy</li>
+  <li>Avoid passive constructions and hedging language</li>
+  <li>Industry-specific terminology is appropriate but must remain clear and purposeful</li>
+  <li>Spell out acronyms in full on first mention; acceptable shorthand thereafter</li>
 </ul>
 <div class="md-h2">## Logo</div>
-<div class="md-p">Two boxes — Zest Red and Dynamic Black — merged with tilts to create a fluid, dynamic form. The four red triangles represent the collaborative model between SIT, Overseas University Partners, Industry Partners, and Students. The "I" holds central position; the red dot symbolises Singapore.</div>
-<hr class="md-hr">
-<div class="md-p">Source: <span class="md-link">SIT Brand Guidelines 2026</span> (52-page playbook). Click the Brand Playbook card on the index to read the full document.</div>`
+<div class="md-h3">### \`LOGO-PRIMARY\`: Primary Logo</div>
+<div class="md-p">SIT's full-colour logo consists of two merged boxes — Zest Red and Dynamic Black — creating a fluid, dynamic form. This reflects SIT's ability to stay relevant and nimble, meet challenges of a dynamic education landscape, and position SIT as a professional, forward-thinking institute.</div>
+<div class="md-p">The four red triangles represent the collaborative model between SIT, Overseas University Partners, Industry Partners, and Students — coming together as catalysts for Singapore's economic future.</div>
+<div class="md-p">The letter "i" in the logotype occupies a position of central importance, emphasising SIT's focus on applied learning, progress, and fulfilment for its students. The red dot symbolises Singapore, where the best degree programmes — along with those from around the world — are now housed under SIT.</div>
+<div class="md-p"><strong>Logo forms:</strong></div>
+<ul class="md-list">
+  <li><strong>Logomark:</strong> Full SIT icon + wordmark — primary form for all branded applications</li>
+  <li><strong>Wordmark only:</strong> Text only; secondary use</li>
+  <li><strong>Icon only (<code>LOGO-MARK</code>):</strong> For tight perimeters or space-constrained applications (collar pins, pens, lanyards, etc.)</li>
+</ul>
+<div class="md-p"><strong>Colour variants:</strong></div>
+<ul class="md-list">
+  <li><strong>Primary:</strong> Full colour against white or light-coloured background</li>
+  <li><strong>Reversed dark:</strong> White/red reversed logo against black or dark backgrounds</li>
+  <li><strong>Reversed red:</strong> White/dark reversed logo against SIT Red background (only applicable to red)</li>
+</ul>
+<div class="md-p"><strong>Clearance rule:</strong> Minimum clear space = 0.5X on all sides, where X = the height of the Dynamic Black box in the logomark.</div>
+<div class="md-p"><strong>Minimum size:</strong></div>
+<ul class="md-list">
+  <li><strong>Print:</strong> 10mm</li>
+  <li><strong>Web:</strong> 40px</li>
+</ul>
+<div class="md-p"><strong>Colours are fixed — never:</strong></div>
+<ul class="md-list">
+  <li>Swap or alternate logo colours</li>
+  <li>Apply gradients</li>
+  <li>Use the old single-colour logo version</li>
+  <li>Change the colour of individual elements</li>
+</ul>
+<div class="md-h3">### \`LOGO-NAMELABEL\`: Name Label</div>
+<div class="md-p">Only Applied Research Centres may place a name label below the SIT logo.</div>
+<ul class="md-list">
+  <li>Name label placed directly below the SIT logo only</li>
+  <li>Used in its entirety — no other logos or icons added to it</li>
+  <li>Only Avenir typeface for the name label</li>
+  <li>The name label must not be bigger than the words "Singapore Institute of Technology"</li>
+  <li>Must be in Title Case</li>
+  <li>Clear space rules apply (0.5X on all sides)</li>
+  <li>Minimum size: 10mm print / 40px web</li>
+</ul>
+<div class="md-h3">### \`LOGO-SITLEARN\`: SITLearn Sub-logo</div>
+<div class="md-p">The SITLearn logo was established in 2017 and is widely recognised by industry as synonymous with adult learning and excellence. It is the only SIT sub-logo approved by the President.</div>
+<ul class="md-list">
+  <li>Full colour on white or light-coloured backgrounds</li>
+  <li>Reversed logo for dark-coloured backgrounds</li>
+  <li>Lock-up size and ratio must not be altered</li>
+  <li>Rules mirror the primary logo: no colour swaps, no gradients, no stretching or distortion</li>
+</ul>
+<div class="md-h3">### Logo Improper Usage</div>
+<div class="md-p">Components of the logo should remain in specified proportions and not be edited, changed, rotated, or enhanced in any way. Never:</div>
+<ul class="md-list">
+  <li>Move elements around relative to each other</li>
+  <li>Change colours of individual logo elements</li>
+  <li>Use wrong colour codes</li>
+  <li>Skew or slant the logo</li>
+  <li>Stretch or distort the logo</li>
+  <li>Apply gradients to any element</li>
+  <li>Place the logo on busy or clashing backgrounds where it loses legibility</li>
+</ul>
+<div class="md-h2">## Colour System</div>
+<div class="md-h3">### Primary Colours</div>
+<div class="md-p">Primary colours must be adhered to exactly and should not be swapped or alternated. Gradients must never be applied.</div>
+<table class="md-table"><thead><tr><th>ID</th><th>Name</th><th>HEX</th><th>RGB</th><th>CMYK</th><th>Pantone</th></tr></thead><tbody>
+<tr><td><code>COL-01</code></td><td>SIT Red</td><td>#DA291C</td><td>R218 G41 B28</td><td>C0 M95 Y100 K0</td><td>485 C</td></tr>
+<tr><td><code>COL-02</code></td><td>Dynamic Black</td><td>#27251F</td><td>R39 G37 B31</td><td>C0 M0 Y0 K100</td><td>Black C</td></tr>
+<tr><td><code>COL-03</code></td><td>White</td><td>#FFFFFF</td><td>R255 G255 B255</td><td>C0 M0 Y0 K0</td><td>000 C</td></tr>
+</tbody></table>
+<div class="md-p"><code>COL-01</code> SIT Red is used for: the word "together" in the tagline, the Focus Mark, the four red triangles in the logo, and key emphasis in communications.</div>
+<div class="md-p"><code>COL-02</code> Dynamic Black is the primary text and background colour — grounding all communications with authority and legibility.</div>
+<div class="md-h3">### Secondary Colours</div>
+<div class="md-p">Secondary colours complement the primary palette for illustrations, icons, backgrounds, and design accents. They may appear in headings when used purposefully. They do not replace primary colours in core brand applications.</div>
+<table class="md-table"><thead><tr><th>HEX</th><th>RGB</th><th>Pantone</th><th>Use</th></tr></thead><tbody>
+<tr><td>#912F46</td><td>R145 G47 B70</td><td>7637 C</td><td>Dark warm accent</td></tr>
+<tr><td>#FABBCB</td><td>R250 G187 B203</td><td>182 C</td><td>Light warm accent</td></tr>
+<tr><td>#425563</td><td>R66 G85 B99</td><td>7545 C</td><td>Dark cool neutral</td></tr>
+<tr><td>#B9D9EB</td><td>R185 G217 B235</td><td>290 C</td><td>Light cool neutral</td></tr>
+<tr><td>#897A27</td><td>R137 G122 B39</td><td>105 C</td><td>Dark olive</td></tr>
+<tr><td>#F2F0A1</td><td>R242 G240 B161</td><td>Yellow 0131 C</td><td>Light yellow</td></tr>
+<tr><td>#535486</td><td>R83 G84 B134</td><td>7673 C</td><td>Dark blue-violet</td></tr>
+<tr><td>#B6B8DC</td><td>R182 G184 B220</td><td>7444 C</td><td>Light blue-violet</td></tr>
+<tr><td>#44693D</td><td>R68 G105 B61</td><td>7743 C</td><td>Dark green</td></tr>
+<tr><td>#B9DCD2</td><td>R185 G220 B210</td><td>566 C</td><td>Light green</td></tr>
+</tbody></table>
+<div class="md-p"><em>Verify exact hex values against the source PDF before production use — secondary colour names were derived from on-screen rendering.</em></div>
+<div class="md-h2">## Focus Mark</div>
+<div class="md-p">The Focus Mark is SIT's proprietary visual device for highlighting key points, anchoring campaign headlines, and creating visual rhythm and hierarchy across all branded materials.</div>
+<div class="md-p"><strong>What it represents:</strong></div>
+<ul class="md-list">
+  <li>Clarity in complexity — cutting through noise to land the main idea</li>
+  <li>Momentum and action — a signal of progress, not decoration</li>
+  <li>Confidence and leadership — bold, decisive emphasis</li>
+</ul>
+<div class="md-p"><strong>What it does:</strong></div>
+<ul class="md-list">
+  <li>Spotlight a key word, phrase, or idea in a heading</li>
+  <li>Anchor campaign headlines and priority statements</li>
+  <li>Create clear visual hierarchy on a layout</li>
+  <li>Mark moments of change, action, or impact</li>
+</ul>
+<div class="md-p"><strong>Rules:</strong></div>
+<ul class="md-list">
+  <li><strong>Form:</strong> Set at a 1° angle — this angle must remain consistent across all applications; do not change or distort it</li>
+  <li><strong>Colour:</strong> Always SIT Red (<code>COL-01</code>); text within the Focus Mark must always be white</li>
+  <li><strong>Word count:</strong> Maximum 4 words per Focus Mark; never span full sentences or body copy</li>
+  <li><strong>Placement:</strong> Reserved for headings and subheadings only; never used on the SIT tagline</li>
+  <li><strong>Line breaking:</strong> May break across two lines if needed, provided total highlighted text does not exceed 4 words across both lines</li>
+  <li><strong>Do not:</strong> Change the angle, use unapproved colour combinations, or apply the Focus Mark decoratively or excessively</li>
+</ul>
+<div class="md-p"><strong>Correct usage:</strong></div>
+<ul class="md-list">
+  <li>Highlight key words or short phrases</li>
+  <li>Emphasise impact, action, or outcomes</li>
+  <li>Anchor headlines and priority statements</li>
+  <li>Create clear visual hierarchy</li>
+</ul>
+<div class="md-p"><strong>Incorrect usage:</strong></div>
+<ul class="md-list">
+  <li>Changing the angle or distorting the shape</li>
+  <li>Using unapproved colour combinations for the mark and text</li>
+  <li>Applying the Focus Mark to full sentences or body copy</li>
+  <li>Applying it decoratively across multiple elements without hierarchy rationale</li>
+</ul>
+<div class="md-h2">## Typeface</div>
+<div class="md-p">SIT's typeface system is built for cross-platform legibility and brand coherence. Do not use any fonts not described in these guidelines.</div>
+<div class="md-h3">### \`FONT-01\`: IBM Plex Sans — English, Primary</div>
+<div class="md-p">IBM Plex Sans is the default alphabet and digital typeface. Use whenever possible for English-language communications.</div>
+<ul class="md-list">
+  <li><strong>Usage:</strong> Headings and body text</li>
+  <li><strong>Role:</strong> Provides hierarchy and legibility with a professional, approachable tone</li>
+  <li><strong>Weights:</strong> Light, Regular, Medium, SemiBold, Bold (and italic variants for each)</li>
+  <li><strong>Download:</strong> IBM Plex Sans (Google Fonts / IBM)</li>
+</ul>
+<div class="md-h3">### \`FONT-02\`: IBM Plex Mono — English, Technical</div>
+<div class="md-p">IBM Plex Mono is used for eyebrows, labels, and technical call-outs.</div>
+<ul class="md-list">
+  <li><strong>Usage:</strong> Eyebrows and labels</li>
+  <li><strong>Role:</strong> Adds technical precision and structured contrast without overpowering the layout</li>
+  <li><strong>Weights:</strong> Light, Regular, Medium, SemiBold, Bold</li>
+  <li><strong>Download:</strong> IBM Plex Mono (Google Fonts / IBM)</li>
+</ul>
+<div class="md-h3">### \`FONT-03\`: Noto Sans SC — Simplified Chinese</div>
+<div class="md-p">Noto Sans SC is the designated typeface for Simplified Chinese communications.</div>
+<ul class="md-list">
+  <li><strong>Usage:</strong> Simplified Chinese headings and body text</li>
+  <li><strong>Role:</strong> Harmonises with IBM Plex Sans for a seamless, consistent bilingual visual experience</li>
+  <li><strong>Note:</strong> Do not substitute with other Chinese fonts not described in these guidelines</li>
+  <li><strong>Download:</strong> Noto Sans SC (Google Fonts)</li>
+</ul>
+<div class="md-h3">### \`FONT-04\`: Noto Sans TC — Traditional Chinese</div>
+<div class="md-p">Noto Sans TC is the designated typeface for Traditional Chinese communications.</div>
+<ul class="md-list">
+  <li><strong>Usage:</strong> Traditional Chinese headings and body text</li>
+  <li><strong>Role:</strong> Harmonises with IBM Plex Sans for seamless bilingual brand communications</li>
+  <li><strong>Note:</strong> Do not substitute with other Chinese fonts</li>
+  <li><strong>Download:</strong> Noto Sans TC (Google Fonts)</li>
+</ul>
+<div class="md-h2">## Photography</div>
+<div class="md-p">SIT's photography showcases the community through authentic moments, real learning experiences, and the impact learners and graduates make. Photography is always people-centred.</div>
+<div class="md-p"><strong>Photography IS:</strong></div>
+<ul class="md-list">
+  <li>Practical and people-centred — showing learning in real-world settings</li>
+  <li>Authentic and engaging — capturing genuine moments of collaboration and problem-solving</li>
+  <li>Professional and inspiring — reflecting industry relevance and career readiness</li>
+  <li>A visible mix of mature, working adult learners alongside younger students — reflecting SIT's lifelong learning mandate</li>
+</ul>
+<div class="md-p"><strong>Photography is NOT:</strong></div>
+<ul class="md-list">
+  <li>Polished for show or overly posed</li>
+  <li>Abstract, generic, or disconnected from real application</li>
+  <li>Intimidating, distant, or purely academic</li>
+</ul>
+<div class="md-h3">### Photography Pillars</div>
+<div class="md-p">Three content pillars guide all SIT photography. Every image should map to at least one of these.</div>
+<div class="md-p"><strong><code>PHOTO-01</code>: Lifelong, Authentic Learning</strong></div>
+<div class="md-p">Capture honest, human moments of curiosity and growth — students learning through experience, experimentation, and reflection. Focus on natural interactions, varied learning settings, and expressions that feel real, approachable, and personally meaningful.</div>
+<div class="md-p"><em>The internal experience — curiosity, growth, and the "human moment" of learning.</em></div>
+<div class="md-p"><strong><code>PHOTO-02</code>: Industry</strong></div>
+<div class="md-p">Capture environments where professionalism and applied skills come together. Show students and lifelong learners immersed in industry-relevant contexts — engaging with tools, technology, and collaborators in spaces that feel credible, focused, and outcome-driven.</div>
+<div class="md-p"><em>The context — professional environments, tools, and technical immersion.</em></div>
+<div class="md-p"><strong><code>PHOTO-03</code>: Impact</strong></div>
+<div class="md-p">Capture stories of contribution and progress — individuals and teams creating value beyond themselves. Focus on moments of achievement, collaboration, and purpose that communicate confidence, momentum, and positive change in action.</div>
+<div class="md-p"><em>The tangible evidence — finished products, large-scale implementation, and moments of real-world integration.</em></div>
+<div class="md-h2">## Social Media Guidelines</div>
+<div class="md-p">SIT's social media presence spans LinkedIn and Instagram as primary channels. Each platform has a distinct role and communication style. Refer to tone of voice and keyword guidelines (sections above) for all content.</div>
+<div class="md-h3">### \`SM-LI\`: LinkedIn</div>
+<div class="md-p">LinkedIn is SIT's professional platform. Content should be credible, insight-driven, and forward-looking — positioning SIT as a leader in applied learning and industry-integrated education.</div>
+<ul class="md-list">
+  <li><strong>Tone:</strong> Professional, confident, industry-relevant</li>
+  <li><strong>Acronyms:</strong> Spell out in full on first mention in captions; acceptable shorthand thereafter; industry-specific terminology is appropriate but must remain clear and purposeful</li>
+  <li><strong>Emojis:</strong> Use only where it genuinely enhances readability or tone; stick to neutral or professional emojis; no more than 1 per post; omitting entirely is also appropriate</li>
+</ul>
+<div class="md-h3">### \`SM-IG\`: Instagram</div>
+<div class="md-p">Instagram is SIT's most visual and conversational platform. Content should feel energetic, relatable, and inspiring — reflecting real stories and real impact.</div>
+<ul class="md-list">
+  <li><strong>Tone:</strong> Visual, energetic, relatable, conversational</li>
+  <li><strong>Acronyms:</strong> Spell out in full on first mention; avoid overly technical jargon — keep language accessible to a digitally native audience</li>
+  <li><strong>Emojis:</strong> Use sparingly and intentionally; support tone, do not replace words; 1–2 emojis per caption maximum; place at the end of sentences or captions</li>
+</ul>
+<div class="md-h3">### Post Composition Rules</div>
+<div class="md-p">All social media posts follow a consistent composition framework.</div>
+<div class="md-p"><strong>Text &amp; Image (square posts):</strong></div>
+<ul class="md-list">
+  <li>Square format with 48x48px safe zone for typography</li>
+  <li>Copy left-aligned to the margin</li>
+  <li>Focus Mark applied to highlight key phrases or the concluding sentiment of a quote</li>
+  <li>The logo appears in full colour; the copy avoids the edges of the frame</li>
+</ul>
+<div class="md-p"><strong>Stats &amp; Image:</strong></div>
+<ul class="md-list">
+  <li>Statistics paired with imagery</li>
+  <li>Copy left-aligned; Focus Mark may highlight key phrases within the copy</li>
+  <li>Statistics must always be supported by clear, factual context</li>
+</ul>
+<div class="md-p"><strong>Text / Stats / Quotes:</strong></div>
+<ul class="md-list">
+  <li>For quote posts: attribution (name, year of study, degree programme) placed directly below the quote</li>
+  <li>Focus Mark may highlight a key phrase within the quote</li>
+</ul>
+<div class="md-h3">### Stories</div>
+<ul class="md-list">
+  <li>Apply the same composition logic as square posts, adapted to vertical format</li>
+  <li>Do not place text too close to the top margin — allow adequate space for the profile icon, account name, and story progress bar</li>
+  <li>Copy aligns to one of four corners of the vertical tile (top-left, top-right, bottom-left, or bottom-right)</li>
+  <li>SIT logo is typically omitted from the story tile — it is already represented by the profile icon in the UI</li>
+  <li>Focus Mark may be applied to highlight key phrases</li>
+</ul>
+<div class="md-h3">### Long-form Videos</div>
+<ul class="md-list">
+  <li>Always include subtitles for accessibility; use clear, readable sans-serif fonts</li>
+  <li>Ensure subtitles are legible on mobile screens; maintain strong contrast; keep subtitles concise and aligned with speech</li>
+  <li>Introduce speakers clearly on first appearance using the format: Name Surname / Designation, Department / Organisation</li>
+  <li>Keep consistent styling across all videos; avoid overly long titles — use concise official designations</li>
+  <li>Maintain clean, uncluttered layouts; prioritise clarity and storytelling over heavy visual effects</li>
+  <li>Ensure branding appears consistently but does not overpower the content</li>
+</ul>
+<div class="md-h2">## Governance</div>
+<div class="md-p">Brand governance ensures every communication reflects a clear, unified, and professional representation of SIT. It establishes accountability, enables alignment, and supports confident decision-making across teams.</div>
+<div class="md-p"><strong>Point of contact:</strong> Corporate Communications — corpcomms@singaporetech.edu.sg</div>
+<div class="md-p">For brand guidance, clarifications, or approvals on any element of this document — including logo use, colour applications, typographic choices, Focus Mark usage, or social media content — contact the Corporate Communications team directly.</div>`
     },
     '/tools.md': {
       name: '/docs/tools.md',
@@ -3033,6 +3696,7 @@ We are building a future we can call our <span class="manifesto-hover-word" styl
     if (content._editorialSurfaceCleanup) { content._editorialSurfaceCleanup(); content._editorialSurfaceCleanup = null; }
     if (content._manifestoObsCleanup) { content._manifestoObsCleanup(); content._manifestoObsCleanup = null; }
     if (content._manifestoGifCleanup) { content._manifestoGifCleanup(); content._manifestoGifCleanup = null; }
+    if (content._focEmbedCleanup) { content._focEmbedCleanup(); content._focEmbedCleanup = null; }
 
     content.classList.remove('brand-body');
     content.classList.remove('editorial-body');
@@ -3053,8 +3717,16 @@ We are building a future we can call our <span class="manifesto-hover-word" styl
     btn.className = `minimize-btn ${config.btnClass} visible`;
 
     if (section === 'brand') {
-      content.classList.add('editorial-body');
-      content.innerHTML = renderBrandContent_sumin();
+      // Clear any leftover HTML from a previous section (e.g. FoC hero)
+      content.innerHTML = '';
+      // Move the pre-mounted BrandPlaybookClient into the zoomed content area
+      const brandMount = document.getElementById('brand-react-mount');
+      brandMount.style.display = 'block';
+      content.appendChild(brandMount);
+      content._brandTiltCleanup = () => {
+        brandMount.style.display = 'none';
+        document.body.appendChild(brandMount);
+      };
     } else if (section === 'u4i') {
       content.classList.add('editorial-body');
       content.innerHTML = renderU4IContent();
@@ -3114,7 +3786,21 @@ We are building a future we can call our <span class="manifesto-hover-word" styl
 
     } else if (section === 'foc') {
       content.classList.add('editorial-body');
-      content.innerHTML = renderFOCContent();
+      content.innerHTML = `
+        <div class="section-hero" style="position:relative;overflow:hidden;background:#1a1a1a;">
+          <canvas id="canvas-zoomed" style="position:absolute;inset:0;width:100%;height:100%;z-index:0;"></canvas>
+          <h1 style="position:relative;z-index:1;color:#fff;">Future of<br>Communications.</h1>
+          <p class="hero-sub" style="position:absolute;bottom:36px;left:50%;transform:translateX(-50%);margin:0;color:rgba(255,255,255,0.5);">Singapore Institute of Technology · Communications Strategy</p>
+        </div>
+      `;
+      // Move the pre-mounted React components into the zoomed content area
+      const focMount = document.getElementById('foc-react-mount');
+      focMount.style.display = 'flex';
+      content.appendChild(focMount);
+      content._focEmbedCleanup = () => {
+        focMount.style.display = 'none';
+        document.body.appendChild(focMount);
+      };
     } else if (section === 'tools') {
       content.classList.add('editorial-body');
       content.innerHTML = renderToolsContent();
@@ -3135,7 +3821,7 @@ We are building a future we can call our <span class="manifesto-hover-word" styl
     content._editorialSurfaceCleanup = () => content.removeEventListener('scroll', onEditorialScroll);
 
     if (section === 'brand') {
-      // Brand also wires its 3D tilt scroll handler — keep both
+      // Brand reuses the editorial surface scroll handler
       content._brandSurfaceCleanup = content._editorialSurfaceCleanup;
     }
   }
@@ -3175,6 +3861,7 @@ We are building a future we can call our <span class="manifesto-hover-word" styl
     if (content._editorialSurfaceCleanup) { content._editorialSurfaceCleanup(); content._editorialSurfaceCleanup = null; }
     if (content._manifestoObsCleanup) { content._manifestoObsCleanup(); content._manifestoObsCleanup = null; }
     if (content._manifestoGifCleanup) { content._manifestoGifCleanup(); content._manifestoGifCleanup = null; }
+    if (content._focEmbedCleanup) { content._focEmbedCleanup(); content._focEmbedCleanup = null; }
 
     content.classList.remove('brand-body');
     content.classList.remove('editorial-body');
@@ -3225,7 +3912,6 @@ We are building a future we can call our <span class="manifesto-hover-word" styl
     }, 520);
   }
 </script>
-
-
-
-</body></html>
+  </script>
+</body>
+</html>

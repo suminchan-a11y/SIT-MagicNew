@@ -1,0 +1,52 @@
+{
+  "id": "cet-pragmatic-upgrader",
+  "cohort": "CET",
+  "initials": "PU",
+  "colorKey": "red",
+  "identity": {
+    "name": "The Pragmatic Upgrader",
+    "kicker": "A working adult who knows exactly what credential they need and just wants to find it fast.",
+    "description": "They are goal-directed professionals — typically in technical or applied fields — who arrive at SIT with a specific upskilling outcome in mind: a certificate, a stackable credential, or a part-time course that fits around work. They evaluate institutions primarily on practical criteria: schedule flexibility, course duration, and whether the credential is industry-recognised. They are not browsing for inspiration; they need a clear, efficient path to enrolment.",
+    "demographics": "30s–40s · working professional in a technical or applied field · financially self-sufficient, time-constrained"
+  },
+  "influences": [
+    "SkillsFuture portal as primary discovery channel (SIT surfaces only when browsing course listings, not from brand awareness)",
+    "Peers and colleagues who have pursued similar credentials (sets the benchmark for what 'good enough' looks like)",
+    "Employer expectations around professional certification (converts latent interest into timed urgency)"
+  ],
+  "livedExperience": "I already know what I want to study — I just need to confirm that SIT actually offers it and that I can fit it around my job. I don't have time to decode the difference between 'modular certification' and 'professional exams'. If I can't figure out the course duration and schedule in two clicks, I'll just check the SkillsFuture site again. I'm not here to be inspired — I'm here to get qualified. The site that gives me the answer fastest wins.",
+  "behaviours": [
+    "Does site search when a specific course name is already in mind; navigates menus when the goal is more general",
+    "Does a schedule and credit-hours check before reading any course description",
+    "Does a SkillsFuture eligibility check before committing time to deeper investigation",
+    "Does a single-session research-and-decide loop — rarely returns for a second visit"
+  ],
+  "barriers": [
+    "Jargon-heavy category names like 'Modular Certification Pathways' and 'Competency Based Stackable Programs' slow them down and create uncertainty about whether they're in the right place",
+    "Duplicate or redundant course listings across page sections create confusion about whether they're looking at the same offering",
+    "Time commitment and scheduling information is absent at the category level — requires clicking deep before the basics are revealed, burning their limited patience",
+    "SkillsFuture-centric language is alienating for non-Singaporean participants and for those who don't already know the subsidy system"
+  ],
+  "motivations": [
+    "Staying current in a fast-changing industry before someone else gets there first",
+    "Meeting employer or industry certification requirements that have a hard deadline attached",
+    "Expanding their role without leaving their current organisation — promotion without displacement"
+  ],
+  "goals": [
+    "Find a part-time course that fits their work schedule without extensive searching",
+    "Confirm duration, cost, and format before committing any more time to investigation",
+    "Obtain a recognised credential that makes them more competitive without requiring a full degree"
+  ],
+  "habits": [
+    "Starts search on SkillsFuture, not directly on university websites — SIT is a destination, not a starting point",
+    "Skims headers and section titles to triage relevance; avoids reading dense body copy entirely",
+    "Abandons and moves on quickly — rarely returns to a site that frustrated them on the first visit"
+  ],
+  "spiral": [
+    { "step": 1, "text": "A career milestone, performance review, or industry shift prompts them to look for a specific short course or certificate. The need feels concrete and time-pressured." },
+    { "step": 2, "text": "They search SkillsFuture or Google using course keywords. SIT appears in results. They click through expecting a clean, fast answer." },
+    { "step": 3, "text": "They navigate to Lifelong Learning but stall at ambiguous category names. They click through hoping the next page will clarify, but find more jargon and no schedule upfront. Frustration builds fast." },
+    { "step": 4, "text": "If the specific course page isn't reachable in 2–3 clicks, they abandon and return to SkillsFuture to find an alternative provider who surfaces the practical details faster. SIT loses the conversion not on content, but on friction." },
+    { "step": 5, "text": "Break: A direct link to the exact course page — from a SkillsFuture listing, a Google result, or a colleague's referral — bypasses the confusing navigation entirely and converts them immediately." }
+  ]
+}

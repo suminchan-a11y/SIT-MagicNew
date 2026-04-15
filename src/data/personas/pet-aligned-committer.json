@@ -1,0 +1,52 @@
+{
+  "id": "pet-aligned-committer",
+  "cohort": "PET",
+  "initials": "AC",
+  "colorKey": "slate",
+  "identity": {
+    "name": "The Aligned Committer",
+    "kicker": "They have already decided — they just need the website to confirm what they already believe.",
+    "description": "They are polytechnic graduates who arrived at SIT with a specific course in mind and a clear sense that it fits better than any alternative. They weigh practical outcomes heavily over institutional prestige and feel reassured when the website mirrors the confidence they already have in their choice. They engage deeply with programme pages, admissions steps, and industry partnership proof points, using the site to validate rather than discover.",
+    "demographics": "22–24 · recent poly grad or NS leaver · lives with family in Singapore, applying full-time or part-time"
+  },
+  "influences": [
+    "Peers already in university who share module-skipping limitations at other local unis (makes SIT's flexibility a genuine advantage, not just a talking point)",
+    "Home location and commute distance as a concrete tie-breaker between schools (reduces the decision to something tangible and defensible)",
+    "Personal conviction that hands-on industry experience during a degree outweighs the name on the certificate (insulates them from prestige anxiety that affects other cohorts)"
+  ],
+  "livedExperience": "I've already done my research — SIT has the exact specialisation I want and it's close to home. When I open the website I'm not really looking to be persuaded; I want to see the numbers, the programme structure, the IWSP, and the step-by-step admissions process laid out clearly so I can plan. The '90% employed within six months' stat and the partner company logos do more for me than any headline copy. I just need the site to match the confidence I already feel, and if it can do that without making me hunt for everything, I'll apply today.",
+  "behaviours": [
+    "Does a scroll past hero imagery to reach programme listings immediately — narrative content is irrelevant at this stage",
+    "Does admissions steps reading sequentially and rates clarity as the top priority over any other content",
+    "Does eligibility criteria cross-referencing against their own GPA before considering applying",
+    "Does partner company logo and employment statistics scanning as the primary credibility check"
+  ],
+  "barriers": [
+    "GPA cut-off information is absent from programme pages, creating anxiety for borderline applicants who can't self-screen without it",
+    "Partner university relationships are ambiguous — it's unclear whether they mean a joint degree, an exchange, or simply an affiliation, and the confusion undermines confidence in the credential",
+    "Apply Now landing on an inquiry form rather than a registration portal breaks the expected flow and makes the next step feel less certain",
+    "Contact pathways for application-specific questions are hard to locate, which stalls people who are ready to act but have one outstanding question"
+  ],
+  "motivations": [
+    "Securing a degree that matches their exact area of specialisation without forced electives that dilute the focus",
+    "Landing one full year of continuous industry experience as a built-in, verifiable credential before graduation",
+    "Being able to explain the choice to parents and peers in a way that sounds deliberate, not like a default"
+  ],
+  "goals": [
+    "Find and confirm the exact programme that matches their intended specialisation in a single visit",
+    "Understand the full admissions process from application to offer acceptance without switching between multiple portals",
+    "Locate proof that SIT graduates land jobs at recognisable companies in their target field"
+  ],
+  "habits": [
+    "Opens university websites via direct navigation or Google search — knows where they're going before they arrive",
+    "Uses the navigation menu before the search bar; only uses search for edge-case queries like GPA cut-offs",
+    "Scrolls to the footer to find contact information when stuck — treats it as the site's 'help desk'"
+  ],
+  "spiral": [
+    { "step": 1, "text": "A friend or recruiter mentions SIT's integrated work placement and the specific degree programme aligns exactly with their intended career track. Decision is largely made before the website is even opened." },
+    { "step": 2, "text": "They visit SIT and one or two competitor sites, compare programme specificity and duration, and quickly discount alternatives that lack their exact specialisation or require extra electives." },
+    { "step": 3, "text": "On the SIT website they look for programme structure, eligibility, fees, IWSP details, and the admissions timeline. Appreciate seamless flow but are frustrated when Apply Now leads to an inquiry form rather than a portal." },
+    { "step": 4, "text": "They stall briefly on missing GPA cut-off data and ambiguous partner university language. Confidence wobbles without clear answers." },
+    { "step": 5, "text": "Break: A clear 'we see more than just grades' message paired with specific employment statistics and a direct admissions portal resolves the doubt and converts a confirmed decision into a submitted application." }
+  ]
+}

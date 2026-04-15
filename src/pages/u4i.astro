@@ -2,9 +2,10 @@
 export const prerender = true;
 import '../styles/global.css';
 import '../styles/tokens.css';
-import U4IHero from '../components/university-for-industry/U4IHero';
-import U4IManifesto from '../components/university-for-industry/U4IManifesto';
-import U4IManifestoContd from '../components/university-for-industry/U4IManifestoContd';
+import U4IManifestoHero from '../components/university-for-industry/U4IManifestoHero';
+import U4IHeroBanner from '../components/university-for-industry/U4IHeroBanner';
+import U4IManifestoReveal from '../components/university-for-industry/U4IManifestoReveal';
+import U4IArchAndTonality from '../components/university-for-industry/U4IArchAndTonality';
 import U4IClosing from '../components/university-for-industry/U4IClosing';
 ---
 
@@ -15,11 +16,33 @@ import U4IClosing from '../components/university-for-industry/U4IClosing';
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>University for Industry — SIT Magic</title>
     <link rel="icon" href="/favicon.ico" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   </head>
   <body style="margin: 0; padding: 0; background: #ffffff;">
-    <U4IHero client:load />
-    <U4IManifesto client:load />
-    <U4IManifestoContd client:load />
+    <U4IManifestoHero client:load />
+    <U4IHeroBanner client:load />
+    <U4IManifestoReveal client:load />
+    <U4IArchAndTonality client:load />
     <U4IClosing client:load />
+
+    <!-- Lenis smooth scroll — loaded from /public to bypass Cloudflare Vite
+         plugin bundling. UMD build sets window.Lenis as a global. -->
+    <script src="/lenis.min.js" is:inline></script>
+    <script is:inline>
+      (function () {
+        var lenis = new Lenis({
+          duration: 1.2,
+          easing: function (t) { return Math.min(1, 1.001 - Math.pow(2, -10 * t)); },
+          orientation: 'vertical',
+          smoothWheel: true,
+          wheelMultiplier: 1,
+          touchMultiplier: 2,
+        });
+        function raf(time) { lenis.raf(time); requestAnimationFrame(raf); }
+        requestAnimationFrame(raf);
+      })();
+    </script>
   </body>
 </html>
