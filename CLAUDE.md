@@ -147,3 +147,6 @@ const sectionOffsetTop = section.getBoundingClientRect().top
                         + content.scrollTop;
 ```
 Then use `content.scrollTop - sectionOffsetTop` as the scroll progress base.
+
+### Moving hydrated React roots in the DOM
+Moving a React root container to a new DOM parent via `appendChild` does **not** break hydration. React's fiber tree is tied to the container element, not its position in the document — you can freely reparent it. Used by the FoC and Brand zoom pattern: components pre-mount as `client:load` islands in a hidden `<div>`, then get moved into `#zoomedContent` on card click and back to `document.body` on close.
