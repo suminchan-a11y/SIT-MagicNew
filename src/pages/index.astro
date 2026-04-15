@@ -3717,6 +3717,8 @@ We are building a future we can call our <span class="manifesto-hover-word" styl
     btn.className = `minimize-btn ${config.btnClass} visible`;
 
     if (section === 'brand') {
+      // Clear any leftover HTML from a previous section (e.g. FoC hero)
+      content.innerHTML = '';
       // Move the pre-mounted BrandPlaybookClient into the zoomed content area
       const brandMount = document.getElementById('brand-react-mount');
       brandMount.style.display = 'block';
