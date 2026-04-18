@@ -138,7 +138,7 @@ export default function BPImpactHero() {
       <motion.p
         animate={inView ? { opacity: 1, y: 0 } : { opacity: 0, y: 48 }}
         transition={{ duration: 0.9, delay: 0.12, ease: [0.16, 1, 0.3, 1] }}
-        style={{ ...textStyle, left: "908px", top: "386px", width: "540px" }}
+        style={{ ...textStyle, right: "64px", top: "386px", width: "540px", textAlign: "right" }}
       >
         {"for\nIndustry"}
       </motion.p>

@@ -49,17 +49,20 @@ export default function BrandPlaybookClient() {
       <BPHero />
 
       {/* ── Section 2: Hero Image ── */}
-      <img
-        src="/images/brand-playbook/hero-image-gemini.png"
-        alt="SIT students collaborating with industry — applied learning in action"
-        style={{
-          display:        "block",
-          width:          "100%",
-          height:         isMobile ? "280px" : "868px",
-          objectFit:      "cover",
-          objectPosition: "center",
-        }}
-      />
+      <div style={{ overflow: "hidden", width: "100%", height: isMobile ? "280px" : "868px" }}>
+        <img
+          src="/images/brand-playbook/hero-image-gemini.png"
+          alt="SIT students collaborating with industry — applied learning in action"
+          style={{
+            display:        "block",
+            width:          "100%",
+            height:         "100%",
+            objectFit:      "cover",
+            objectPosition: "center",
+            transform:      "scale(1.15)",
+          }}
+        />
+      </div>
 
       {/* ── Section 3: What We Stand For ── */}
       <BPWhatWeStandFor />

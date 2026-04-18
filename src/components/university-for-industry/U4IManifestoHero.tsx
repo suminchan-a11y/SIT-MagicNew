@@ -24,7 +24,7 @@ export default function U4IManifestoHero() {
             fontFamily: SANS,
             fontSize: 36,
             lineHeight: "44px",
-            fontWeight: 700,
+            fontWeight: 600,
             color: "#1a1a1a",
             margin: 0,
             letterSpacing: "-0.04em",
@@ -44,7 +44,7 @@ export default function U4IManifestoHero() {
               verticalAlign: "middle",
             }}
           >
-            Industry
+            Industry.
           </span>
         </h1>
       </section>
@@ -65,7 +65,7 @@ export default function U4IManifestoHero() {
           fontFamily: SANS,
           fontSize: 120,
           lineHeight: "130px",
-          fontWeight: 700,
+          fontWeight: 600,
           color: "#1a1a1a",
           margin: 0,
           letterSpacing: "-0.04em",
@@ -85,7 +85,7 @@ export default function U4IManifestoHero() {
             verticalAlign: "middle",
           }}
         >
-          Industry
+          Industry.
         </span>
       </h1>
     </section>

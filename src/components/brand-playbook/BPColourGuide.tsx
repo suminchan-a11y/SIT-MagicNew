@@ -209,7 +209,7 @@ export default function BPColourGuide() {
           playsInline
           style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "center", display: "block" }}
         >
-          <source src="/images/brand-playbook/Video_Ready_After_Description.mp4" type="video/mp4" />
+          <source src="/images/brand-playbook/Video_Discussion.mp4" type="video/mp4" />
         </video>
       </div>
 

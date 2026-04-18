@@ -10,30 +10,30 @@
 //   feel deliberate. Thresholds cascade forward from Ton onward.
 //
 //   BA entry       0   → 128   BA images burst from centre
-//   BA hold        128 → 224
-//   BA exit        224 → 352   rotate outward + fly 800px up
-//   Ton entry      248 → 376   trails BA by 24vh, rises from 500px
-//   Ton hold       376 → 500   (+60 pause)
-//   Ton exit       500 → 588   drifts up, fades
-//   SA entry       588 → 668   starts only after Ton fully gone
-//   SA hold        668 → 784   (+60 pause)
-//   SA exit        784 → 824
-//   Tag entry      824 → 864   all 3 lines as one group
-//   Tag hold       864 → 924   (+60 pause)
-//   Tag exit       924 → 948   group drifts up and fades
-//   BP entry       948 → 1018  text + image as one group, no overlap
-//   BP hold        1018 → 1138 (+60 pause)
-//   BP exit        1138 → 1188 group drifts up and fades
-//   Prop entry     1188 → 1258 text + video as one group, no overlap
-//   Prop hold      1258 → 1378 (+60 pause)
-//   Prop exit      1378 → 1428 group drifts up and fades
-//   Purpose entry  1428 → 1498 24px paragraph, 4 lines
-//   Purpose hold   1498 → 1618 (+60 pause)
-//   Purpose exit   1618 → 1668 drifts up and fades
-//   Vision entry   1678 → 1748 headline + body copy, no exit (scrolls to footer)
-//   Vision hold    1748 → end
+//   BA hold        128 → 324   (+100 extended pause before BA exits)
+//   BA exit        324 → 452   rotate outward + fly 800px up
+//   Ton entry      348 → 476   trails BA by 24vh, rises from 500px
+//   Ton hold       476 → 600   (+60 pause)
+//   Ton exit       600 → 688   drifts up, fades
+//   SA entry       688 → 768   starts only after Ton fully gone
+//   SA hold        768 → 884   (+60 pause)
+//   SA exit        884 → 924
+//   Tag entry      924 → 964   all 3 lines as one group
+//   Tag hold       964 → 1024  (+60 pause)
+//   Tag exit       1024 → 1048 group drifts up and fades
+//   BP entry       1048 → 1118 text + image as one group, no overlap
+//   BP hold        1118 → 1238 (+60 pause)
+//   BP exit        1238 → 1288 group drifts up and fades
+//   Prop entry     1288 → 1358 text + video as one group, no overlap
+//   Prop hold      1358 → 1478 (+60 pause)
+//   Prop exit      1478 → 1528 group drifts up and fades
+//   Purpose entry  1528 → 1598 24px paragraph, 4 lines
+//   Purpose hold   1598 → 1718 (+60 pause)
+//   Purpose exit   1718 → 1768 drifts up and fades
+//   Vision entry   1778 → 1848 headline + body copy, no exit (scrolls to footer)
+//   Vision hold    1848 → end
 //
-//   Wrapper: 1900vh  (scrollable = 1800 CSS vh, vision entry completes at 1748)
+//   Wrapper: 2000vh  (scrollable = 1900 CSS vh, vision entry completes at 1848)
 //
 // ── Nav label colours ──────────────────────────────────────────────────────────
 //   Active = #DA291C. Switches to next topic at the midpoint of its entry phase.
@@ -63,11 +63,12 @@ const FCX = 756;
 const FCY = 400;
 
 const BA_IMAGES = [
-  { src: "/images/university-for-industry/ba-classroom.jpg", figX: 218,  figY: 82,  figW: 283, figH: 216 },
-  { src: "/images/university-for-industry/ba-industry.jpg",  figX: 1079, figY: 51,  figW: 323, figH: 247 },
-  { src: "/images/university-for-industry/ba-portrait.jpg",  figX: 134,  figY: 527, figW: 225, figH: 172 },
-  { src: "/images/university-for-industry/ba-together.jpg",  figX: 1154, figY: 527, figW: 225, figH: 172 },
-  { src: "/images/university-for-industry/ba-factory.jpg",   figX: 634,  figY: 613, figW: 245, figH: 187 },
+  { src: "/images/university-for-industry/ba-topleft.jpg",      figX: 152,  figY: 57,  figW: 283, figH: 216 },
+  { src: "/images/university-for-industry/ba-topright.jpg",     figX: 1040, figY: 51,  figW: 362, figH: 277 },
+  { src: "/images/university-for-industry/ba-centretop.jpg",    figX: 643,  figY: 165, figW: 188, figH: 144 },
+  { src: "/images/university-for-industry/ba-bottomleft.jpg",   figX: 134,  figY: 473, figW: 225, figH: 172 },
+  { src: "/images/university-for-industry/ba-bottomright.jpg",  figX: 1154, figY: 527, figW: 225, figH: 172 },
+  { src: "/images/university-for-industry/ba-bottomcenter.jpg", figX: 634,  figY: 613, figW: 245, figH: 187 },
 ] as const;
 
 const NAV_ITEMS = [
@@ -105,34 +106,34 @@ export default function U4IArchAndTonality() {
 
   // Brand Architecture
   const baEntryP  = clamp(scrolled / 128, 0, 1);
-  const baExitP   = clamp((scrolled - 224) / 128, 0, 1);   // 224 → 352
+  const baExitP   = clamp((scrolled - 324) / 128, 0, 1);   // 324 → 452 (+100 hold)
 
   // Tonality  (starts 24vh into BA exit — spatial separation prevents overlap)
-  const tonEntryP = clamp((scrolled - 248) / 128, 0, 1);   // 248 → 376
-  const tonExitP  = clamp((scrolled - 500) / 88,  0, 1);   // 500 → 588 (+60 hold)
+  const tonEntryP = clamp((scrolled - 348) / 128, 0, 1);   // 348 → 476
+  const tonExitP  = clamp((scrolled - 600) / 88,  0, 1);   // 600 → 688 (+60 hold)
 
-  // SIT Advantage  (starts only after Ton fully gone at 588)
-  const saEntryP  = clamp((scrolled - 588) / 80,  0, 1);   // 588 → 668
-  const saExitP   = clamp((scrolled - 784) / 40,  0, 1);   // 784 → 824 (+60 hold)
+  // SIT Advantage  (starts only after Ton fully gone at 688)
+  const saEntryP  = clamp((scrolled - 688) / 80,  0, 1);   // 688 → 768
+  const saExitP   = clamp((scrolled - 884) / 40,  0, 1);   // 884 → 924 (+60 hold)
 
   // Tagline — all 3 lines rise together as one group, then exit together
-  const tagEntryP = clamp((scrolled - 824) / 40,  0, 1);   // 824 → 864
-  const tagExitP  = clamp((scrolled - 924) / 24,  0, 1);   // 924 → 948 (+60 hold)
+  const tagEntryP = clamp((scrolled - 924) / 40,  0, 1);   // 924 → 964
+  const tagExitP  = clamp((scrolled - 1024) / 24, 0, 1);   // 1024 → 1048 (+60 hold)
 
-  // Brand Positioning (starts after tag fully gone at 948)
-  const bpEntryP  = clamp((scrolled - 948)  / 70,  0, 1);  // 948  → 1018
-  const bpExitP   = clamp((scrolled - 1138) / 50,  0, 1);  // 1138 → 1188 (+60 hold)
+  // Brand Positioning (starts after tag fully gone at 1048)
+  const bpEntryP  = clamp((scrolled - 1048) / 70,  0, 1);  // 1048 → 1118
+  const bpExitP   = clamp((scrolled - 1238) / 50,  0, 1);  // 1238 → 1288 (+60 hold)
 
-  // Proposition (starts after BP fully gone at 1188)
-  const propEntryP = clamp((scrolled - 1188) / 70,  0, 1); // 1188 → 1258
-  const propExitP  = clamp((scrolled - 1378) / 50,  0, 1); // 1378 → 1428 (+60 hold)
+  // Proposition (starts after BP fully gone at 1288)
+  const propEntryP = clamp((scrolled - 1288) / 70,  0, 1); // 1288 → 1358
+  const propExitP  = clamp((scrolled - 1478) / 50,  0, 1); // 1478 → 1528 (+60 hold)
 
-  // Purpose (starts after Prop fully gone at 1428)
-  const purposeEntryP = clamp((scrolled - 1428) / 70,  0, 1); // 1428 → 1498
-  const purposeExitP  = clamp((scrolled - 1618) / 50,  0, 1); // 1618 → 1668 (+60 hold)
+  // Purpose (starts after Prop fully gone at 1528)
+  const purposeEntryP = clamp((scrolled - 1528) / 70,  0, 1); // 1528 → 1598
+  const purposeExitP  = clamp((scrolled - 1718) / 50,  0, 1); // 1718 → 1768 (+60 hold)
 
-  // Vision (starts after Purpose fully gone at 1668 — no exit, scrolls to footer)
-  const visionEntryP  = clamp((scrolled - 1678) / 70,  0, 1); // 1678 → 1748
+  // Vision (starts after Purpose fully gone at 1768 — no exit, scrolls to footer)
+  const visionEntryP  = clamp((scrolled - 1778) / 70,  0, 1); // 1778 → 1848
 
   // ── BA: headline ────────────────────────────────────────────────────────────
   const baHeadlineOpacity = baEntryP * (1 - baExitP);
@@ -140,7 +141,7 @@ export default function U4IArchAndTonality() {
 
   // ── Shared nav ──────────────────────────────────────────────────────────────
   // Nav persists through Vision (no exit drift — Vision is the final state)
-  const navOpacity = tonEntryP * (1 - clamp((scrolled - 1820) / 30, 0, 1));
+  const navOpacity = tonEntryP * (1 - clamp((scrolled - 1920) / 30, 0, 1));
   const navY       = (1 - tonEntryP) * 500;
 
   const navItemColor = (i: number): string => {
@@ -200,9 +201,9 @@ export default function U4IArchAndTonality() {
             alt=""
             style={{ width: "100%", height: 240, objectFit: "cover", display: "block", marginBottom: 4 }}
           />
-          {/* Remaining 4 images in a tight 2×2 grid, also full bleed */}
-          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 4 }}>
-            {BA_IMAGES.slice(1).map((img, i) => (
+          {/* Next 4 images in a tight 2×2 grid */}
+          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 4, marginBottom: 4 }}>
+            {BA_IMAGES.slice(1, 5).map((img, i) => (
               <img
                 key={i}
                 src={img.src}
@@ -211,6 +212,12 @@ export default function U4IArchAndTonality() {
               />
             ))}
           </div>
+          {/* 6th image — full bleed strip */}
+          <img
+            src={BA_IMAGES[5].src}
+            alt=""
+            style={{ width: "100%", height: 150, objectFit: "cover", display: "block" }}
+          />
         </section>
 
         <section style={{ backgroundColor: "#000", padding: "64px 24px", width: "100%", boxSizing: "border-box" }}>
@@ -278,7 +285,7 @@ export default function U4IArchAndTonality() {
 
   // ── Desktop ──────────────────────────────────────────────────────────────────
   return (
-    <div ref={wrapperRef} style={{ height: "1900vh", position: "relative" }}>
+    <div ref={wrapperRef} style={{ height: "2000vh", position: "relative" }}>
       <div style={{ position: "sticky", top: 0, height: "100vh", overflow: "hidden", backgroundColor: "#000" }}>
 
         {/* ── BA: Images ──────────────────────────────────────────────────── */}

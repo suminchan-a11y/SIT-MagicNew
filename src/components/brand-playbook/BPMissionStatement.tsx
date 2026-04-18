@@ -21,10 +21,10 @@ import { useIsMobile } from "../../hooks/useIsMobile";
 const SCROLLS = 5; // sticky-scroll window in viewport heights
 const DIM     = 0; // unrevealed lines are fully hidden
 
-// \u00A0 = non-breaking space between "lifelong" and "&" so the browser
-// cannot split them across two lines, ensuring the highlight always matches.
+// \u00A0 = non-breaking space between "lifelong" and "&" keeps them on one
+// line so "passion, lifelong\u00A0&" is always a single highlight phrase.
 const TEXT =
-  "The catalyst for future change makers, driven by passion, lifelong\u00A0& applied learning and deep industry practice.";
+  "We are the catalyst for future change makers, driven by passion, lifelong\u00A0& applied learning and deep industry practice.";
 
 const WORDS = TEXT.split(" ");
 
@@ -131,19 +131,18 @@ export default function BPMissionStatement() {
 
   /* ── Inline helper: render a line, wrapping highlighted phrases in red bands ── */
   const renderLine = (line: string): React.ReactNode => {
-    // "lifelong\u00A0&" uses non-breaking space so the browser keeps the words
-    // together on the same visual line, making the match reliable.
+    // Two highlights matching the Figma design (node 167:801).
+    // "passion, lifelong\u00A0&" stays together on one line via non-breaking space.
     const highlights = [
-      { word: "passion,",          w: isMobile ? "152px" : "304px", h: isMobile ? "42px" : "83px" },
-      { word: "lifelong\u00A0&",   w: isMobile ? "171px" : "343px", h: isMobile ? "42px" : "83px" },
-      { word: "applied learning",  w: isMobile ? "300px" : "600px", h: isMobile ? "42px" : "83px" },
+      { word: "passion, lifelong\u00A0&" },
+      { word: "applied learning" },
     ];
 
     // Collect ALL matches in this line (a line may contain more than one highlight)
-    const matches: { idx: number; end: number; word: string; w: string; h: string }[] = [];
-    for (const { word, w, h } of highlights) {
+    const matches: { idx: number; end: number; word: string }[] = [];
+    for (const { word } of highlights) {
       const idx = line.indexOf(word);
-      if (idx !== -1) matches.push({ idx, end: idx + word.length, word, w, h });
+      if (idx !== -1) matches.push({ idx, end: idx + word.length, word });
     }
 
     if (matches.length === 0) return line;
@@ -152,7 +151,7 @@ export default function BPMissionStatement() {
 
     const parts: React.ReactNode[] = [];
     let cursor = 0;
-    for (const { idx, end, word, w, h } of matches) {
+    for (const { idx, end, word } of matches) {
       if (cursor < idx) parts.push(line.slice(cursor, idx));
       parts.push(
         <span
@@ -160,32 +159,17 @@ export default function BPMissionStatement() {
           style={{
             display:         "inline-block",
             verticalAlign:   "middle",
-            position:        "relative",
-            width:           w,
-            height:          h,
             backgroundColor: "#DA291C",
             transform:       "rotate(-1deg)",
             transformOrigin: "center center",
-            overflow:        "visible",
+            height:          isMobile ? "43px" : "86px",
+            lineHeight:      isMobile ? "43px" : "86px",
+            padding:         isMobile ? "0 8px" : "0 14px",
+            color:           "#FFFFFF",
+            whiteSpace:      "nowrap",
           }}
         >
-          {/*
-           * Inner span counter-rotates so the text stays visually upright
-           * while the red band tilts 1° right-side-up.
-           * Replace \u00A0 with regular space for display.
-           */}
-          <span
-            style={{
-              position:   "absolute",
-              top:        "50%",
-              left:       "50%",
-              transform:  "translate(-50%, -50%) rotate(1deg)",
-              color:      "#FFFFFF",
-              whiteSpace: "nowrap",
-            }}
-          >
-            {word.replace(/\u00A0/g, " ")}
-          </span>
+          {word.replace(/\u00A0/g, " ")}
         </span>
       );
       cursor = end;
