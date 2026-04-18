@@ -1,4 +1,4 @@
-import React, { useRef, useState, useLayoutEffect, useEffect } from "react";
+import React, { useRef, useState, useEffect } from "react";
 import { useIsMobile } from "../../hooks/useIsMobile";
 
 /**
@@ -6,56 +6,35 @@ import { useIsMobile } from "../../hooks/useIsMobile";
  *
  * Source: Figma node 167:793 (Magic file / Brand page)
  *
- * Mirrors the BPMissionStatement pattern — lines start fully hidden (opacity 0)
- * and each line fades in to full black as the user scrolls through
- * SCROLLS viewport-heights of sticky window.
- *
- * Desktop: text is right-aligned (681px block pushed to right edge).
- * Mobile: full-width, left-aligned.
+ * Lines are hardcoded to enforce the exact 5-line structure:
+ *   1. We design
+ *   2. confidence        ← red band highlight
+ *   3. through outcomes
+ *   4. validated with
+ *   5. the industry.
  */
 
-const SCROLLS = 4; // sticky-scroll window in viewport heights
+const SCROLLS = 5; // sticky-scroll window in viewport heights
 const DIM     = 0; // unrevealed lines are fully hidden
 
-const TEXT = "We design confidence through outcomes validated with the industry.";
-
-const WORDS = TEXT.split(" ");
+const LINES = [
+  "We design",
+  "confidence",
+  "through outcomes",
+  "validated with",
+  "the industry.",
+];
 
 export default function BPIndustryStatement() {
   const isMobile = useIsMobile();
   const wrapperRef = useRef<HTMLDivElement>(null);
-  const wordRefs   = useRef<(HTMLSpanElement | null)[]>([]);
 
-  const [lines, setLines]                 = useState<string[]>([]);
   const [revealedCount, setRevealedCount] = useState(0);
 
-  /* ── Phase 1: group words into visual lines via DOM measurement ── */
-  useLayoutEffect(() => {
-    const spans = wordRefs.current.filter(Boolean) as HTMLSpanElement[];
-    if (spans.length === 0) return;
-
-    const groups: string[][] = [];
-    let current: string[]    = [];
-    let lastTop: number | null = null;
-
-    spans.forEach((span, i) => {
-      const top = span.offsetTop;
-      if (lastTop !== null && top !== lastTop) {
-        groups.push(current);
-        current = [];
-      }
-      current.push(WORDS[i]);
-      lastTop = top;
-    });
-    if (current.length > 0) groups.push(current);
-
-    setLines(groups.map(g => g.join(" ")));
-  }, [isMobile]);
-
-  /* ── Phase 2: scroll-driven reveal ── */
+  /* ── Scroll-driven reveal ── */
   useEffect(() => {
     const wrapper = wrapperRef.current;
-    if (!wrapper || lines.length === 0) return;
+    if (!wrapper) return;
 
     const update = () => {
       const rect       = wrapper.getBoundingClientRect();
@@ -66,8 +45,8 @@ export default function BPIndustryStatement() {
       const progress = Math.min(1, traveled / scrollable);
 
       const count = Math.min(
-        lines.length,
-        Math.floor(progress * lines.length) + 1
+        LINES.length,
+        Math.floor(progress * LINES.length) + 1
       );
       setRevealedCount(count);
     };
@@ -75,7 +54,7 @@ export default function BPIndustryStatement() {
     window.addEventListener("scroll", update, { passive: true });
     update();
     return () => window.removeEventListener("scroll", update);
-  }, [lines]);
+  }, []);
 
   /* ── Shared styles ── */
   const wrapperHeight = `${(SCROLLS + 1) * 100}vh`;
@@ -105,24 +84,6 @@ export default function BPIndustryStatement() {
   };
 
   const lh = isMobile ? "46px" : "96px";
-
-  /* ── Phase 1 render: invisible word spans for measurement ── */
-  if (lines.length === 0) {
-    return (
-      <div ref={wrapperRef} style={{ height: wrapperHeight, position: "relative" }}>
-        <section style={{ ...sectionStyle, visibility: "hidden" }}>
-          <p style={pStyle}>
-            {WORDS.map((word, i) => (
-              <React.Fragment key={i}>
-                <span ref={el => { wordRefs.current[i] = el; }}>{word}</span>
-                {i < WORDS.length - 1 && " "}
-              </React.Fragment>
-            ))}
-          </p>
-        </section>
-      </div>
-    );
-  }
 
   /* ── Inline helper: render a line, wrapping "confidence" in a red band ── */
   const renderLine = (line: string) => {
@@ -169,7 +130,7 @@ export default function BPIndustryStatement() {
     <div ref={wrapperRef} style={{ height: wrapperHeight, position: "relative" }}>
       <section style={sectionStyle}>
         <p style={pStyle}>
-          {lines.map((line, lineIdx) => (
+          {LINES.map((line, lineIdx) => (
             <span
               key={lineIdx}
               style={{

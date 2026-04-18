@@ -186,15 +186,15 @@ export default function BPRotatingCube() {
           style={{
             fontFamily:    "'IBM Plex Sans', sans-serif",
             fontWeight:    600,
-            fontSize:      "36px",
-            lineHeight:    "40px",
+            fontSize:      "26px",
+            lineHeight:    "36px",
             letterSpacing: "-0.03em",
             color:         "#FFFFFF",
             margin:        "0 0 40px 0",
             textAlign:     "center",
           }}
         >
-          Introducing our communication pillar.
+          Introducing our<br />communication pillars.
         </p>
         <div style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
           {FACES_CONTENT.map((text, i) => (
@@ -275,7 +275,7 @@ export default function BPRotatingCube() {
               textAlign:     "center",
             }}
           >
-            {["Introducing", "our communication", "pillar."].map((line, i) => (
+            {["Introducing our", "communication pillars."].map((line, i) => (
               <span
                 key={i}
                 style={{
