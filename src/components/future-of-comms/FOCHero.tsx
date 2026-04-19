@@ -24,13 +24,13 @@ export default function FOCHero() {
             ...fontBase,
             fontSize:      52,
             lineHeight:    "56px",
-            fontWeight:    700,
+            fontWeight:    600,
             color:         "#1a1a1a",
             margin:        "0 0 32px",
             letterSpacing: "-0.03em",
           }}
         >
-          Connect Through
+          Connect through
           <br />
           Impactful
           <br />
@@ -59,7 +59,7 @@ export default function FOCHero() {
           Make SIT the best-in-the-world for how a university is experienced —
           where every learner, partner, staff member, and guest is seamlessly
           connected through one intelligent ecosystem, proving the University for
-          Industry doesn't just teach the future, it runs on it.
+          Industry doesn't just teach the future, it runs on{"\u00A0"}it.
         </p>
 
         <div style={{ height: 1, backgroundColor: "#e0e0e0", marginTop: 40 }} />
@@ -82,28 +82,49 @@ export default function FOCHero() {
           ...fontBase,
           fontSize:      140,
           lineHeight:    "140px",
-          fontWeight:    700,
+          fontWeight:    600,
           color:         "#1a1a1a",
           margin:        "0 0 48px",
           letterSpacing: "-0.03em",
         }}
       >
-        Connect Through
+        Connect through
         <br />
-        Impactful
+        impactful
         <br />
         <span
           style={{
             display:         "inline-block",
-            backgroundColor: "#DA291C",
-            color:           "#ffffff",
-            padding:         "4px 12px 10px",
-            transform:       "rotate(-1deg)",
+            position:        "relative",
+            width:           838,
+            lineHeight:      "122px",
+            transform:       "rotate(-1deg) translateY(2%)",
             transformOrigin: "left center",
             verticalAlign:   "middle",
           }}
         >
-          Conversation.
+          {/* Red rectangle — shifts independently */}
+          <span
+            style={{
+              position:        "absolute",
+              inset:           0,
+              backgroundColor: "#DA291C",
+              transform:       "translateX(1%)",
+            }}
+          />
+          {/* Text — stays in place */}
+          <span
+            style={{
+              position:   "relative",
+              zIndex:     1,
+              color:      "#ffffff",
+              paddingLeft: 12,
+              display:    "block",
+              lineHeight: "122px",
+            }}
+          >
+            Conversation.
+          </span>
         </span>
       </h1>
 
@@ -113,10 +134,10 @@ export default function FOCHero() {
           fontSize:      24,
           lineHeight:    "31px",
           fontWeight:    400,
-          letterSpacing: "-0.01em",
+          letterSpacing: 0,
           color:         "#1a1a1a",
           margin:        "0 0 48px",
-          maxWidth:      720,
+          maxWidth:      845,
         }}
       >
         Make SIT the best-in-the-world for how a university is experienced —

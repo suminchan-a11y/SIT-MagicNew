@@ -20,6 +20,7 @@ export default function FOCPhoto() {
           objectFit: "cover",
           objectPosition: "center",
           display: "block",
+          transform: "scale(1.15)",
         }}
       />
     </section>
