@@ -39,7 +39,7 @@ export default function U4IManifestoHero() {
               backgroundColor: RED,
               color: "#ffffff",
               padding: "0 8px",
-              transform: "rotate(-1deg)",
+              transform: "rotate(-1deg) translateY(3%)",
               transformOrigin: "left bottom",
               verticalAlign: "middle",
             }}

@@ -20,7 +20,7 @@ export default function U4IHeroBanner() {
           width: "100%",
           height: "100%",
           objectFit: "cover",
-          objectPosition: "center 20%",
+          objectPosition: "20% 40%",
           display: "block",
         }}
       />
