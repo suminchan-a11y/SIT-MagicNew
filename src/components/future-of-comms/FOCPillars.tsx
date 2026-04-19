@@ -138,7 +138,7 @@ export default function FOCPillars() {
         style={{
           ...font,
           fontSize: 24,
-          fontWeight: 500,
+          fontWeight: 600,
           margin: "0 0 24px",
           ...revealStyle(revealed, 0),
         }}
@@ -167,8 +167,8 @@ export default function FOCPillars() {
             <p
               style={{
                 ...font,
-                fontSize: 16,
-                fontWeight: 500,
+                fontSize: 24,
+                fontWeight: 400,
                 letterSpacing: "-0.03em",
                 margin: "0 0 8px",
               }}

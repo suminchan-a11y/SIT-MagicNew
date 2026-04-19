@@ -453,11 +453,13 @@ export default function FOCDimensionGrid() {
   const lineRefs  = useRef<(SVGLineElement | null)[]>([]);
   const rafId     = useRef(0);
   const phases    = useRef<Phase[]>([]);
+  const sectionRef = useRef<HTMLElement | null>(null);
 
   // Animation pause tracking
   const startTime   = useRef(0);
   const totalPaused = useRef(0);
   const pausedAt    = useRef<number | null>(null);
+  const hiddenAt    = useRef<number | null>(null);
 
   // Popup state — openId + which popup indices are currently visible
   const [openId, setOpenId] = useState<string | null>(null);
@@ -485,6 +487,7 @@ export default function FOCDimensionGrid() {
     startTime.current   = performance.now();
     totalPaused.current = 0;
     pausedAt.current    = null;
+    hiddenAt.current    = null;
 
     phases.current = ITEMS.map((item) => ({
       fromX: item.ax, fromY: item.ay,
@@ -544,8 +547,40 @@ export default function FOCDimensionGrid() {
       rafId.current = requestAnimationFrame(tick);
     };
 
-    rafId.current = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(rafId.current);
+    // Only run RAF while section is in the viewport — stops scroll glitch
+    // caused by JS-driven transforms compositing mid-scroll.
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          // Account for time spent off-screen
+          if (hiddenAt.current !== null) {
+            totalPaused.current += performance.now() - hiddenAt.current;
+            hiddenAt.current = null;
+          }
+          if (!rafId.current) {
+            rafId.current = requestAnimationFrame(tick);
+          }
+        } else {
+          // Stop RAF completely when off-screen
+          cancelAnimationFrame(rafId.current);
+          rafId.current = 0;
+          hiddenAt.current = performance.now();
+        }
+      },
+      { threshold: 0 },
+    );
+
+    if (sectionRef.current) {
+      observer.observe(sectionRef.current);
+    } else {
+      // Fallback if ref not ready yet
+      rafId.current = requestAnimationFrame(tick);
+    }
+
+    return () => {
+      cancelAnimationFrame(rafId.current);
+      observer.disconnect();
+    };
   }, [isMobile]);
 
   // ── Drag listeners ──────────────────────────────────────────────────────
@@ -781,9 +816,9 @@ export default function FOCDimensionGrid() {
                     >
                       {section.title}
                     </p>
-                    <div style={{ display: "flex", flexDirection: "column", gap: 4 }}>
+                    <ul style={{ margin: 0, padding: "0 0 0 18px", display: "flex", flexDirection: "column", gap: 4, listStyleType: "disc" }}>
                       {section.items.map((it, j) => (
-                        <p
+                        <li
                           key={j}
                           style={{
                             fontFamily: font,
@@ -791,13 +826,12 @@ export default function FOCDimensionGrid() {
                             fontWeight: 400,
                             lineHeight: "22px",
                             color: "#242424",
-                            margin: 0,
                           }}
                         >
                           {it}
-                        </p>
+                        </li>
                       ))}
-                    </div>
+                    </ul>
                   </div>
                 ))}
               </div>
@@ -814,10 +848,11 @@ export default function FOCDimensionGrid() {
   return (
     <>
       <section
-        style={{ backgroundColor: bg, position: "relative", width: "100%", height: 868, overflow: "hidden" }}
+        ref={sectionRef}
+        style={{ backgroundColor: bg, position: "relative", width: "100%", height: 868, overflow: "hidden", willChange: "transform" }}
       >
         {/* SVG constellation lines */}
-        <svg style={{ position: "absolute", top: 0, left: 0, width: "100%", height: "100%", pointerEvents: "none", overflow: "visible" }}>
+        <svg style={{ position: "absolute", top: 0, left: 0, width: "100%", height: "100%", pointerEvents: "none", overflow: "visible", willChange: "transform" }}>
           {CONNECTIONS.map(([a, b], i) => (
             <line
               key={`${a}-${b}`}
@@ -842,6 +877,7 @@ export default function FOCDimensionGrid() {
               position: "absolute", top: 0, left: 0, width: item.w,
               transform: `translate3d(${item.ax}px, ${item.ay}px, 0)`,
               cursor: "pointer",
+              willChange: "transform",
               backfaceVisibility: "hidden",
               WebkitBackfaceVisibility: "hidden",
             }}
@@ -977,7 +1013,7 @@ export default function FOCDimensionGrid() {
                 backgroundColor: "#ffffff",
                 borderRadius: 4,
                 boxSizing: "border-box",
-                padding: "80px 64px 128px",
+                padding: "80px 64px 80px",
                 display: "flex",
                 flexDirection: "column",
                 gap: 24,
@@ -1086,9 +1122,9 @@ export default function FOCDimensionGrid() {
                       >
                         {section.title}
                       </p>
-                      <div style={{ display: "flex", flexDirection: "column" }}>
+                      <ul style={{ margin: 0, padding: "0 0 0 20px", display: "flex", flexDirection: "column", gap: 4, listStyleType: "disc" }}>
                         {section.items.map((item, i) => (
-                          <p
+                          <li
                             key={i}
                             style={{
                               fontFamily: font,
@@ -1096,13 +1132,12 @@ export default function FOCDimensionGrid() {
                               fontWeight: 400,
                               lineHeight: "24px",
                               color: "#242424",
-                              margin: 0,
                             }}
                           >
                             {item}
-                          </p>
+                          </li>
                         ))}
-                      </div>
+                      </ul>
                     </div>
                   ))}
                 </div>
