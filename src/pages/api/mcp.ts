@@ -41,6 +41,8 @@ function json(data: unknown, status: number): Response {
 }
 
 async function handle(msg: Record<string, unknown>): Promise<unknown> {
+  if (typeof msg !== 'object' || msg === null) return null;
+
   const { id, method, params } = msg as {
     id?: string | number;
     method: string;
@@ -48,7 +50,7 @@ async function handle(msg: Record<string, unknown>): Promise<unknown> {
   };
 
   // Notifications have no id — no response required
-  if (id === undefined) return null;
+  if (id == null) return null;
 
   try {
     switch (method) {
