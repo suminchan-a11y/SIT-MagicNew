@@ -1,4 +1,4 @@
-import React, { useRef, useState, useLayoutEffect, useEffect } from "react";
+import React, { useRef, useState, useEffect } from "react";
 import { useIsMobile } from "../../hooks/useIsMobile";
 
 /**
@@ -36,27 +36,44 @@ export default function BPMissionStatement() {
   const [lines, setLines]                 = useState<string[]>([]);
   const [revealedCount, setRevealedCount] = useState(0);
 
-  /* ── Phase 1: group words into visual lines via DOM measurement ── */
-  useLayoutEffect(() => {
-    const spans = wordRefs.current.filter(Boolean) as HTMLSpanElement[];
-    if (spans.length === 0) return;
+  /* ── Phase 1: group words into visual lines via DOM measurement ──
+   * Runs after mount and retries via ResizeObserver if the component
+   * is initially hidden (display:none inside #brand-react-mount),
+   * which causes all offsetTop values to be 0. */
+  useEffect(() => {
+    const measure = (): boolean => {
+      const spans = wordRefs.current.filter(Boolean) as HTMLSpanElement[];
+      if (spans.length === 0) return false;
+      // If all offsetTops are 0 the element isn't laid out yet — skip
+      if (spans.every(s => s.offsetTop === 0)) return false;
 
-    const groups: string[][] = [];
-    let current: string[]    = [];
-    let lastTop: number | null = null;
+      const groups: string[][] = [];
+      let current: string[]    = [];
+      let lastTop: number | null = null;
 
-    spans.forEach((span, i) => {
-      const top = span.offsetTop;
-      if (lastTop !== null && top !== lastTop) {
-        groups.push(current);
-        current = [];
-      }
-      current.push(WORDS[i]);
-      lastTop = top;
-    });
-    if (current.length > 0) groups.push(current);
+      spans.forEach((span, i) => {
+        const top = span.offsetTop;
+        if (lastTop !== null && top !== lastTop) {
+          groups.push(current);
+          current = [];
+        }
+        current.push(WORDS[i]);
+        lastTop = top;
+      });
+      if (current.length > 0) groups.push(current);
 
-    setLines(groups.map(g => g.join(" ")));
+      setLines(groups.map(g => g.join(" ")));
+      return true;
+    };
+
+    if (measure()) return;
+
+    // Element not visible yet — retry when wrapper is resized into view
+    const wrapper = wrapperRef.current;
+    if (!wrapper) return;
+    const ro = new ResizeObserver(() => { if (measure()) ro.disconnect(); });
+    ro.observe(wrapper);
+    return () => ro.disconnect();
   }, [isMobile]);
 
   /* ── Phase 2: scroll-driven reveal ── */
