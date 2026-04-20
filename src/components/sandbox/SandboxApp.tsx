@@ -233,14 +233,22 @@ export function SandboxApp() {
 
       if (!res.ok) {
         setIsTyping(false);
+        appendMessage(convId, { role: 'assistant', content: 'Something went wrong — please try again.' });
         return;
       }
 
       if (activeConversation.type === 'focus-group') {
         // Non-streaming: parse **[Name]**\n[text] segments
-        const json = await res.json() as { content: string };
+        const json = await res.json() as { content?: string; error?: string };
         setIsTyping(false);
+
+        if (!json.content) {
+          appendMessage(convId, { role: 'assistant', content: 'The focus group did not respond. Please try again.' });
+          return;
+        }
+
         const segments = json.content.split(/(?=\*\*)/);
+        let parsed = 0;
         for (const seg of segments) {
           const match = seg.match(/^\*\*(.+?)\*\*\s*\n([\s\S]+)/);
           if (match) {
@@ -252,7 +260,12 @@ export function SandboxApp() {
               personaId: persona?.id,
               content: text,
             });
+            parsed++;
           }
+        }
+        // Fallback: if no **Name** format found, show raw content
+        if (parsed === 0) {
+          appendMessage(convId, { role: 'assistant', content: json.content });
         }
       } else {
         // SSE streaming
@@ -287,6 +300,7 @@ export function SandboxApp() {
       }
     } catch {
       setIsTyping(false);
+      appendMessage(convId, { role: 'assistant', content: 'Network error — please check your connection and try again.' });
     }
   }, [activeConversation, appendMessage, updateLastMessage]);
 

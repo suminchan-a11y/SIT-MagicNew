@@ -109,15 +109,20 @@ export const POST: APIRoute = async ({ request, locals }) => {
   ];
 
   if (mode === 'focus-group') {
-    // Non-streaming for focus groups
-    const response = await client.chat.completions.create({
-      model: 'gpt-4o',
-      max_tokens: 2048,
-      messages: openaiMessages,
-    });
-    return new Response(JSON.stringify({ content: response.choices[0].message.content }), {
-      headers: { 'Content-Type': 'application/json' },
-    });
+    try {
+      const response = await client.chat.completions.create({
+        model: 'gpt-4o',
+        max_tokens: 2048,
+        messages: openaiMessages,
+      });
+      const content = response.choices[0]?.message?.content ?? '';
+      return new Response(JSON.stringify({ content }), {
+        headers: { 'Content-Type': 'application/json' },
+      });
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : 'Unknown error';
+      return new Response(JSON.stringify({ error: msg }), { status: 500 });
+    }
   }
 
   // Streaming for single chat
