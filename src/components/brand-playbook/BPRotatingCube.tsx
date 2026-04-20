@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useRef } from "react";
 import { useIsMobile } from "../../hooks/useIsMobile";
+import { getScrollParent } from "../../utils/scrollParent";
 
 /**
  * BPRotatingCube — Title intro + scroll-driven cube
@@ -173,9 +174,10 @@ export default function BPRotatingCube() {
       setYRot(newY);
     };
 
-    window.addEventListener("scroll", onScroll, { passive: true });
+    const scrollEl = getScrollParent(sectionRef.current);
+    scrollEl.addEventListener("scroll", onScroll, { passive: true });
     onScroll();
-    return () => window.removeEventListener("scroll", onScroll);
+    return () => scrollEl.removeEventListener("scroll", onScroll);
   }, []);
 
   /* ── Mobile — vertical card stack with title header ── */
