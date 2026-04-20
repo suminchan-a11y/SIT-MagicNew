@@ -80,6 +80,7 @@ const KNOWLEDGE_CATALOGUE = [
   { id: 'u4i', name: 'University for Industry', path: 'docs/u4i.md' },
   { id: 'foc', name: 'Future of Communications', path: 'docs/foc.md' },
   { id: 'brand', name: 'Our Brand', path: 'docs/brand.md' },
+  { id: 'foc-findings', name: 'FoC Detailed Findings', path: 'docs/foc/findings.md' },
   { id: 'brand-voice', name: 'Brand Voice', path: 'docs/brand/voice.md' },
   { id: 'brand-terminology', name: 'Brand Terminology', path: 'docs/brand/terminology.md' },
 ];
