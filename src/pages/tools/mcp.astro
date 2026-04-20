@@ -21,7 +21,7 @@ export const prerender = true;
     <section class="hero">
       <p class="hero-eyebrow">03 · SIT MCP</p>
       <h1>One line of config.<br>Your agent gains<br><span class="red">a library.</span></h1>
-      <p class="hero-sub">A Model Context Protocol server. Brand strategy, communication frameworks, synthetic personas — all GETs, all static, zero compute. Your agent's own LLM does the thinking.</p>
+      <p class="hero-sub">A Model Context Protocol server. One line of config and your agent has full context — brand strategy, communication frameworks, synthetic personas — ready to build from immediately.</p>
     </section>
 
     <section class="library">
@@ -157,37 +157,8 @@ list_personas()   // → 6 persona blueprints</code></pre>
       </div>
     </section>
 
-    <section class="ladder">
-      <div class="ladder__inner">
-        <p class="label">What's next</p>
-        <div class="ladder__rungs">
-          <div class="rung rung--active">
-            <span class="rung__marker">Now</span>
-            <div class="rung__body">
-              <h4>Static skill library</h4>
-              <p>All GETs. Zero compute. Free to use. Works today with any MCP client.</p>
-            </div>
-          </div>
-          <div class="rung">
-            <span class="rung__marker">Next</span>
-            <div class="rung__body">
-              <h4>Add compute</h4>
-              <p>Agents call our server to validate copy — no LLM needed on their side.</p>
-            </div>
-          </div>
-          <div class="rung">
-            <span class="rung__marker">Future</span>
-            <div class="rung__body">
-              <h4>Add state</h4>
-              <p>Log usage, evolve personas from ongoing research. The moat.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <footer class="page-footer">
-      <div class="footer-big">All GETs. Zero compute. <span class="red">Free.</span></div>
+<footer class="page-footer">
+      <div class="footer-big">One config line.<br>Your agent knows <span class="red">all of SIT.</span></div>
       <div class="footer-meta">SIT Magic · MCP Server · v1 · 2026</div>
     </footer>
   </div>
@@ -196,7 +167,7 @@ list_personas()   // → 6 persona blueprints</code></pre>
   <div class="agent-content">
     <div style="max-width:48rem;margin:0 auto;padding:5rem 1.5rem;font-family:'IBM Plex Mono',monospace;font-size:0.875rem;color:rgba(229,229,229,0.6);">
       <p style="margin:0 0 8px"># sit-magic / tools / mcp</p>
-      <p style="margin:0 0 8px">MCP server — static skill library. All GETs. Zero compute.</p>
+      <p style="margin:0 0 8px">MCP server — static skill library. Full SIT context in one shot.</p>
       <br/>
       <p style="margin:0 0 8px">## Tools</p>
       <p style="margin:0 0 4px">list_skills / get_skill(id)</p>
@@ -539,53 +510,6 @@ list_personas()   // → 6 persona blueprints</code></pre>
     padding: 0 20px;
     padding-top: 1px;
     flex-shrink: 0;
-  }
-
-  /* Ladder */
-  .ladder { border-bottom: 1px solid rgba(0,0,0,0.07); padding: 72px 64px; }
-  .ladder__inner { max-width: 800px; }
-
-  .ladder__rungs {
-    border: 1px solid rgba(0,0,0,0.08);
-  }
-
-  .rung {
-    display: grid;
-    grid-template-columns: 72px 1fr;
-    gap: 24px;
-    padding: 20px 28px;
-    border-bottom: 1px solid rgba(0,0,0,0.05);
-    align-items: start;
-  }
-
-  .rung:last-child { border-bottom: none; }
-
-  .rung--active { background: rgba(228,0,43,0.03); }
-
-  .rung__marker {
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 10px;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    padding-top: 3px;
-  }
-
-  .rung--active .rung__marker { color: #E4002B; }
-  .rung:not(.rung--active) .rung__marker { color: rgba(26,26,26,0.25); }
-
-  .rung__body h4 {
-    font-size: 15px;
-    font-weight: 600;
-    margin-bottom: 4px;
-  }
-
-  .rung--active .rung__body h4 { color: #1a1a1a; }
-  .rung:not(.rung--active) .rung__body h4 { color: rgba(26,26,26,0.35); }
-
-  .rung__body p {
-    font-size: 13px;
-    line-height: 1.6;
-    color: rgba(26,26,26,0.4);
   }
 
   /* Footer */

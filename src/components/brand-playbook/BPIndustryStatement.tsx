@@ -51,9 +51,10 @@ export default function BPIndustryStatement() {
       setRevealedCount(count);
     };
 
-    window.addEventListener("scroll", update, { passive: true });
+    const container = document.getElementById("zoomedContent") ?? window;
+    container.addEventListener("scroll", update, { passive: true });
     update();
-    return () => window.removeEventListener("scroll", update);
+    return () => container.removeEventListener("scroll", update);
   }, []);
 
   /* ── Shared styles ── */

@@ -146,21 +146,23 @@ export default function FOCPillars() {
         What Are The Three Pillars?
       </h2>
 
-      {/* 3-column row — 130px gap, fixed widths from Figma */}
+      {/* 3-column row — equal flex columns, responsive */}
       <div
         style={{
           display: "flex",
           flexDirection: "row",
-          gap: 130,
+          gap: 64,
           alignItems: "flex-start",
+          width: "100%",
+          boxSizing: "border-box",
         }}
       >
         {pillars.map((p, i) => (
           <div
             key={p.title}
             style={{
-              width: p.width,
-              flexShrink: 0,
+              flex: 1,
+              minWidth: 0,
               ...revealStyle(revealed, 0.15 + i * 0.15),
             }}
           >

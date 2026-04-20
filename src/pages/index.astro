@@ -192,13 +192,14 @@ import BrandPlaybookClient from '../components/brand-playbook/BrandPlaybookClien
     width: 14px;
     height: 14px;
     stroke: #fff;
+    color: #fff;
   }
 
   /* On light surfaces, match minimize-btn--light */
   .agent-toggle.on-light {
     background: rgba(0,0,0,0.08);
   }
-  .agent-toggle.on-light svg { stroke: #000; }
+  .agent-toggle.on-light svg { stroke: #000; color: #000; }
 
   .agent-toggle.flush {
     top: 12px;
@@ -3685,6 +3686,7 @@ We are building a future we can call our <span class="manifesto-hover-word" styl
       snakeControlled = (section === 'brand' && !agentMode);
       requestAnimationFrame(() => renderZoomedCanvas());
       content.addEventListener('scroll', onZoomedScroll);
+      requestAnimationFrame(() => updateButtonContrast());
     }, 560);
   }
 
@@ -3735,6 +3737,8 @@ We are building a future we can call our <span class="manifesto-hover-word" styl
       const brandMount = document.getElementById('brand-react-mount');
       brandMount.style.display = 'block';
       content.appendChild(brandMount);
+      // Fire a scroll event so scroll-listener components initialise their state
+      requestAnimationFrame(() => content.dispatchEvent(new Event('scroll')));
       content._brandTiltCleanup = () => {
         brandMount.style.display = 'none';
         document.body.appendChild(brandMount);
@@ -3838,6 +3842,58 @@ We are building a future we can call our <span class="manifesto-hover-word" styl
     }
   }
 
+  function getZoomedBgColor() {
+    // Sample background at both button corners to determine contrast
+    const btn = document.getElementById('minimizeBtn');
+    const agentBtn = document.getElementById('agentToggle');
+    if (!btn) return null;
+
+    // Sample center of the content area (below the buttons, avoids button overlap)
+    const samplePoints = [
+      [btn.getBoundingClientRect().left + btn.offsetWidth / 2, btn.getBoundingClientRect().top + btn.offsetHeight / 2],
+      [agentBtn.getBoundingClientRect().left + agentBtn.offsetWidth / 2, agentBtn.getBoundingClientRect().top + agentBtn.offsetHeight / 2],
+    ];
+
+    // Temporarily hide buttons so elementFromPoint returns the element below
+    btn.style.pointerEvents = 'none';
+    agentBtn.style.pointerEvents = 'none';
+
+    const colors = samplePoints.map(([x, y]) => {
+      const els = document.elementsFromPoint(x, y);
+      for (const el of els) {
+        if (el === btn || el === agentBtn) continue;
+        const bg = window.getComputedStyle(el).backgroundColor;
+        if (bg && bg !== 'rgba(0, 0, 0, 0)' && bg !== 'transparent') return bg;
+      }
+      return null;
+    });
+
+    btn.style.pointerEvents = '';
+    agentBtn.style.pointerEvents = '';
+
+    return colors[0] || colors[1];
+  }
+
+  function isLightColor(color) {
+    if (!color) return true;
+    const m = color.match(/rgba?\((\d+),\s*(\d+),\s*(\d+)/);
+    if (!m) return true;
+    const [r, g, b] = [+m[1], +m[2], +m[3]];
+    return (r * 299 + g * 587 + b * 114) / 1000 > 140;
+  }
+
+  function updateButtonContrast() {
+    const btn = document.getElementById('minimizeBtn');
+    if (!btn || !btn.classList.contains('visible')) return;
+    const bg = getZoomedBgColor();
+    const light = isLightColor(bg);
+    // Swap only the color modifier class, preserve visible/flush
+    btn.className = btn.className
+      .replace(/\bminimize-btn--(light|dark|red|redark)\b/g, '')
+      .trim() + ` ${light ? 'minimize-btn--light' : 'minimize-btn--dark'}`;
+    setToggleSurface(light);
+  }
+
   function onZoomedScroll() {
     const content = document.getElementById('zoomedContent');
     const chrome = document.getElementById('zoomedChrome');
@@ -3857,6 +3913,8 @@ We are building a future we can call our <span class="manifesto-hover-word" styl
       btn.classList.remove('flush');
       agentBtn.classList.remove('flush');
     }
+
+    updateButtonContrast();
   }
 
   function zoomOut() {

@@ -318,20 +318,6 @@ export function SandboxApp() {
           <span style={{ color: '#E4002B' }}>Synthetic Personas</span>{' '}Sandbox
         </div>
         <div style={{ flex: 1 }} />
-        <button
-          onClick={() => setShowMCP(true)}
-          style={{
-            fontFamily: "'IBM Plex Mono', monospace",
-            fontSize: 11, letterSpacing: '0.12em', textTransform: 'uppercase',
-            background: 'rgba(0,0,0,0.05)', border: 'none', borderRadius: 6,
-            padding: '5px 10px', cursor: 'pointer', color: 'rgba(0,0,0,0.5)',
-            transition: 'background 0.12s',
-          }}
-          onMouseEnter={e => (e.currentTarget.style.background = 'rgba(0,0,0,0.09)')}
-          onMouseLeave={e => (e.currentTarget.style.background = 'rgba(0,0,0,0.05)')}
-        >
-          MCP
-        </button>
       </div>
 
       {/* Body */}
