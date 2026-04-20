@@ -5,6 +5,7 @@ import FOCPhoto from '../components/future-of-comms/FOCPhoto';
 import FOCDimensionSection from '../components/future-of-comms/FOCDimensionSection';
 import FOCClosing from '../components/future-of-comms/FOCClosing';
 import BrandPlaybookClient from '../components/brand-playbook/BrandPlaybookClient';
+import U4IClient from '../components/university-for-industry/U4IClient';
 ---
 <!doctype html>
 <html lang="en">
@@ -1387,6 +1388,11 @@ import BrandPlaybookClient from '../components/brand-playbook/BrandPlaybookClien
   <!-- Pre-mounted Brand Playbook (hidden until Brand section is zoomed in) -->
   <div id="brand-react-mount" style="display:none; width:100%;">
     <BrandPlaybookClient client:load />
+  </div>
+
+  <!-- Pre-mounted U4I (hidden until U4I section is zoomed in) -->
+  <div id="u4i-react-mount" style="display:none; width:100%;">
+    <U4IClient client:load />
   </div>
 
   <script is:inline>
@@ -3732,60 +3738,22 @@ import BrandPlaybookClient from '../components/brand-playbook/BrandPlaybookClien
       };
     } else if (section === 'u4i') {
       content.classList.add('editorial-body');
-      content.innerHTML = renderU4IContent();
-      // Trigger word-by-word animation when Building our future scrolls into view
-      const u4iH1 = content.querySelector('.u4i-hero-h1');
-      if (u4iH1) {
-        const obs = new IntersectionObserver((entries) => {
-          if (entries[0].isIntersecting) { u4iH1.classList.add('is-visible'); obs.disconnect(); }
-        }, { root: content, threshold: 0.5 });
-        obs.observe(u4iH1);
-      }
-
-      // Manifesto stanza reveal — fade in each stanza as it scrolls into view
-      const stanzas = content.querySelectorAll('.manifesto-stanza');
-      if (stanzas.length) {
-        const stanzaObs = new IntersectionObserver((entries) => {
-          entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('is-visible'); } });
-        }, { root: content, rootMargin: '0px 0px -50% 0px', threshold: 0 });
-        stanzas.forEach(s => stanzaObs.observe(s));
-        content._manifestoObsCleanup = () => stanzaObs.disconnect();
-      }
-
-      // Manifesto gif overlay — fades in on .manifesto-hover-word hover
-      const gifMap = {
-        changing:    '/images/university-for-industry/changing.gif',
-        directions:  '/images/university-for-industry/directions.gif',
-        world:       '/images/university-for-industry/world.gif',
-        visionaries: '/images/university-for-industry/visionaries.gif',
-        strategists: '/images/university-for-industry/strategists.gif',
-        launchpad:   '/images/university-for-industry/launchpad.gif',
-        cutting:     '/images/university-for-industry/cutting.gif',
-        action:      '/images/university-for-industry/action.jpeg',
-        reality:     '/images/university-for-industry/reality.gif',
-        chase:       '/images/university-for-industry/chase.jpeg',
-        trailblazers:'/images/university-for-industry/trailblazers.jpeg',
-        own:         '/images/university-for-industry/own.jpeg',
+      // Canvas hero header only — React mount provides all content below
+      content.innerHTML = `
+        <div class="section-hero" style="position:relative;overflow:hidden;background:#fff;">
+          <canvas id="canvas-zoomed" style="position:absolute;inset:0;width:100%;height:100%;z-index:0;"></canvas>
+          <h1 style="position:relative;z-index:1;color:#1a1a1a;">The University<br>for Industry.</h1>
+          <p class="hero-sub" style="position:absolute;bottom:36px;left:50%;transform:translateX(-50%);margin:0;color:rgba(26,26,26,0.7);">Singapore Institute of Technology · 2034 Vision</p>
+        </div>
+      `;
+      const u4iMount = document.getElementById('u4i-react-mount');
+      u4iMount.style.display = 'block';
+      content.appendChild(u4iMount);
+      requestAnimationFrame(() => content.dispatchEvent(new Event('scroll')));
+      content._u4iEmbedCleanup = () => {
+        u4iMount.style.display = 'none';
+        document.body.appendChild(u4iMount);
       };
-      const chrome = document.getElementById('zoomedChrome');
-      const gifEl = document.createElement('img');
-      gifEl.className = 'manifesto-gif';
-      gifEl.alt = '';
-      chrome.appendChild(gifEl);
-      const hoverWords = content.querySelectorAll('.manifesto-hover-word');
-      const showGif = (word) => {
-        const key = word.textContent.trim().toLowerCase();
-        const src = gifMap[key];
-        if (src) { gifEl.src = src; gifEl.style.background = 'none'; }
-        else      { gifEl.src = ''; gifEl.style.background = 'rgba(0,0,0,0.08)'; }
-        gifEl.classList.add('visible');
-      };
-      const hideGif = () => gifEl.classList.remove('visible');
-      hoverWords.forEach(w => {
-        w.addEventListener('mouseenter', () => showGif(w));
-        w.addEventListener('mouseleave', hideGif);
-      });
-      content._manifestoGifCleanup = () => { gifEl.remove(); };
 
     } else if (section === 'foc') {
       content.classList.add('editorial-body');
@@ -3919,6 +3887,7 @@ import BrandPlaybookClient from '../components/brand-playbook/BrandPlaybookClien
     if (content._manifestoObsCleanup) { content._manifestoObsCleanup(); content._manifestoObsCleanup = null; }
     if (content._manifestoGifCleanup) { content._manifestoGifCleanup(); content._manifestoGifCleanup = null; }
     if (content._focEmbedCleanup) { content._focEmbedCleanup(); content._focEmbedCleanup = null; }
+    if (content._u4iEmbedCleanup) { content._u4iEmbedCleanup(); content._u4iEmbedCleanup = null; }
 
     content.classList.remove('brand-body');
     content.classList.remove('editorial-body');

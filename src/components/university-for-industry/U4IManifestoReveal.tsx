@@ -111,8 +111,13 @@ export default function U4IManifestoReveal() {
       // × 100 converts to CSS vh units — required so thresholds above work correctly
       setScrolled(Math.max(0, -rect.top * 100 / window.innerHeight));
     };
+    const zoomed = document.getElementById("zoomedContent");
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    zoomed?.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      document.getElementById("zoomedContent")?.removeEventListener("scroll", onScroll);
+    };
   }, [isMobile]);
 
   // ── Mobile — all stanzas stacked, no animation ───────────────────────────

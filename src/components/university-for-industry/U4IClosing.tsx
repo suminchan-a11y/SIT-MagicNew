@@ -33,8 +33,13 @@ export default function U4IClosing() {
       const scrollable = wrapperRef.current.offsetHeight - window.innerHeight;
       setProgress(clamp(-rect.top / scrollable, 0, 1));
     };
+    const zoomed = document.getElementById("zoomedContent");
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    zoomed?.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      document.getElementById("zoomedContent")?.removeEventListener("scroll", onScroll);
+    };
   }, [isMobile]);
 
   // ── Phase progress ──────────────────────────────────────────────────────────
