@@ -1,5 +1,6 @@
 import React, { useRef, useState, useEffect } from "react";
 import { useIsMobile } from "../../hooks/useIsMobile";
+import { getScrollParent } from "../../utils/scrollParent";
 
 /**
  * BPIndustryStatement — sticky-scroll soft reveal
@@ -51,14 +52,10 @@ export default function BPIndustryStatement() {
       setRevealedCount(count);
     };
 
-    const zoomed = document.getElementById('zoomedContent');
-    window.addEventListener("scroll", update, { passive: true });
-    zoomed?.addEventListener("scroll", update, { passive: true });
+    const scrollEl = getScrollParent(wrapperRef.current);
+    scrollEl.addEventListener("scroll", update, { passive: true });
     update();
-    return () => {
-      window.removeEventListener("scroll", update);
-      zoomed?.removeEventListener("scroll", update);
-    };
+    return () => scrollEl.removeEventListener("scroll", update);
   }, []);
 
   /* ── Shared styles ── */
