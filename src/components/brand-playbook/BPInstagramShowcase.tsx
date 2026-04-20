@@ -31,12 +31,12 @@ export default function BPInstagramShowcase() {
       <img
         src="/images/brand-playbook/ig_black.png"
         alt="Instagram post — dark"
-        style={{ flex: 1, minWidth: 0, height: "auto", display: "block" }}
+        style={{ width: "756px", height: "865px", display: "block", flexShrink: 0 }}
       />
       <img
         src="/images/brand-playbook/ig_red.png"
         alt="Instagram post — red"
-        style={{ flex: 1, minWidth: 0, height: "auto", display: "block" }}
+        style={{ width: "756px", height: "865px", display: "block", flexShrink: 0 }}
       />
     </section>
   );
