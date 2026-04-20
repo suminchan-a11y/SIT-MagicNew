@@ -3432,6 +3432,8 @@ We are building a future we can call our <span class="manifesto-hover-word" styl
       title: 'Brand Playbook',
       body: 'Our brand identity, values, voice and visual language — the specification sheet for how SIT looks, speaks and shows up in the world.',
       cta: 'Open the playbook',
+      link: '/downloads/sit-brand-playbook-v5.pdf',
+      download: true,
     },
     {
       num: '02',
@@ -3452,13 +3454,16 @@ We are building a future we can call our <span class="manifesto-hover-word" styl
       title: 'Design Systems',
       body: 'Reusable blocks, UI components, tokens and patterns. Everything needed to ship anything that feels coherently SIT, on any surface, in any framework.',
       cta: 'Open the system',
+      link: 'https://www.figma.com/design/Ads2TI5rEfXnMoSphaebyZ/-EXTERNAL--SIT_DESIGN-SYSTEM?node-id=1-2',
     },
   ];
 
   function renderToolsContent() {
     const cardsHTML = TOOLKITS.map(t => {
       const tag = t.link ? 'a' : 'div';
-      const attrs = t.link ? ` href="${t.link}"` : '';
+      const attrs = t.link
+        ? ` href="${t.link}"${t.download ? ' download target="_blank"' : ''}`
+        : '';
       return `
       <${tag} class="editorial-toolkit"${attrs}>
         <div class="editorial-toolkit__num">${t.num}</div>
