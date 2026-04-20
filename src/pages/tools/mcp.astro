@@ -75,6 +75,10 @@ export const prerender = true;
 curl -O https://sit-magic.pages.dev/mcp/package.json
 npm install</code></pre>
             </div>
+            <div class="download-row">
+              <a class="download-btn" href="https://sit-magic.pages.dev/mcp/mcp-server.ts" download="mcp-server.ts">↓ mcp-server.ts</a>
+              <a class="download-btn" href="https://sit-magic.pages.dev/mcp/package.json" download="package.json">↓ package.json</a>
+            </div>
           </div>
         </div>
 
@@ -431,6 +435,28 @@ list_personas()   // → 6 persona blueprints</code></pre>
     line-height: 1.8;
     color: rgba(26,26,26,0.6);
     white-space: pre;
+  }
+
+  .download-row {
+    display: flex;
+    gap: 8px;
+    margin-top: 10px;
+  }
+
+  .download-btn {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.04em;
+    color: #E4002B;
+    text-decoration: none;
+    border: 1px solid rgba(228,0,43,0.25);
+    padding: 5px 12px;
+    transition: background 0.15s, border-color 0.15s;
+  }
+
+  .download-btn:hover {
+    background: rgba(228,0,43,0.05);
+    border-color: rgba(228,0,43,0.5);
   }
 
   /* Tools ref */
