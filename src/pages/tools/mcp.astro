@@ -82,7 +82,7 @@ npm install</code></pre>
           <div class="step__num">02</div>
           <div class="step__body">
             <h3>Add to your MCP config</h3>
-            <p>Point your client at the downloaded file. Works in Claude Code, Cursor, Codex, and any MCP-compatible host.</p>
+            <p>Point your client at the downloaded file. Works in Claude Code, Claude Desktop, Cursor, Codex, and any MCP-compatible host.</p>
             <p class="config-label">Claude Code — <code>~/.claude/mcp.json</code></p>
             <div class="code-block">
               <pre><code>{`{
@@ -95,6 +95,17 @@ npm install</code></pre>
 }`}</code></pre>
             </div>
             <p class="config-label">Cursor — <code>.cursor/mcp.json</code></p>
+            <div class="code-block">
+              <pre><code>{`{
+  "mcpServers": {
+    "sit-magic": {
+      "command": "npx",
+      "args": ["tsx", "/path/to/mcp-server.ts"]
+    }
+  }
+}`}</code></pre>
+            </div>
+            <p class="config-label">Claude Desktop — <code>~/Library/Application Support/Claude/claude_desktop_config.json</code></p>
             <div class="code-block">
               <pre><code>{`{
   "mcpServers": {
