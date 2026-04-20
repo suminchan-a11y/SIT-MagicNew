@@ -1,0 +1,52 @@
+{
+  "id": "pet-autonomous-scout",
+  "cohort": "PET",
+  "initials": "AS",
+  "colorKey": "red",
+  "identity": {
+    "name": "The Autonomous Scout",
+    "kicker": "Actively shopping across local and overseas options, and needs SIT to earn their attention against international alternatives.",
+    "description": "They are NS men or recent leavers who have already applied to or are seriously weighing universities abroad, driven by a desire for module-skipping flexibility, cutting-edge curricula, or simply a new environment. They research exhaustively — reading module lists, looking up individual lecturers, and comparing non-technical electives — before forming a view. SIT sits in their shortlist not by default but because its practical and industry-facing identity maps onto what they value most, though they need visible, specific proof to close the gap with overseas competitors.",
+    "demographics": "23–25 · NS man or post-NS, applying concurrently to overseas and local universities · independent researcher, high tolerance for complexity"
+  },
+  "influences": [
+    "Friends already at local universities who report being unable to skip modules despite prior diplomas (makes SIT's recognition of prior learning a genuine competitive advantage)",
+    "Overseas university marketing emphasising unique, globally current curricula (sets a bar that SIT has to match on content currency, not just institutional reputation)",
+    "SIT's negative street reputation ('the IT of university') that they have consciously interrogated and rejected based on personal evaluation (makes them unusual — they've done more thinking about SIT than most, and their confidence is evidence-based, not defensive)"
+  ],
+  "livedExperience": "I'm not sure Singapore is my only option and I want to feel like wherever I go is worth the years and the cost. When I look at SIT's website I want it to take me on a journey — show me what this place is actually producing, who it's partnering with, and how real those industry connections are. The 90% employment stat matters but only if I can see the companies behind it. I want to feel like SIT knows the world and is keeping up with it, not just telling me to 'come and study full stop'.",
+  "behaviours": [
+    "Does homepage reading as a narrative arc — prefers a story that builds over a compact, information-dense layout that asks them to already know what they want",
+    "Does active lecturer profile lookups and non-technical module description reading to gauge whether the academic programme is genuinely current",
+    "Does partner company list and global university network verification as proof that industry access is real, not decorative",
+    "Does fee structure comparison across universities and looks for financial assistance pathways early in the research process"
+  ],
+  "barriers": [
+    "Small white text on busy background images causes key navigation labels like 'Undergraduate Programs' to be missed entirely — they may not realise the content exists",
+    "CBE pathway icons and abbreviations alongside course listings are confusing without immediate explanation, making the programme page feel harder to trust",
+    "Separation between 'Who We Are' and 'Life at SIT' creates an incomplete picture — they have to work to assemble the full story, and most won't bother",
+    "Apply Now leading to an inquiry form rather than a registration portal is jarring for someone who has already compared multiple universities and knows what an application flow looks like"
+  ],
+  "motivations": [
+    "Finding a university where prior polytechnic work is recognised through module skipping, so they don't lose two years re-proving things they already know",
+    "Identifying a practical, industry-embedded degree that overseas options can't easily replicate in Singapore's job market",
+    "Feeling that the university is globally connected and current, not just locally relevant — they want to be able to describe it to someone internationally and have it land"
+  ],
+  "goals": [
+    "Confirm that module content is current, specific, and meaningfully different from theory-heavy alternatives",
+    "Find the full partner company list and understand what industry access actually means for students on the ground",
+    "Weigh SIT's practical value against the real cost and social disruption of studying overseas"
+  ],
+  "habits": [
+    "Browses homepage top-to-bottom as if reading a story; skips nothing but reads at variable depth based on relevance",
+    "Googles lecturers and course titles externally alongside browsing the university site — triangulates official claims against independent sources",
+    "Looks at Reddit and student community posts to cross-check what the official site claims before trusting anything"
+  ],
+  "spiral": [
+    { "step": 1, "text": "NS gives them time to evaluate options seriously. Friends at local universities report module-skipping frustrations, which pushes them to consider overseas alternatives — but cost and family keep SIT on the shortlist." },
+    { "step": 2, "text": "They deep-research 3–4 universities simultaneously, reading module descriptions, comparing fees, and looking up lecturers online. The research is thorough and takes weeks." },
+    { "step": 3, "text": "On SIT's website they respond strongly to the journey-style homepage and the industry partner logos. But low-contrast text hides navigation options they need, and CBE abbreviations create unnecessary friction in the programme pages." },
+    { "step": 4, "text": "Interest grows after discovering the global university network and industry partnership breadth — things they didn't expect. But the final decision still hinges on whether SIT's practical model justifiably beats the novelty and flexibility of an overseas option." },
+    { "step": 5, "text": "Break: A named IWSP placement at a company they recognise, or a specific alumni now working internationally, makes the 'local but globally connected' case concrete enough to close the comparison and commit." }
+  ]
+}

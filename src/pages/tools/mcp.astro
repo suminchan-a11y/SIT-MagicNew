@@ -68,11 +68,11 @@ export const prerender = true;
         <div class="step">
           <div class="step__num">01</div>
           <div class="step__body">
-            <h3>Clone the repo</h3>
-            <p>The MCP server reads docs and personas from the local filesystem. Clone sit-magic somewhere stable on your machine.</p>
+            <h3>Download the server</h3>
+            <p>Two files. No repo clone needed — the server fetches all content live from this site.</p>
             <div class="code-block">
-              <pre><code>git clone https://github.com/etcer-aleph/sit-magic
-cd sit-magic
+              <pre><code>curl -O https://sit-magic.pages.dev/mcp/mcp-server.ts
+curl -O https://sit-magic.pages.dev/mcp/package.json
 npm install</code></pre>
             </div>
           </div>
@@ -82,14 +82,14 @@ npm install</code></pre>
           <div class="step__num">02</div>
           <div class="step__body">
             <h3>Add to your MCP config</h3>
-            <p>Point your client at the server file. Works in Claude Code, Cursor, Codex, and any MCP-compatible host.</p>
+            <p>Point your client at the downloaded file. Works in Claude Code, Cursor, Codex, and any MCP-compatible host.</p>
             <p class="config-label">Claude Code — <code>~/.claude/mcp.json</code></p>
             <div class="code-block">
               <pre><code>{`{
   "mcpServers": {
     "sit-magic": {
       "command": "npx",
-      "args": ["tsx", "/path/to/sit-magic/mcp-server.ts"]
+      "args": ["tsx", "/path/to/mcp-server.ts"]
     }
   }
 }`}</code></pre>
@@ -100,7 +100,7 @@ npm install</code></pre>
   "mcpServers": {
     "sit-magic": {
       "command": "npx",
-      "args": ["tsx", "/path/to/sit-magic/mcp-server.ts"]
+      "args": ["tsx", "/path/to/mcp-server.ts"]
     }
   }
 }`}</code></pre>
@@ -115,7 +115,7 @@ npm install</code></pre>
             <p>Restart your client and the <code>sit-magic</code> server appears in your tool list. Your agent can now discover and pull any resource on demand.</p>
             <div class="code-block verify">
               <pre><code>list_skills()     // → 4 instruction sets
-list_knowledge()  // → 5 strategy docs
+list_knowledge()  // → 6 strategy docs
 list_personas()   // → 6 persona blueprints</code></pre>
             </div>
           </div>
