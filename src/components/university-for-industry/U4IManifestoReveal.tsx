@@ -21,23 +21,21 @@
 //
 // ── Layout ────────────────────────────────────────────────────────────────────
 //   All stanzas: text-align left, centred in viewport (600px wide)
-//   "Together." (stanzas 2 and 6): red #DA291C, bold
+//   displayLine index: 64px SemiBold — "The future." and "Together." headings
 
 import { useState, useEffect, useRef } from "react";
 import { useIsMobile } from "../../hooks/useIsMobile";
 
 const SANS = "'IBM Plex Sans', sans-serif";
-const RED  = "#DA291C";
 
 function clamp(v: number, lo: number, hi: number) {
   return Math.min(hi, Math.max(lo, v));
 }
 
-// -1 means no red line in this stanza
+// displayLine: index of the 64px SemiBold heading line (-1 = none)
 const STANZAS: {
   lines: string[];
-  align: "center" | "left";
-  redLine: number;
+  displayLine: number;
 }[] = [
   {
     lines: [
@@ -47,8 +45,7 @@ const STANZAS: {
       "With possibilities in all directions.",
       "How do we face it?",
     ],
-    align: "left",
-    redLine: -1,
+    displayLine: 0, // "The future." — 64px SemiBold heading
   },
   {
     lines: [
@@ -60,18 +57,15 @@ const STANZAS: {
       "Visionaries build; strategists execute.",
       "And every learner becomes a practitioner.",
     ],
-    align: "left",
-    redLine: 0, // "Together." — first line
+    displayLine: 0, // "Together." — 64px SemiBold heading
   },
   {
     lines: [
-      "This is the Singapore Institute",
-      "of Technology.",
+      "This is the Singapore Institute of Technology.",
       "Where every lab, every project,",
       "is a launchpad.",
     ],
-    align: "left",
-    redLine: -1,
+    displayLine: -1,
   },
   {
     lines: [
@@ -80,8 +74,7 @@ const STANZAS: {
       "Action-oriented. Market-tested.",
       "This is where visionaries bring their ideas to life.",
     ],
-    align: "left",
-    redLine: -1,
+    displayLine: -1,
   },
   {
     lines: [
@@ -90,8 +83,7 @@ const STANZAS: {
       "We put theories into action.",
       "And turn possibilities into reality.",
     ],
-    align: "left",
-    redLine: -1,
+    displayLine: -1,
   },
   {
     lines: [
@@ -99,12 +91,10 @@ const STANZAS: {
       "But we don't just wait for it.",
       "We chase it. Uniting industry trailblazers",
       "With hands-on learners,",
-      "We are building a future we can call",
-      "our own.",
+      "We are building a future we can call our own.",
       "Together.",
     ],
-    align: "left",
-    redLine: 6, // "Together." — last line
+    displayLine: 5, // "Together." — 64px SemiBold heading (last line)
   },
 ];
 
@@ -139,18 +129,21 @@ export default function U4IManifestoReveal() {
         {STANZAS.map((stanza, i) => (
           <div
             key={i}
-            style={{ marginBottom: i < STANZAS.length - 1 ? 40 : 0 }}
+            style={{ marginBottom: i < STANZAS.length - 1 ? 48 : 0 }}
           >
             {stanza.lines.map((line, j) => (
               <div
                 key={j}
                 style={{
                   fontFamily: SANS,
-                  fontSize: 20,
-                  lineHeight: "32px",
-                  fontWeight: j === stanza.redLine ? 700 : 400,
-                  color: j === stanza.redLine ? RED : "#242424",
-                  textAlign: stanza.align,
+                  fontSize: j === stanza.displayLine ? 36 : 18,
+                  lineHeight: j === stanza.displayLine ? "42px" : "28px",
+                  fontWeight: j === stanza.displayLine ? 600 : 500,
+                  color: "#242424",
+                  // Gap after display heading when it leads the stanza
+                  marginBottom: j === stanza.displayLine && j < stanza.lines.length - 1 ? 16 : 0,
+                  // Gap before display heading when it closes the stanza
+                  marginTop: j === stanza.displayLine && j > 0 ? 16 : 0,
                 }}
               >
                 {line}
@@ -194,8 +187,8 @@ export default function U4IManifestoReveal() {
                 position: "absolute",
                 left: "50%",
                 top: "50%",
-                width: 600,
-                // translateX(-50%) centres the 600px block horizontally
+                width: 760,
+                // translateX(-50%) centres the 760px block horizontally
                 // translateY(-50%) centres it vertically, then animY offsets for animation
                 transform: `translateX(-50%) translateY(calc(-50% + ${animY.toFixed(2)}px))`,
                 opacity,
@@ -208,11 +201,14 @@ export default function U4IManifestoReveal() {
                   key={j}
                   style={{
                     fontFamily: SANS,
-                    fontSize: 32,
-                    lineHeight: "48px",
-                    fontWeight: j === stanza.redLine ? 700 : 400,
-                    color: j === stanza.redLine ? RED : "#242424",
-                    textAlign: stanza.align,
+                    fontSize: j === stanza.displayLine ? 64 : 32,
+                    lineHeight: j === stanza.displayLine ? "70px" : "48px",
+                    fontWeight: j === stanza.displayLine ? 600 : 500,
+                    color: "#242424",
+                    // Gap after display heading when it leads the stanza
+                    marginBottom: j === stanza.displayLine && j < stanza.lines.length - 1 ? 24 : 0,
+                    // Gap before display heading when it closes the stanza
+                    marginTop: j === stanza.displayLine && j > 0 ? 24 : 0,
                   }}
                 >
                   {line}
