@@ -43,6 +43,7 @@ export default function BrandPlaybookClient() {
         fontFamily: "'IBM Plex Sans', sans-serif",
         backgroundColor: "#FFFFFF",
         minHeight: "100vh",
+        overflowX: "hidden",
       }}
     >
       {/* ── Section 1: Hero ── */}

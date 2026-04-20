@@ -87,12 +87,12 @@ export default function BPFocusMarkInfo() {
         paddingRight:    "64px",
         display:         "flex",
         flexDirection:   "row",
-        justifyContent:  "flex-end", /* MAX — columns pushed to right edge */
+        justifyContent:  "flex-start",
         gap:             "10px",
       }}
     >
       {/* Left column — section label */}
-      <div style={{ width: "683px", flexShrink: 0 }}>
+      <div style={{ flex: 1, minWidth: 0 }}>
         <p
           style={{
             fontFamily:    "'IBM Plex Sans', sans-serif",
@@ -110,8 +110,8 @@ export default function BPFocusMarkInfo() {
       {/* Right column — description, 2 paragraphs */}
       <div
         style={{
-          width:         "682px",
-          flexShrink:    0,
+          flex:          1,
+          minWidth:      0,
           display:       "flex",
           flexDirection: "column",
           gap:           "41px", /* ~1 line-height gap between paragraphs */
