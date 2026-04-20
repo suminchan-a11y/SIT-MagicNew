@@ -154,58 +154,68 @@ export const TOOLS_LIST = [
 ];
 
 export async function callTool(name: string, args: Record<string, string> = {}): Promise<ToolResult> {
-  switch (name) {
-    case 'list_skills':
-      return { content: [{ type: 'text', text: JSON.stringify(SKILLS_CATALOGUE, null, 2) }] };
+  try {
+    switch (name) {
+      case 'list_skills':
+        return { content: [{ type: 'text', text: JSON.stringify(SKILLS_CATALOGUE, null, 2) }] };
 
-    case 'get_skill': {
-      const entry = SKILLS_CATALOGUE.find(s => s.id === args.id);
-      if (!entry) {
+      case 'get_skill': {
+        const id = args.id ?? '';
+        const entry = SKILLS_CATALOGUE.find(s => s.id === id);
+        if (!entry) {
+          return {
+            content: [{ type: 'text', text: `Skill not found: ${id}. Use list_skills to see available options.` }],
+            isError: true,
+          };
+        }
+        const content = await fetchDoc(`/docs/tools/${id}.md`);
+        return { content: [{ type: 'text', text: content }] };
+      }
+
+      case 'list_knowledge':
         return {
-          content: [{ type: 'text', text: `Skill not found: ${args.id}. Use list_skills to see available options.` }],
+          content: [{ type: 'text', text: JSON.stringify(KNOWLEDGE_CATALOGUE.map(({ id, name }) => ({ id, name })), null, 2) }],
+        };
+
+      case 'get_knowledge': {
+        const id = args.id ?? '';
+        const entry = KNOWLEDGE_CATALOGUE.find(d => d.id === id);
+        if (!entry) {
+          return {
+            content: [{ type: 'text', text: `Knowledge doc not found: ${id}. Use list_knowledge to see available options.` }],
+            isError: true,
+          };
+        }
+        const content = await fetchDoc(entry.path);
+        return { content: [{ type: 'text', text: content }] };
+      }
+
+      case 'list_personas':
+        return { content: [{ type: 'text', text: JSON.stringify(PERSONAS_CATALOGUE, null, 2) }] };
+
+      case 'get_persona': {
+        const id = args.id ?? '';
+        const entry = PERSONAS_CATALOGUE.find(p => p.id === id);
+        if (!entry) {
+          return {
+            content: [{ type: 'text', text: `Persona not found: ${id}. Use list_personas to see available options.` }],
+            isError: true,
+          };
+        }
+        const content = await fetchDoc(`/data/personas/${id}.json`);
+        return { content: [{ type: 'text', text: content }] };
+      }
+
+      default:
+        return {
+          content: [{ type: 'text', text: `Unknown tool: ${name}` }],
           isError: true,
         };
-      }
-      const content = await fetchDoc(`/docs/tools/${args.id}.md`);
-      return { content: [{ type: 'text', text: content }] };
     }
-
-    case 'list_knowledge':
-      return {
-        content: [{ type: 'text', text: JSON.stringify(KNOWLEDGE_CATALOGUE.map(({ id, name }) => ({ id, name })), null, 2) }],
-      };
-
-    case 'get_knowledge': {
-      const entry = KNOWLEDGE_CATALOGUE.find(d => d.id === args.id);
-      if (!entry) {
-        return {
-          content: [{ type: 'text', text: `Knowledge doc not found: ${args.id}. Use list_knowledge to see available options.` }],
-          isError: true,
-        };
-      }
-      const content = await fetchDoc(entry.path);
-      return { content: [{ type: 'text', text: content }] };
-    }
-
-    case 'list_personas':
-      return { content: [{ type: 'text', text: JSON.stringify(PERSONAS_CATALOGUE, null, 2) }] };
-
-    case 'get_persona': {
-      const entry = PERSONAS_CATALOGUE.find(p => p.id === args.id);
-      if (!entry) {
-        return {
-          content: [{ type: 'text', text: `Persona not found: ${args.id}. Use list_personas to see available options.` }],
-          isError: true,
-        };
-      }
-      const content = await fetchDoc(`/data/personas/${args.id}.json`);
-      return { content: [{ type: 'text', text: content }] };
-    }
-
-    default:
-      return {
-        content: [{ type: 'text', text: `Unknown tool: ${name}` }],
-        isError: true,
-      };
+  } catch (err) {
+    return {
+      content: [{ type: 'text', text: `Server error: ${String(err)}` }],
+      isError: true,
+    };
   }
 }
