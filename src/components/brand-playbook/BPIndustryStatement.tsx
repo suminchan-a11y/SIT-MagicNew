@@ -1,5 +1,6 @@
-import React, { useRef, useState, useEffect } from "react";
+import React, { useRef, useState, useCallback } from "react";
 import { useIsMobile } from "../../hooks/useIsMobile";
+import { useScrollWhenVisible } from "../../hooks/useScrollWhenVisible";
 
 /**
  * BPIndustryStatement — sticky-scroll soft reveal
@@ -32,34 +33,18 @@ export default function BPIndustryStatement() {
   const [revealedCount, setRevealedCount] = useState(0);
 
   /* ── Scroll-driven reveal ── */
-  useEffect(() => {
+  const zoomed = typeof document !== 'undefined' ? document.getElementById('zoomedContent') : null;
+  const update = useCallback(() => {
     const wrapper = wrapperRef.current;
     if (!wrapper) return;
-
-    const update = () => {
-      const rect       = wrapper.getBoundingClientRect();
-      const scrollable = wrapper.offsetHeight - window.innerHeight;
-      if (scrollable <= 0) return;
-
-      const traveled = Math.max(0, -rect.top);
-      const progress = Math.min(1, traveled / scrollable);
-
-      const count = Math.min(
-        LINES.length,
-        Math.floor(progress * LINES.length) + 1
-      );
-      setRevealedCount(count);
-    };
-
-    const zoomed = document.getElementById('zoomedContent');
-    window.addEventListener("scroll", update, { passive: true });
-    zoomed?.addEventListener("scroll", update, { passive: true });
-    update();
-    return () => {
-      window.removeEventListener("scroll", update);
-      zoomed?.removeEventListener("scroll", update);
-    };
+    const rect       = wrapper.getBoundingClientRect();
+    const scrollable = wrapper.offsetHeight - window.innerHeight;
+    if (scrollable <= 0) return;
+    const traveled = Math.max(0, -rect.top);
+    const progress = Math.min(1, traveled / scrollable);
+    setRevealedCount(Math.min(LINES.length, Math.floor(progress * LINES.length) + 1));
   }, []);
+  useScrollWhenVisible(wrapperRef, update, zoomed ?? undefined);
 
   /* ── Shared styles ── */
   const wrapperHeight = `${(SCROLLS + 1) * 100}vh`;

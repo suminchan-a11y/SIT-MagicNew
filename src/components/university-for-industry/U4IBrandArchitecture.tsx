@@ -24,7 +24,8 @@
 //
 // Mobile: headline + 2-column image grid, no animation.
 
-import { useState, useEffect, useRef } from "react";
+import { useState, useRef, useCallback } from "react";
+import { useScrollWhenVisible } from "../../hooks/useScrollWhenVisible";
 import { useIsMobile } from "../../hooks/useIsMobile";
 
 const SANS = "'IBM Plex Sans', sans-serif";
@@ -57,18 +58,13 @@ export default function U4IBrandArchitecture() {
   const wrapperRef = useRef<HTMLDivElement>(null);
   const [progress, setProgress] = useState(0);
 
-  useEffect(() => {
-    if (isMobile) return;
-    const onScroll = () => {
-      if (!wrapperRef.current) return;
-      const rect      = wrapperRef.current.getBoundingClientRect();
-      const scrollable = wrapperRef.current.offsetHeight - window.innerHeight;
-      const scrolled   = -rect.top;
-      setProgress(clamp(scrolled / scrollable, 0, 1));
-    };
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, [isMobile]);
+  const onScroll = useCallback(() => {
+    if (!wrapperRef.current) return;
+    const rect       = wrapperRef.current.getBoundingClientRect();
+    const scrollable = wrapperRef.current.offsetHeight - window.innerHeight;
+    setProgress(clamp(-rect.top / scrollable, 0, 1));
+  }, []);
+  useScrollWhenVisible(isMobile ? { current: null } : wrapperRef, onScroll);
 
   // Global phase progress
   const entryP = clamp(progress / 0.35, 0, 1);

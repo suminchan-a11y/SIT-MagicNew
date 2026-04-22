@@ -23,7 +23,8 @@
 //   All stanzas: text-align left, centred in viewport (600px wide)
 //   displayLine index: 64px SemiBold — "The future." and "Together." headings
 
-import { useState, useEffect, useRef } from "react";
+import { useState, useRef, useCallback } from "react";
+import { useScrollWhenVisible } from "../../hooks/useScrollWhenVisible";
 import { useIsMobile } from "../../hooks/useIsMobile";
 
 const SANS = "'IBM Plex Sans', sans-serif";
@@ -103,17 +104,12 @@ export default function U4IManifestoReveal() {
   const wrapperRef = useRef<HTMLDivElement>(null);
   const [scrolled, setScrolled] = useState(0);
 
-  useEffect(() => {
-    if (isMobile) return;
-    const onScroll = () => {
-      if (!wrapperRef.current) return;
-      const rect = wrapperRef.current.getBoundingClientRect();
-      // × 100 converts to CSS vh units — required so thresholds above work correctly
-      setScrolled(Math.max(0, -rect.top * 100 / window.innerHeight));
-    };
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, [isMobile]);
+  const onScroll = useCallback(() => {
+    if (!wrapperRef.current) return;
+    const rect = wrapperRef.current.getBoundingClientRect();
+    setScrolled(Math.max(0, -rect.top * 100 / window.innerHeight));
+  }, []);
+  useScrollWhenVisible(isMobile ? { current: null } : wrapperRef, onScroll);
 
   // ── Mobile — all stanzas stacked, no animation ───────────────────────────
   if (isMobile) {

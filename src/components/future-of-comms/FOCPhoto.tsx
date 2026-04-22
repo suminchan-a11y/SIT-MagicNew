@@ -14,6 +14,7 @@ export default function FOCPhoto() {
       <img
         src="/images/future-of-comms/foc-photo.png"
         alt="SIT students engaged in collaborative industry communication"
+        loading="lazy"
         style={{
           width: "100%",
           height: "100%",
