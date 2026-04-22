@@ -1,5 +1,6 @@
-import React, { useRef, useState, useEffect } from "react";
+import React, { useRef, useState, useEffect, useCallback } from "react";
 import { useIsMobile } from "../../hooks/useIsMobile";
+import { useScrollWhenVisible } from "../../hooks/useScrollWhenVisible";
 
 /**
  * BPMissionStatement — sticky-scroll soft reveal
@@ -76,36 +77,18 @@ export default function BPMissionStatement() {
     return () => ro.disconnect();
   }, [isMobile]);
 
-  /* ── Phase 2: scroll-driven reveal ── */
-  useEffect(() => {
+  const zoomed = typeof document !== 'undefined' ? document.getElementById('zoomedContent') : null;
+  const scrollUpdate = useCallback(() => {
     const wrapper = wrapperRef.current;
     if (!wrapper || lines.length === 0) return;
-
-    const update = () => {
-      const rect       = wrapper.getBoundingClientRect();
-      const scrollable = wrapper.offsetHeight - window.innerHeight;
-      if (scrollable <= 0) return;
-
-      const traveled = Math.max(0, -rect.top);
-      const progress = Math.min(1, traveled / scrollable);
-
-      /* First line brightens at progress ≈ 0; last at (N−1)/N */
-      const count = Math.min(
-        lines.length,
-        Math.floor(progress * lines.length) + 1
-      );
-      setRevealedCount(count);
-    };
-
-    const zoomed = document.getElementById('zoomedContent');
-    window.addEventListener("scroll", update, { passive: true });
-    zoomed?.addEventListener("scroll", update, { passive: true });
-    update();
-    return () => {
-      window.removeEventListener("scroll", update);
-      zoomed?.removeEventListener("scroll", update);
-    };
+    const rect       = wrapper.getBoundingClientRect();
+    const scrollable = wrapper.offsetHeight - window.innerHeight;
+    if (scrollable <= 0) return;
+    const traveled = Math.max(0, -rect.top);
+    const progress = Math.min(1, traveled / scrollable);
+    setRevealedCount(Math.min(lines.length, Math.floor(progress * lines.length) + 1));
   }, [lines]);
+  useScrollWhenVisible(wrapperRef, scrollUpdate, zoomed ?? undefined);
 
   /* ── Shared styles ── */
   const wrapperHeight = `${(SCROLLS + 1) * 100}vh`;

@@ -47,7 +47,8 @@
 //   BP group:   x:880, top:calc(50% − 211px)  576px wide  (text 112 + 24 gap + image 286 = 422px)
 //   Prop group: x:880, top:calc(50% − 183px)  576px wide  (text 56 + 24 gap + video 286 = 366px)
 
-import { useState, useEffect, useRef } from "react";
+import { useState, useRef, useCallback } from "react";
+import { useScrollWhenVisible } from "../../hooks/useScrollWhenVisible";
 import { useIsMobile } from "../../hooks/useIsMobile";
 
 const SANS = "'IBM Plex Sans', sans-serif";
@@ -90,22 +91,12 @@ export default function U4IArchAndTonality() {
   // scrolled: CSS vh units scrolled into this section (1 unit = 1% of viewport height)
   const [scrolled, setScrolled] = useState(0);
 
-  useEffect(() => {
-    if (isMobile) return;
-    const onScroll = () => {
-      if (!wrapperRef.current) return;
-      const rect = wrapperRef.current.getBoundingClientRect();
-      // Multiply by 100 so scrolled is in CSS vh units, matching all threshold values
-      setScrolled(Math.max(0, -rect.top * 100 / window.innerHeight));
-    };
-    const zoomed = document.getElementById("zoomedContent");
-    window.addEventListener("scroll", onScroll, { passive: true });
-    zoomed?.addEventListener("scroll", onScroll, { passive: true });
-    return () => {
-      window.removeEventListener("scroll", onScroll);
-      document.getElementById("zoomedContent")?.removeEventListener("scroll", onScroll);
-    };
-  }, [isMobile]);
+  const onScroll = useCallback(() => {
+    if (!wrapperRef.current) return;
+    const rect = wrapperRef.current.getBoundingClientRect();
+    setScrolled(Math.max(0, -rect.top * 100 / window.innerHeight));
+  }, []);
+  useScrollWhenVisible(isMobile ? { current: null } : wrapperRef, onScroll);
 
   // ── Phase drivers (all thresholds in CSS vh units) ──────────────────────────
 
@@ -234,7 +225,7 @@ export default function U4IArchAndTonality() {
           <p style={{ fontFamily: SANS, fontSize: 15, lineHeight: "24px", color: "rgba(255,255,255,0.6)", margin: "0 0 32px" }}>
             The voice in which we communicate our messaging.
           </p>
-          <img src="/images/university-for-industry/ba-portrait.jpg" alt="SIT student portrait — confident, authentic, forward-looking" style={{ width: "100%", objectFit: "cover", display: "block" }} />
+          <img src="/images/university-for-industry/ba-portrait.jpg" alt="SIT student portrait — confident, authentic, forward-looking" loading="lazy" style={{ width: "100%", objectFit: "cover", display: "block" }} />
         </section>
 
         <section style={{ backgroundColor: "#000", padding: "64px 24px", width: "100%", boxSizing: "border-box" }}>
@@ -244,7 +235,7 @@ export default function U4IArchAndTonality() {
           <p style={{ fontFamily: SANS, fontSize: 15, lineHeight: "24px", color: "rgba(255,255,255,0.6)", margin: "0 0 32px" }}>
             The things we believe as a company, which inform how we act and communicate.
           </p>
-          <img src="/images/university-for-industry/sa-main.jpg" alt="SIT applied learning — industry, lifelong learning, and impact" style={{ width: "100%", objectFit: "cover", display: "block" }} />
+          <img src="/images/university-for-industry/sa-main.jpg" alt="SIT applied learning — industry, lifelong learning, and impact" loading="lazy" style={{ width: "100%", objectFit: "cover", display: "block" }} />
         </section>
 
         <section style={{ backgroundColor: "#000", padding: "64px 24px", width: "100%", boxSizing: "border-box" }}>
@@ -257,7 +248,7 @@ export default function U4IArchAndTonality() {
           <h2 style={{ fontFamily: SANS, fontSize: 28, fontWeight: 500, color: "#fff", margin: "0 0 24px", letterSpacing: "-0.03em" }}>
             Where future leaders create impact with industry
           </h2>
-          <img src="/images/university-for-industry/bp-main.jpg" alt="SIT students creating impact with industry partners" style={{ width: "100%", objectFit: "cover", display: "block" }} />
+          <img src="/images/university-for-industry/bp-main.jpg" alt="SIT students creating impact with industry partners" loading="lazy" style={{ width: "100%", objectFit: "cover", display: "block" }} />
         </section>
 
         <section style={{ backgroundColor: "#000", padding: "64px 24px", width: "100%", boxSizing: "border-box" }}>

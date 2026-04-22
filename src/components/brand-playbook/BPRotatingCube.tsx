@@ -1,5 +1,6 @@
-import React, { useState, useEffect, useRef } from "react";
+import React, { useState, useRef, useCallback } from "react";
 import { useIsMobile } from "../../hooks/useIsMobile";
+import { useScrollWhenVisible } from "../../hooks/useScrollWhenVisible";
 
 /**
  * BPRotatingCube — Title intro + scroll-driven cube
@@ -101,87 +102,52 @@ export default function BPRotatingCube() {
   const [revealedLines, setRevealedLines] = useState(0);
 
   /* Scroll driver — title opacity, cube opacity, cube rotation */
-  useEffect(() => {
-    const onScroll = () => {
-      const section = sectionRef.current;
-      if (!section) return;
+  const onScroll = React.useCallback(() => {
+    const section = sectionRef.current;
+    if (!section) return;
 
-      const rect      = section.getBoundingClientRect();
-      const scrolled  = Math.max(0, -rect.top);
-      const maxScroll = section.offsetHeight - window.innerHeight;
-      if (maxScroll <= 0) return;
+    const rect      = section.getBoundingClientRect();
+    const scrolled  = Math.max(0, -rect.top);
+    const maxScroll = section.offsetHeight - window.innerHeight;
+    if (maxScroll <= 0) return;
 
-      const vh = window.innerHeight;
+    const vh = window.innerHeight;
 
-      /*
-       * Lines reveal one-by-one at 0.12 / 0.38 / 0.62 × vh of scroll.
-       * CSS transitions on each line handle the smooth fade-up entrance.
-       */
-      const LINE_THRESHOLDS = [0.12, 0.38, 0.62];
-      setRevealedLines(LINE_THRESHOLDS.filter(f => scrolled >= f * vh).length);
+    const LINE_THRESHOLDS = [0.12, 0.38, 0.62];
+    setRevealedLines(LINE_THRESHOLDS.filter(f => scrolled >= f * vh).length);
 
-      /*
-       * Title dwells fully visible for the first 1.5 × vh of scroll,
-       * then fades to 0 over the next 0.5 × vh — creating a clear pause
-       * before the cube appears.
-       */
-      const tFadeStart = vh * 1.5;
-      const tFadeEnd   = vh * 2.0;
-      const tFade      = Math.max(0, Math.min(1, (scrolled - tFadeStart) / (tFadeEnd - tFadeStart)));
-      setTitleOpacity(1 - tFade);
+    const tFade = Math.max(0, Math.min(1, (scrolled - vh * 1.5) / (vh * 0.5)));
+    setTitleOpacity(1 - tFade);
+    setCubeOpacity(tFade);
 
-      /* ── Cube: fades in over the same window (1.5 → 2.0 × vh) ── */
-      const cFadeStart = vh * 1.5;
-      const cFadeEnd   = vh * 2.0;
-      const cFade      = Math.max(0, Math.min(1, (scrolled - cFadeStart) / (cFadeEnd - cFadeStart)));
-      setCubeOpacity(cFade);
+    const cubeScrolled = Math.max(0, scrolled - vh * 2);
+    const DWELL = vh * 0.4;
+    const TRANS = vh * 0.7;
+    const PERIOD = DWELL + TRANS;
+    const totalSteps = SNAP_STATES.length - 1;
 
-      /* ── Cube rotation — dwell + snap system ── */
-      const cubeScrolled = Math.max(0, scrolled - vh * 2);
-      const DWELL        = vh * 0.4;  // 40 vh locked per face (hard stop)
-      const TRANS        = vh * 0.7;  // 70 vh smooth rotation to next face
-      const PERIOD       = DWELL + TRANS;
-      const totalSteps   = SNAP_STATES.length - 1; // 5
-
-      let newX: number;
-      let newY: number;
-
-      if (cubeScrolled >= totalSteps * PERIOD) {
-        /* Past all transitions — lock on last face */
-        newX = SNAP_STATES[totalSteps].x;
-        newY = SNAP_STATES[totalSteps].y;
+    let newX: number, newY: number;
+    if (cubeScrolled >= totalSteps * PERIOD) {
+      newX = SNAP_STATES[totalSteps].x;
+      newY = SNAP_STATES[totalSteps].y;
+    } else {
+      const faceIdx  = Math.floor(cubeScrolled / PERIOD);
+      const inPeriod = cubeScrolled - faceIdx * PERIOD;
+      if (inPeriod <= DWELL) {
+        newX = SNAP_STATES[faceIdx].x;
+        newY = SNAP_STATES[faceIdx].y;
       } else {
-        const faceIdx  = Math.floor(cubeScrolled / PERIOD);
-        const inPeriod = cubeScrolled - faceIdx * PERIOD;
-
-        if (inPeriod <= DWELL) {
-          /* Dwell zone — hard-locked on this face */
-          newX = SNAP_STATES[faceIdx].x;
-          newY = SNAP_STATES[faceIdx].y;
-        } else {
-          /* Transition zone — fast smoothStep snap to next face */
-          const t    = Math.min(1, (inPeriod - DWELL) / TRANS);
-          const ease = smoothStep(t);
-          const from = SNAP_STATES[faceIdx];
-          const to   = SNAP_STATES[faceIdx + 1];
-          newX = from.x + (to.x - from.x) * ease;
-          newY = from.y + (to.y - from.y) * ease;
-        }
+        const ease = smoothStep(Math.min(1, (inPeriod - DWELL) / TRANS));
+        newX = SNAP_STATES[faceIdx].x + (SNAP_STATES[faceIdx + 1].x - SNAP_STATES[faceIdx].x) * ease;
+        newY = SNAP_STATES[faceIdx].y + (SNAP_STATES[faceIdx + 1].y - SNAP_STATES[faceIdx].y) * ease;
       }
-
-      setXRot(newX);
-      setYRot(newY);
-    };
-
-    const zoomed = document.getElementById('zoomedContent');
-    window.addEventListener("scroll", onScroll, { passive: true });
-    zoomed?.addEventListener("scroll", onScroll, { passive: true });
-    onScroll();
-    return () => {
-      window.removeEventListener("scroll", onScroll);
-      zoomed?.removeEventListener("scroll", onScroll);
-    };
+    }
+    setXRot(newX);
+    setYRot(newY);
   }, []);
+
+  const zoomed = typeof document !== 'undefined' ? document.getElementById('zoomedContent') : null;
+  useScrollWhenVisible(sectionRef, onScroll, zoomed ?? undefined);
 
   /* ── Mobile — vertical card stack with title header ── */
   if (isMobile) {

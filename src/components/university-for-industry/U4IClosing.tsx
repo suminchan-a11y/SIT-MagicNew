@@ -11,7 +11,8 @@
 //   SIT logo          0.15 → 0.50  fades in (no translate)
 //   0.50 → 1.00  everything holds — page ends on this pinned state
 
-import { useState, useEffect, useRef } from "react";
+import { useState, useRef, useCallback } from "react";
+import { useScrollWhenVisible } from "../../hooks/useScrollWhenVisible";
 import { useIsMobile } from "../../hooks/useIsMobile";
 
 const SANS = "'IBM Plex Sans', sans-serif";
@@ -25,22 +26,13 @@ export default function U4IClosing() {
   const wrapperRef  = useRef<HTMLDivElement>(null);
   const [progress, setProgress] = useState(0);
 
-  useEffect(() => {
-    if (isMobile) return;
-    const onScroll = () => {
-      if (!wrapperRef.current) return;
-      const rect       = wrapperRef.current.getBoundingClientRect();
-      const scrollable = wrapperRef.current.offsetHeight - window.innerHeight;
-      setProgress(clamp(-rect.top / scrollable, 0, 1));
-    };
-    const zoomed = document.getElementById("zoomedContent");
-    window.addEventListener("scroll", onScroll, { passive: true });
-    zoomed?.addEventListener("scroll", onScroll, { passive: true });
-    return () => {
-      window.removeEventListener("scroll", onScroll);
-      document.getElementById("zoomedContent")?.removeEventListener("scroll", onScroll);
-    };
-  }, [isMobile]);
+  const onScroll = useCallback(() => {
+    if (!wrapperRef.current) return;
+    const rect       = wrapperRef.current.getBoundingClientRect();
+    const scrollable = wrapperRef.current.offsetHeight - window.innerHeight;
+    setProgress(clamp(-rect.top / scrollable, 0, 1));
+  }, []);
+  useScrollWhenVisible(isMobile ? { current: null } : wrapperRef, onScroll);
 
   // ── Phase progress ──────────────────────────────────────────────────────────
   const line1P = clamp(progress / 0.40, 0, 1);              // 0.00 → 0.40
