@@ -293,8 +293,8 @@ import BrandPlaybookClient from '../components/brand-playbook/BrandPlaybookClien
     top: 52px;
     left: 52px;
     z-index: 200;
-    width: 32px;
-    height: 32px;
+    width: 44px;
+    height: 44px;
     border-radius: 8px;
     border: none;
     cursor: pointer;
@@ -3190,7 +3190,7 @@ We are building a future we can call our <span class="manifesto-hover-word" styl
       <!-- ── BPColourGuide ── -->
       <section style="width:100%;display:grid;grid-template-columns:450px 450px 1fr;grid-template-rows:450px 450px;overflow:hidden;">
         <!-- SIT Red -->
-        <div class="bp-swatch" style="background:#DA291C;grid-column:1;grid-row:1;position:relative;" onclick="navigator.clipboard.writeText('#DA291C')">
+        <div class="bp-swatch" style="background:#DA291C;grid-column:1;grid-row:1;position:relative;" role="button" tabindex="0" aria-label="Copy SIT Red hex code #DA291C" onclick="navigator.clipboard.writeText('#DA291C')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();navigator.clipboard.writeText('#DA291C')}">
           <div style="position:absolute;top:53px;left:31px;display:flex;flex-direction:column;gap:8px;">
             <span class="sumin-mono" style="font-size:14px;color:#fff;white-space:pre;">HEX:      #DA291C</span>
             <span class="sumin-mono" style="font-size:14px;color:#fff;white-space:pre;">RGB:      218 / 41 / 28</span>
@@ -3201,10 +3201,10 @@ We are building a future we can call our <span class="manifesto-hover-word" styl
         </div>
         <!-- Photo -->
         <div style="grid-column:1;grid-row:2;overflow:hidden;">
-          <img src="/images/brand-playbook/colours-photo.jpg" alt="" style="width:100%;height:100%;object-fit:cover;display:block;" />
+          <img src="/images/brand-playbook/colours-photo.jpg" alt="" aria-hidden="true" style="width:100%;height:100%;object-fit:cover;display:block;" />
         </div>
         <!-- SIT White -->
-        <div class="bp-swatch" style="background:#fff;grid-column:2;grid-row:1;position:relative;box-sizing:border-box;" onclick="navigator.clipboard.writeText('#FFFFFF')">
+        <div class="bp-swatch" style="background:#fff;grid-column:2;grid-row:1;position:relative;box-sizing:border-box;" role="button" tabindex="0" aria-label="Copy SIT White hex code #FFFFFF" onclick="navigator.clipboard.writeText('#FFFFFF')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();navigator.clipboard.writeText('#FFFFFF')}">
           <div style="position:absolute;top:53px;left:31px;display:flex;flex-direction:column;gap:8px;">
             <span class="sumin-mono" style="font-size:14px;color:#242424;white-space:pre;">HEX:      #FFFFFF</span>
             <span class="sumin-mono" style="font-size:14px;color:#242424;white-space:pre;">RGB:      255 / 255 / 255</span>
@@ -3214,7 +3214,7 @@ We are building a future we can call our <span class="manifesto-hover-word" styl
           <span class="sumin" style="position:absolute;bottom:35px;left:31px;font-weight:500;font-size:24px;color:#242424;">SIT White</span>
         </div>
         <!-- SIT Black -->
-        <div class="bp-swatch" style="background:#000;grid-column:2;grid-row:2;position:relative;" onclick="navigator.clipboard.writeText('#27251F')">
+        <div class="bp-swatch" style="background:#000;grid-column:2;grid-row:2;position:relative;" role="button" tabindex="0" aria-label="Copy SIT Black hex code #27251F" onclick="navigator.clipboard.writeText('#27251F')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();navigator.clipboard.writeText('#27251F')}">
           <div style="position:absolute;top:53px;left:31px;display:flex;flex-direction:column;gap:8px;">
             <span class="sumin-mono" style="font-size:14px;color:#fff;white-space:pre;">HEX:       #27251F</span>
             <span class="sumin-mono" style="font-size:14px;color:#fff;white-space:pre;">RGB:      39 / 37 / 31</span>

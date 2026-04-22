@@ -704,6 +704,10 @@ export default function FOCDimensionGrid() {
             <div
               key={item.id}
               onClick={() => { if (LABEL_POPUPS[item.id]) openModal(item.id); }}
+              onKeyDown={(e) => { if ((e.key === "Enter" || e.key === " ") && LABEL_POPUPS[item.id]) { e.preventDefault(); openModal(item.id); } }}
+              role={LABEL_POPUPS[item.id] ? "button" : undefined}
+              tabIndex={LABEL_POPUPS[item.id] ? 0 : undefined}
+              aria-label={LABEL_POPUPS[item.id] ? `Open ${item.label} details` : undefined}
               style={{
                 cursor: "pointer",
                 padding: "28px 0",
@@ -750,9 +754,10 @@ export default function FOCDimensionGrid() {
                 <button
                   onClick={closeModal}
                   style={{
-                    width: 32, height: 32,
+                    width: 44, height: 44,
                     display: "flex", alignItems: "center", justifyContent: "center",
                     background: "none", border: "none", cursor: "pointer", padding: 0,
+                    margin: "-6px -6px -6px 0",
                   }}
                   aria-label="Close"
                 >
@@ -766,7 +771,7 @@ export default function FOCDimensionGrid() {
               <div style={{ width: "100%", height: 220, overflow: "hidden", flexShrink: 0 }}>
                 <img
                   src={mobilePopup.image}
-                  alt=""
+                  alt={mobilePopup.dimension}
                   style={{
                     width: "100%",
                     height: "100%",
