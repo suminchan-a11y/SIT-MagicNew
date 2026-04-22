@@ -1,4 +1,4 @@
-const BASE_URL = 'https://sit-magic.pages.dev';
+const BASE_URL = 'https://sit-magic.ethan-choo.workers.dev';
 
 async function fetchDoc(path: string): Promise<string> {
   const res = await fetch(`${BASE_URL}${path}`);
@@ -7,11 +7,6 @@ async function fetchDoc(path: string): Promise<string> {
 }
 
 const SKILLS_CATALOGUE = [
-  {
-    id: 'compliance-checker',
-    name: 'Compliance Checker',
-    description: 'For AI agents. Read these rules, then check copy for naming, disclaimers, and banned terms.',
-  },
   {
     id: 'design-system',
     name: 'Design System',

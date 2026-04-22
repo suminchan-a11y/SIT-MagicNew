@@ -132,6 +132,26 @@ Each section has a distinct role. Use this to decide what content goes where:
 - Avoid rewriting FoC body copy unilaterally; the user wants to work through story tightening together
 - If continuing FoC work, inspect both the vault note and the prototype before making structural changes
 
+## Figma Large File Extraction
+
+Figma metadata for large design system files can be 26MB+ — raw XML embedded in a JSON string. Don't try to parse the whole JSON.
+
+Use Python regex on raw bytes:
+```python
+import re, json
+
+with open('metadata_raw.txt', 'rb') as f:
+    data = f.read(5_000_000)  # read in chunks
+
+# Top-level frames (JSON-escaped, 2-space indent):
+frames = re.findall(rb'\\n  <frame id=\\"([^\\"]+)\\" name=\\"([^\\"]+)\\"', data)
+
+# Text node content lives in the name= attribute:
+texts = re.findall(rb'<text id=\\"([^\\"]+)\\" name=\\"([^\\"]{10,}?)\\"', data)
+```
+
+Key: The file uses JSON-escaped newlines (`\\n`) not real newlines — search for literal `\\n  <frame`, not `\n  <frame`.
+
 ## Prototype Gotchas (public/index.html)
 
 ### `position: sticky` inside a flex column scroll container

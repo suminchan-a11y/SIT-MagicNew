@@ -68,67 +68,66 @@ export const prerender = true;
         <div class="step">
           <div class="step__num">01</div>
           <div class="step__body">
-            <h3>Download the server</h3>
-            <p>Two files. No repo clone needed — the server fetches all content live from this site.</p>
-            <div class="code-block">
-              <pre><code>curl -O https://sit-magic.pages.dev/mcp/mcp-server.ts
-curl -O https://sit-magic.pages.dev/mcp/package.json
+            <h3>Connect to your client</h3>
+            <p>Choose how you're connecting.</p>
+
+            <div class="tabs" id="connect-tabs">
+              <div class="tabs__bar">
+                <button class="tab-btn tab-btn--active" data-tab="desktop">Claude Desktop</button>
+                <button class="tab-btn" data-tab="cli">CLI / Config file</button>
+              </div>
+
+              <!-- Claude Desktop tab -->
+              <div class="tab-panel" id="tab-desktop">
+                <p class="config-label">In Claude Desktop, go to <strong>Settings → Connectors</strong>, click <strong>+</strong>, then <strong>Add custom connector</strong></p>
+                <p class="config-label" style="margin-top:0">Paste the URL and click Add:</p>
+                <div class="code-block">
+                  <pre><code>https://sit-magic.ethan-choo.workers.dev/api/mcp</code></pre>
+                </div>
+                <p class="config-label" style="margin-top: 12px; color: rgba(26,26,26,0.3);">Requires a paid Claude plan (Pro, Max, Team, or Enterprise).</p>
+              </div>
+
+              <!-- CLI tab -->
+              <div class="tab-panel tab-panel--hidden" id="tab-cli">
+                <p class="config-label">Download the server files first — no repo clone needed:</p>
+                <div class="code-block">
+                  <pre><code>curl -O https://sit-magic.ethan-choo.workers.dev/mcp/mcp-server.ts
+curl -O https://sit-magic.ethan-choo.workers.dev/mcp/package.json
 npm install</code></pre>
-            </div>
-            <div class="download-row">
-              <a class="download-btn" href="https://sit-magic.pages.dev/mcp/mcp-server.ts" download="mcp-server.ts">↓ mcp-server.ts</a>
-              <a class="download-btn" href="https://sit-magic.pages.dev/mcp/package.json" download="package.json">↓ package.json</a>
+                </div>
+                <div class="download-row">
+                  <a class="download-btn" href="https://sit-magic.ethan-choo.workers.dev/mcp/mcp-server.ts" download="mcp-server.ts">↓ mcp-server.ts</a>
+                  <a class="download-btn" href="https://sit-magic.ethan-choo.workers.dev/mcp/package.json" download="package.json">↓ package.json</a>
+                </div>
+                <p class="config-label" style="margin-top: 20px;">Claude Code — <code>~/.claude/mcp.json</code></p>
+                <div class="code-block">
+                  <pre><code>{`{
+  "mcpServers": {
+    "sit-magic": {
+      "command": "npx",
+      "args": ["tsx", "/path/to/mcp-server.ts"]
+    }
+  }
+}`}</code></pre>
+                </div>
+                <p class="config-label">Cursor — <code>.cursor/mcp.json</code></p>
+                <div class="code-block">
+                  <pre><code>{`{
+  "mcpServers": {
+    "sit-magic": {
+      "command": "npx",
+      "args": ["tsx", "/path/to/mcp-server.ts"]
+    }
+  }
+}`}</code></pre>
+                </div>
+              </div>
             </div>
           </div>
         </div>
 
         <div class="step">
           <div class="step__num">02</div>
-          <div class="step__body">
-            <h3>Add to your MCP config</h3>
-            <p>Point your client at the downloaded file. Works in Claude Code, Claude Desktop, Cursor, Codex, and any MCP-compatible host.</p>
-            <p class="config-label">Claude Code — <code>~/.claude/mcp.json</code></p>
-            <div class="code-block">
-              <pre><code>{`{
-  "mcpServers": {
-    "sit-magic": {
-      "command": "npx",
-      "args": ["tsx", "/path/to/mcp-server.ts"]
-    }
-  }
-}`}</code></pre>
-            </div>
-            <p class="config-label">Cursor — <code>.cursor/mcp.json</code></p>
-            <div class="code-block">
-              <pre><code>{`{
-  "mcpServers": {
-    "sit-magic": {
-      "command": "npx",
-      "args": ["tsx", "/path/to/mcp-server.ts"]
-    }
-  }
-}`}</code></pre>
-            </div>
-            <p class="config-label">Claude Desktop — open the app, go to <strong>Settings → Developer → Edit Config</strong>, then merge in:</p>
-            <div class="code-block">
-              <pre><code>{`{
-  "mcpServers": {
-    "sit-magic": {
-      "command": "npx",
-      "args": ["tsx", "/path/to/mcp-server.ts"]
-    }
-  }
-}`}</code></pre>
-            </div>
-            <p class="config-label">Claude.ai org plugin — <strong>Settings → Your organisation → Integrations</strong>, add remote MCP server:</p>
-            <div class="code-block">
-              <pre><code>https://sit-magic.ethan-choo.workers.dev/api/mcp</code></pre>
-            </div>
-          </div>
-        </div>
-
-        <div class="step">
-          <div class="step__num">03</div>
           <div class="step__body">
             <h3>You're connected</h3>
             <p>Restart your client and the <code>sit-magic</code> server appears in your tool list. Your agent can now discover and pull any resource on demand.</p>
@@ -196,6 +195,18 @@ list_personas()   // → 6 persona blueprints</code></pre>
       <p style="margin:0">→ <a href="/llms.txt" style="color:#E4002B">/llms.txt</a></p>
     </div>
   </div>
+
+<script>
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const tab = btn.dataset.tab;
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('tab-btn--active'));
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('tab-panel--hidden'));
+      btn.classList.add('tab-btn--active');
+      document.getElementById(`tab-${tab}`)?.classList.remove('tab-panel--hidden');
+    });
+  });
+</script>
 
 </body>
 </html>
@@ -574,6 +585,39 @@ list_personas()   // → 6 persona blueprints</code></pre>
     letter-spacing: 0.08em;
     color: rgba(26,26,26,0.25);
   }
+
+  /* Tabs */
+  .tabs { margin-top: 20px; }
+
+  .tabs__bar {
+    display: flex;
+    gap: 0;
+    border-bottom: 1px solid rgba(0,0,0,0.08);
+    margin-bottom: 24px;
+  }
+
+  .tab-btn {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    color: rgba(26,26,26,0.35);
+    background: none;
+    border: none;
+    border-bottom: 2px solid transparent;
+    padding: 10px 18px 10px 0;
+    margin-bottom: -1px;
+    cursor: pointer;
+    transition: color 0.15s, border-color 0.15s;
+  }
+
+  .tab-btn:hover { color: rgba(26,26,26,0.65); }
+
+  .tab-btn--active {
+    color: #1a1a1a;
+    border-bottom-color: #E4002B;
+  }
+
+  .tab-panel--hidden { display: none; }
 
   /* Mobile */
   @media (max-width: 768px) {
