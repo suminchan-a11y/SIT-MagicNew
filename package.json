@@ -7,7 +7,7 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "sync-docs": "rsync -av --delete docs/ public/docs/ && rsync -av --delete src/data/personas/ public/data/personas/ && cp mcp-server.ts public/mcp/mcp-server.ts",
+    "sync-docs": "cp -r docs/. public/docs/ && cp -r src/data/personas/. public/data/personas/ && cp mcp-server.ts public/mcp/mcp-server.ts",
     "build": "npm run sync-docs && astro build",
     "preview": "astro preview",
     "astro": "astro",
