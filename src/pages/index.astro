@@ -3140,8 +3140,10 @@ import U4IClient from '../components/university-for-industry/U4IClient';
           <div style="width:257px;height:64px;display:flex;flex-direction:column;justify-content:space-between;">
             <span id="sumin-fw-label" class="sumin" style="font-weight:600;font-size:16px;line-height:24px;letter-spacing:-0.03em;color:#8C8C8C;white-space:nowrap;">Font Weight — Medium</span>
             <input type="range" class="bp-fw-slider" id="sumin-fw-slider" min="100" max="700" step="100" value="500"
+              aria-labelledby="sumin-fw-label"
+              aria-valuetext="Medium"
               style="background:linear-gradient(to right,#DA291C 0%,#DA291C 66.7%,#8C8C8C 66.7%,#8C8C8C 100%);"
-              oninput="(function(sl){var w=Number(sl.value);var labels={100:'Thin',200:'ExtraLight',300:'Light',400:'Regular',500:'Medium',600:'SemiBold',700:'Bold'};document.getElementById('sumin-fw-label').textContent='Font Weight \u2014 '+labels[w];var pct=((w-100)/600*100);sl.style.background='linear-gradient(to right,#DA291C 0%,#DA291C '+pct+'%,#8C8C8C '+pct+'%,#8C8C8C 100%)';document.getElementById('sumin-sans-upper').style.fontWeight=w;document.getElementById('sumin-sans-lower').style.fontWeight=w;})(this)" />
+              oninput="(function(sl){var w=Number(sl.value);var labels={100:'Thin',200:'ExtraLight',300:'Light',400:'Regular',500:'Medium',600:'SemiBold',700:'Bold'};var name=labels[w];document.getElementById('sumin-fw-label').textContent='Font Weight \u2014 '+name;sl.setAttribute('aria-valuetext',name);var pct=((w-100)/600*100);sl.style.background='linear-gradient(to right,#DA291C 0%,#DA291C '+pct+'%,#8C8C8C '+pct+'%,#8C8C8C 100%)';document.getElementById('sumin-sans-upper').style.fontWeight=w;document.getElementById('sumin-sans-lower').style.fontWeight=w;})(this)" />
           </div>
           <a href="https://fonts.google.com/specimen/IBM+Plex+Sans" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:8px;background:#DA291C;color:#fff;font-family:'IBM Plex Sans',sans-serif;font-weight:500;font-size:16px;line-height:22px;padding:12px 16px;border-radius:4px;text-decoration:none;white-space:nowrap;">
             Download IBM Plex Sans
