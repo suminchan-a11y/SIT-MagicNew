@@ -9,10 +9,17 @@
 
   * { margin: 0; padding: 0; box-sizing: border-box; }
 
+  :root {
+    --sit-red:    #DA291C; /* SIT Red — matches tokens.css --color-sit-red-500 */
+    --sit-black:  #27251F; /* SIT Black — brand palette near-black for text/fills */
+    --sit-white:  #FFFFFF; /* SIT White — brand palette */
+    --surface-bg: #0c0c0e; /* Dark UI surface — softer than pure #000 */
+  }
+
   body {
-    background: #000;
+    background: var(--surface-bg);
     font-family: 'IBM Plex Mono', monospace;
-    color: #fff;
+    color: var(--sit-white);
     overflow-x: hidden;
     min-height: 100vh;
   }
@@ -93,10 +100,10 @@
   }
 
   /* Color schemes */
-  .screen--u4i { background: #fff; color: #000; }
-  .screen--foc { background: #1a1a1a; color: #fff; }
-  .screen--brand { background: #E4002B; color: #000; }
-  .screen--tools { background: #111; color: #E4002B; }
+  .screen--u4i   { background: var(--sit-white);  color: var(--sit-black); }
+  .screen--foc   { background: #1a1a1a;            color: var(--sit-white); }
+  .screen--tools { background: var(--surface-bg);  color: var(--sit-red);   }
+  .screen--brand { background: var(--sit-red);     color: var(--sit-black); }
 
   .screen__label {
     font-family: 'IBM Plex Sans', -apple-system, system-ui, sans-serif;
