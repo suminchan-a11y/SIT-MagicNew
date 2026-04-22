@@ -50,8 +50,8 @@ export const onRequest = defineMiddleware(async (context, next) => {
     h1 { font-size: 18px; font-weight: 600; margin-bottom: 4px; }
     p { font-size: 13px; color: rgba(0,0,0,0.5); margin-bottom: 24px; }
     input { width: 100%; border: 1.5px solid rgba(0,0,0,0.12); border-radius: 8px; padding: 10px 12px; font-size: 14px; font-family: inherit; outline: none; }
-    input:focus { border-color: #E4002B; }
-    button { margin-top: 12px; width: 100%; background: #E4002B; color: #fff; border: none; border-radius: 8px; padding: 11px; font-size: 14px; font-weight: 500; cursor: pointer; font-family: inherit; }
+    input:focus { border-color: var(--text-brand); }
+    button { margin-top: 12px; width: 100%; background: var(--bg-brand); color: #fff; border: none; border-radius: 8px; padding: 11px; font-size: 14px; font-weight: 500; cursor: pointer; font-family: inherit; }
   </style>
 </head>
 <body>

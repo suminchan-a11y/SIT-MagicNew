@@ -74,7 +74,7 @@ function MCPModal({ onClose }: { onClose: () => void }) {
         {/* Header */}
         <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', marginBottom: 24 }}>
           <div>
-            <div style={{ fontFamily: "'IBM Plex Mono', monospace", fontSize: 11, color: '#E4002B', letterSpacing: '0.14em', textTransform: 'uppercase', marginBottom: 6 }}>MCP</div>
+            <div style={{ fontFamily: "'IBM Plex Mono', monospace", fontSize: 11, color: 'var(--text-brand)', letterSpacing: '0.14em', textTransform: 'uppercase', marginBottom: 6 }}>MCP</div>
             <h2 style={{ fontSize: 20, fontWeight: 700, margin: 0 }}>Using Personas in Your Agent</h2>
           </div>
           <button onClick={onClose} style={{ background: 'none', border: 'none', cursor: 'pointer', fontSize: 22, color: 'rgba(0,0,0,0.3)', lineHeight: 1, padding: 0, marginTop: 2 }}>×</button>
@@ -135,7 +135,7 @@ function MCPModal({ onClose }: { onClose: () => void }) {
         </div>
 
         <div style={{ borderTop: '1px solid rgba(0,0,0,0.08)', paddingTop: 16, display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-          <a href="/docs/tools/personas/index.md" target="_blank" rel="noopener" style={{ fontSize: 12, color: '#E4002B', fontFamily: "'IBM Plex Mono', monospace", textDecoration: 'none' }}>
+          <a href="/docs/tools/personas/index.md" target="_blank" rel="noopener" style={{ fontSize: 12, color: 'var(--text-brand)', fontFamily: "'IBM Plex Mono', monospace", textDecoration: 'none' }}>
             → Full persona catalogue
           </a>
           <span style={{ fontSize: 11, color: 'rgba(0,0,0,0.25)', fontFamily: "'IBM Plex Mono', monospace" }}>click code blocks to copy</span>
@@ -335,7 +335,7 @@ export function SandboxApp() {
         </a>
         <div style={{ width: 1, height: 16, background: 'rgba(0,0,0,0.1)' }} />
         <div style={{ fontSize: 14, fontWeight: 600 }}>
-          <span style={{ color: '#E4002B' }}>Synthetic Personas</span>{' '}Sandbox
+          <span style={{ color: 'var(--text-brand)' }}>Synthetic Personas</span>{' '}Sandbox
         </div>
         <div style={{ flex: 1 }} />
       </div>

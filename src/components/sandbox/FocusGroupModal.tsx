@@ -28,7 +28,7 @@ function Checkbox({ checked }: { checked: boolean }) {
     <div style={{
       width: 18, height: 18, borderRadius: 5, flexShrink: 0,
       border: checked ? 'none' : '1.5px solid rgba(0,0,0,0.15)',
-      background: checked ? '#E4002B' : 'transparent',
+      background: checked ? 'var(--bg-brand)' : 'transparent',
       display: 'flex', alignItems: 'center', justifyContent: 'center',
       transition: 'background 0.12s, border-color 0.12s',
     }}>
@@ -104,7 +104,7 @@ export function FocusGroupModal({ personas, onStart, onClose }: Props) {
                   style={{
                     display: 'flex', alignItems: 'center', gap: 12,
                     padding: '12px 20px', cursor: 'pointer',
-                    background: isPreviewed ? 'rgba(228,0,43,0.04)' : 'transparent',
+                    background: isPreviewed ? 'rgba(218,41,28,0.04)' : 'transparent',
                   }}
                 >
                   <Checkbox checked={isChecked} />
@@ -157,7 +157,7 @@ export function FocusGroupModal({ personas, onStart, onClose }: Props) {
             onClick={() => canStart && onStart([...selected])}
             style={{
               padding: '8px 16px', borderRadius: 8, border: 'none', flexShrink: 0,
-              background: canStart ? '#E4002B' : 'rgba(0,0,0,0.1)',
+              background: canStart ? 'var(--bg-brand)' : 'rgba(0,0,0,0.1)',
               color: canStart ? '#fff' : 'rgba(0,0,0,0.3)',
               fontSize: 14, fontWeight: 500,
               cursor: canStart ? 'pointer' : 'default',

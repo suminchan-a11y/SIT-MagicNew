@@ -106,11 +106,11 @@ export function ChatArea({ conversation, personas, title, isTyping, onSendMessag
       {isDragging && (
         <div style={{
           position: 'absolute', inset: 0, zIndex: 50,
-          background: 'rgba(228,0,43,0.06)', border: '2px dashed #E4002B',
+          background: 'rgba(218,41,28,0.06)', border: '2px dashed var(--border-emphasis)',
           borderRadius: 0, display: 'flex', alignItems: 'center', justifyContent: 'center',
           pointerEvents: 'none',
         }}>
-          <div style={{ fontSize: 14, color: '#E4002B', fontWeight: 500 }}>Drop to attach</div>
+          <div style={{ fontSize: 14, color: 'var(--text-brand)', fontWeight: 500 }}>Drop to attach</div>
         </div>
       )}
 
@@ -127,7 +127,7 @@ export function ChatArea({ conversation, personas, title, isTyping, onSendMessag
           {title.includes('|') ? (
             <>
               {title.replace('|', '')}
-              <span style={{ color: '#E4002B', fontWeight: 300 }}>|</span>
+              <span style={{ color: 'var(--text-brand)', fontWeight: 300 }}>|</span>
             </>
           ) : title}
         </div>
@@ -220,7 +220,7 @@ export function ChatArea({ conversation, personas, title, isTyping, onSendMessag
             disabled={!canSend}
             style={{
               padding: '6px 14px', borderRadius: 8, border: 'none', flexShrink: 0,
-              background: canSend ? '#E4002B' : 'rgba(0,0,0,0.08)',
+              background: canSend ? 'var(--bg-brand)' : 'rgba(0,0,0,0.08)',
               color: canSend ? '#fff' : 'rgba(0,0,0,0.3)',
               fontSize: 13, fontWeight: 500,
               cursor: canSend ? 'pointer' : 'default',

@@ -106,8 +106,8 @@ import U4IClient from '../components/university-for-industry/U4IClient';
   /* Color schemes */
   .screen--u4i { background: #fff; color: #000; }
   .screen--foc { background: #1a1a1a; color: #fff; }
-  .screen--brand { background: #E4002B; color: #000; }
-  .screen--tools { background: #111; color: #E4002B; }
+  .screen--brand { background: var(--bg-brand); color: #000; }
+  .screen--tools { background: #111; color: var(--text-brand); }
 
   .screen__label {
     font-family: 'IBM Plex Sans', -apple-system, system-ui, sans-serif;
@@ -333,7 +333,7 @@ import U4IClient from '../components/university-for-industry/U4IClient';
   .minimize-btn--red { background: rgba(0,0,0,0.15); }
   .minimize-btn--red svg { stroke: #000; }
   .minimize-btn--redark { background: rgba(228,0,43,0.2); }
-  .minimize-btn--redark svg { stroke: #E4002B; }
+  .minimize-btn--redark svg { stroke: var(--icon-brand); }
 
   /* ── SECTION CONTENT (placeholder) ── */
   .section-hero {
@@ -432,7 +432,7 @@ import U4IClient from '../components/university-for-industry/U4IClient';
     width: 13px;
     height: 13px;
     border-radius: 50%;
-    background: #E4002B;
+    background: var(--bg-brand);
     border: none;
     cursor: pointer;
     flex-shrink: 0;
@@ -504,7 +504,7 @@ import U4IClient from '../components/university-for-industry/U4IClient';
   .file-window__body .md-h2 { color: #fff; font-weight: 600; font-size: 13px; margin-top: 20px; margin-bottom: 6px; }
   .file-window__body .md-h3 { color: rgba(255,255,255,0.8); font-weight: 600; font-size: 12px; margin-top: 16px; margin-bottom: 4px; }
   .file-window__body .md-p { color: rgba(255,255,255,0.5); font-size: 12px; line-height: 1.8; margin-bottom: 8px; }
-  .file-window__body .md-link { color: #E4002B; cursor: pointer; }
+  .file-window__body .md-link { color: var(--text-brand); cursor: pointer; }
   .file-window__body .md-link:hover { text-decoration: underline; }
   .file-window__body .md-hr { border: none; border-top: 1px solid rgba(255,255,255,0.06); margin: 16px 0; }
   .file-window__body .md-list { color: rgba(255,255,255,0.5); font-size: 12px; line-height: 1.8; padding-left: 20px; margin-bottom: 8px; }
@@ -519,7 +519,7 @@ import U4IClient from '../components/university-for-industry/U4IClient';
   /* ── HERO (red, first fold) ── */
   .brand-body .section-hero {
     min-height: calc(100vh - 80px);
-    background: #E4002B;
+    background: var(--bg-brand);
     padding: 0 clamp(20px, 4vw, 48px);
     display: flex;
     flex-direction: column;
@@ -590,7 +590,7 @@ import U4IClient from '../components/university-for-industry/U4IClient';
     font-size: 11px;
     letter-spacing: 0.18em;
     text-transform: uppercase;
-    color: #E4002B;
+    color: var(--text-brand);
     margin-bottom: 24px;
     font-weight: 500;
   }
@@ -607,7 +607,7 @@ import U4IClient from '../components/university-for-industry/U4IClient';
 
   .brand-intro h2 .focus-mark {
     display: inline-block;
-    background: #E4002B;
+    background: var(--bg-brand);
     color: #fff;
     padding: 0 14px 4px;
     transform: rotate(-1deg);
@@ -721,7 +721,7 @@ import U4IClient from '../components/university-for-industry/U4IClient';
   }
 
   .brand-footer .big .soft { color: rgba(26,26,26,0.32); }
-  .brand-footer .big .accent { color: #E4002B; }
+  .brand-footer .big .accent { color: var(--text-brand); }
 
   .brand-footer .meta {
     margin-top: 56px;
@@ -818,7 +818,7 @@ import U4IClient from '../components/university-for-industry/U4IClient';
     font-size: 11px;
     letter-spacing: 0.18em;
     text-transform: uppercase;
-    color: #E4002B;
+    color: var(--text-brand);
     margin-bottom: 24px;
     font-weight: 500;
   }
@@ -835,7 +835,7 @@ import U4IClient from '../components/university-for-industry/U4IClient';
 
   .editorial-intro h2 .focus-mark {
     display: inline-block;
-    background: #E4002B;
+    background: var(--bg-brand);
     color: #fff;
     padding: 0 14px 4px;
     transform: rotate(-1deg);
@@ -875,7 +875,7 @@ import U4IClient from '../components/university-for-industry/U4IClient';
   }
 
   .editorial-footer .big .soft { color: rgba(26,26,26,0.32); }
-  .editorial-footer .big .accent { color: #E4002B; }
+  .editorial-footer .big .accent { color: var(--text-brand); }
 
   .editorial-footer .meta {
     margin-top: 56px;
@@ -915,7 +915,7 @@ import U4IClient from '../components/university-for-industry/U4IClient';
   }
 
   .editorial-manifesto .stanza:last-child { margin-bottom: 0; }
-  .editorial-manifesto .stanza em { color: #E4002B; font-style: normal; font-weight: 500; }
+  .editorial-manifesto .stanza em { color: var(--text-brand); font-style: normal; font-weight: 500; }
   .editorial-manifesto .stanza .lead {
     color: #1a1a1a;
     font-weight: 600;
@@ -941,7 +941,7 @@ import U4IClient from '../components/university-for-industry/U4IClient';
     font-size: 11px;
     letter-spacing: 0.18em;
     text-transform: uppercase;
-    color: #E4002B;
+    color: var(--text-brand);
     margin-bottom: 16px;
     font-weight: 500;
   }
@@ -972,7 +972,7 @@ import U4IClient from '../components/university-for-industry/U4IClient';
     font-family: 'IBM Plex Mono', monospace;
     font-size: 11px;
     letter-spacing: 0.18em;
-    color: #E4002B;
+    color: var(--text-brand);
     margin-bottom: 16px;
   }
 
@@ -1119,7 +1119,7 @@ import U4IClient from '../components/university-for-industry/U4IClient';
     font-family: 'IBM Plex Mono', monospace;
     font-size: 11px;
     letter-spacing: 0.18em;
-    color: #E4002B;
+    color: var(--text-brand);
     margin-bottom: 24px;
     font-weight: 500;
   }
@@ -1155,7 +1155,7 @@ import U4IClient from '../components/university-for-industry/U4IClient';
   }
 
   .editorial-toolkit__cta .arrow {
-    color: #E4002B;
+    color: var(--text-brand);
     margin-right: 8px;
   }
 
@@ -1223,7 +1223,7 @@ import U4IClient from '../components/university-for-industry/U4IClient';
     width: 6px;
     height: 6px;
     border-radius: 50%;
-    background: #E4002B;
+    background: var(--bg-brand);
     margin-right: 8px;
     vertical-align: middle;
     animation: agentPulse 1.6s ease-in-out infinite;
@@ -1280,7 +1280,7 @@ import U4IClient from '../components/university-for-industry/U4IClient';
     margin: 28px 0;
   }
   .agent-text-body .md-link {
-    color: #E4002B;
+    color: var(--text-brand);
     cursor: pointer;
     text-decoration: none;
     border-bottom: 1px dashed rgba(228,0,43,0.4);
@@ -2377,9 +2377,9 @@ import U4IClient from '../components/university-for-industry/U4IClient';
   const PIXEL_GAP = 1.5;
 
   const SCREEN_CFG = {
-    u4i:   { bg: '#ffffff', pixel: '#E4002B', dim: '#ffffff' },
-    foc:   { bg: '#1a1a1a', pixel: '#E4002B', dim: '#1a1a1a' },
-    brand: { bg: '#E4002B', pixel: '#ffffff', dim: '#E4002B' },
+    u4i:   { bg: '#ffffff', pixel: '#DA291C', dim: '#ffffff' },
+    foc:   { bg: '#1a1a1a', pixel: '#DA291C', dim: '#1a1a1a' },
+    brand: { bg: '#DA291C', pixel: '#ffffff', dim: '#DA291C' },
     tools: { bg: '#111111', pixel: '#2a2a2a', dim: '#111111' },
   };
 
@@ -2827,11 +2827,11 @@ import U4IClient from '../components/university-for-industry/U4IClient';
       title: 'Future of Communications'
     },
     brand: {
-      bg: '#E4002B', color: '#000', btnClass: 'minimize-btn--red',
+      bg: '#DA291C', color: '#000', btnClass: 'minimize-btn--red',
       title: 'Brand Playbook'
     },
     tools: {
-      bg: '#111', color: '#E4002B', btnClass: 'minimize-btn--redark',
+      bg: '#111', color: '#DA291C', btnClass: 'minimize-btn--redark',
       title: 'Toolkits'
     }
   };
@@ -3098,7 +3098,7 @@ import U4IClient from '../components/university-for-industry/U4IClient';
       </style>
 
       <!-- ── Prototype canvas hero ── -->
-      <div class="section-hero" style="position:relative;overflow:hidden;background:#E4002B;">
+      <div class="section-hero" style="position:relative;overflow:hidden;background:var(--bg-brand);">
         <canvas id="canvas-zoomed" style="position:absolute;inset:0;width:100%;height:100%;z-index:0;"></canvas>
         <h1 style="position:relative;z-index:1;color:#000;">Brand<br>Playbook.</h1>
         <p class="hero-sub" style="position:absolute;bottom:36px;left:50%;transform:translateX(-50%);margin:0;color:rgba(0,0,0,0.55);">Singapore Institute of Technology · Brand Guidelines 2026</p>
@@ -3473,7 +3473,7 @@ import U4IClient from '../components/university-for-industry/U4IClient';
     return `
       <div class="section-hero" style="position: relative; overflow: hidden; background:#111;">
         <canvas id="canvas-zoomed" style="position:absolute;inset:0;width:100%;height:100%;z-index:0;"></canvas>
-        <h1 style="position:relative; z-index:1; color:#E4002B;">Toolkits.</h1>
+        <h1 style="position:relative; z-index:1; color:var(--text-brand);">Toolkits.</h1>
         <p class="hero-sub" style="position:absolute; bottom:36px; left:50%; transform:translateX(-50%); margin:0; color:rgba(255,255,255,0.5);">Four building blocks for agents and humans</p>
       </div>
 
@@ -3722,7 +3722,7 @@ import U4IClient from '../components/university-for-industry/U4IClient';
     if (section === 'brand') {
       content.classList.add('brand-body');
       content.innerHTML = `
-        <div class="section-hero" style="position:relative;overflow:hidden;background:#E4002B;">
+        <div class="section-hero" style="position:relative;overflow:hidden;background:var(--bg-brand);">
           <canvas id="canvas-zoomed" style="position:absolute;inset:0;width:100%;height:100%;z-index:0;"></canvas>
           <h1 style="position:relative;z-index:1;color:#000;">Brand<br>Playbook.</h1>
           <p class="hero-sub" style="position:absolute;bottom:36px;left:50%;transform:translateX(-50%);margin:0;color:rgba(0,0,0,0.5);">Singapore Institute of Technology · Our Brand</p>
