@@ -36,6 +36,9 @@ function MCPModal({ onClose }: { onClose: () => void }) {
   const personasUrl = `${origin}/docs/tools/personas/index.md`;
 
   const copyText = (text: string) => navigator.clipboard?.writeText(text);
+  const copyKeyDown = (text: string) => (e: React.KeyboardEvent) => {
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); copyText(text); }
+  };
 
   const block = (content: string) => ({
     background: '#f5f5f5',
@@ -87,7 +90,7 @@ function MCPModal({ onClose }: { onClose: () => void }) {
           <p style={{ fontSize: 13, color: 'rgba(0,0,0,0.55)', marginBottom: 10, lineHeight: 1.6 }}>
             Fetch the personas index to see all available archetypes:
           </p>
-          <div title="Click to copy" onClick={() => copyText(personasUrl)} style={block(personasUrl)}>
+          <div title="Click to copy" role="button" tabIndex={0} onClick={() => copyText(personasUrl)} onKeyDown={copyKeyDown(personasUrl)} style={block(personasUrl)}>
             {personasUrl}
           </div>
         </div>
@@ -100,7 +103,10 @@ function MCPModal({ onClose }: { onClose: () => void }) {
           </p>
           <div
             title="Click to copy"
+            role="button"
+            tabIndex={0}
             onClick={() => copyText(`{\n  "mcpServers": {\n    "sit-magic": {\n      "type": "http",\n      "url": "${origin}/mcp"\n    }\n  }\n}`)}
+            onKeyDown={copyKeyDown(`{\n  "mcpServers": {\n    "sit-magic": {\n      "type": "http",\n      "url": "${origin}/mcp"\n    }\n  }\n}`)}
             style={block('')}
           >{`{
   "mcpServers": {
@@ -122,7 +128,7 @@ function MCPModal({ onClose }: { onClose: () => void }) {
             ].map(({ label, code }) => (
               <div key={label}>
                 <div style={{ fontSize: 12, color: 'rgba(0,0,0,0.4)', marginBottom: 5 }}>{label}</div>
-                <div title="Click to copy" onClick={() => copyText(code)} style={block(code)}>{code}</div>
+                <div title="Click to copy" role="button" tabIndex={0} onClick={() => copyText(code)} onKeyDown={copyKeyDown(code)} style={block(code)}>{code}</div>
               </div>
             ))}
           </div>
