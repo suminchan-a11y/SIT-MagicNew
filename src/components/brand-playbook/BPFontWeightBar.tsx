@@ -117,6 +117,11 @@ export default function BPFontWeightBar({ weight, onWeightChange, monoWeight, on
               cursor: pointer;
               width: 100%;
             }
+            input[type=range].bp-fw-slider:focus-visible {
+              outline: 2px solid #DA291C;
+              outline-offset: 4px;
+              border-radius: 2px;
+            }
             input[type=range].bp-fw-slider::-webkit-slider-thumb {
               -webkit-appearance: none;
               width: 16px;

@@ -203,7 +203,7 @@ export default function U4IArchAndTonality() {
           {/* Hero image — full bleed edge-to-edge */}
           <img
             src={BA_IMAGES[0].src}
-            alt=""
+            alt="SIT brand architecture — students and industry collaborating"
             style={{ width: "100%", height: 240, objectFit: "cover", display: "block", marginBottom: 4 }}
           />
           {/* Next 4 images in a tight 2×2 grid */}
@@ -213,6 +213,7 @@ export default function U4IArchAndTonality() {
                 key={i}
                 src={img.src}
                 alt=""
+                aria-hidden="true"
                 style={{ width: "100%", height: 150, objectFit: "cover", display: "block" }}
               />
             ))}
@@ -221,6 +222,7 @@ export default function U4IArchAndTonality() {
           <img
             src={BA_IMAGES[5].src}
             alt=""
+            aria-hidden="true"
             style={{ width: "100%", height: 150, objectFit: "cover", display: "block" }}
           />
         </section>
@@ -232,7 +234,7 @@ export default function U4IArchAndTonality() {
           <p style={{ fontFamily: SANS, fontSize: 15, lineHeight: "24px", color: "rgba(255,255,255,0.6)", margin: "0 0 32px" }}>
             The voice in which we communicate our messaging.
           </p>
-          <img src="/images/university-for-industry/ba-portrait.jpg" alt="" style={{ width: "100%", objectFit: "cover", display: "block" }} />
+          <img src="/images/university-for-industry/ba-portrait.jpg" alt="SIT student portrait — confident, authentic, forward-looking" style={{ width: "100%", objectFit: "cover", display: "block" }} />
         </section>
 
         <section style={{ backgroundColor: "#000", padding: "64px 24px", width: "100%", boxSizing: "border-box" }}>
@@ -242,7 +244,7 @@ export default function U4IArchAndTonality() {
           <p style={{ fontFamily: SANS, fontSize: 15, lineHeight: "24px", color: "rgba(255,255,255,0.6)", margin: "0 0 32px" }}>
             The things we believe as a company, which inform how we act and communicate.
           </p>
-          <img src="/images/university-for-industry/sa-main.jpg" alt="" style={{ width: "100%", objectFit: "cover", display: "block" }} />
+          <img src="/images/university-for-industry/sa-main.jpg" alt="SIT applied learning — industry, lifelong learning, and impact" style={{ width: "100%", objectFit: "cover", display: "block" }} />
         </section>
 
         <section style={{ backgroundColor: "#000", padding: "64px 24px", width: "100%", boxSizing: "border-box" }}>
@@ -255,7 +257,7 @@ export default function U4IArchAndTonality() {
           <h2 style={{ fontFamily: SANS, fontSize: 28, fontWeight: 500, color: "#fff", margin: "0 0 24px", letterSpacing: "-0.03em" }}>
             Where future leaders create impact with industry
           </h2>
-          <img src="/images/university-for-industry/bp-main.jpg" alt="" style={{ width: "100%", objectFit: "cover", display: "block" }} />
+          <img src="/images/university-for-industry/bp-main.jpg" alt="SIT students creating impact with industry partners" style={{ width: "100%", objectFit: "cover", display: "block" }} />
         </section>
 
         <section style={{ backgroundColor: "#000", padding: "64px 24px", width: "100%", boxSizing: "border-box" }}>
