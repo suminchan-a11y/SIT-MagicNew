@@ -5,6 +5,7 @@ import FOCPhoto from '../components/future-of-comms/FOCPhoto';
 import FOCDimensionSection from '../components/future-of-comms/FOCDimensionSection';
 import FOCClosing from '../components/future-of-comms/FOCClosing';
 import BrandPlaybookClient from '../components/brand-playbook/BrandPlaybookClient';
+import U4IClient from '../components/university-for-industry/U4IClient';
 ---
 <!doctype html>
 <html lang="en">
@@ -192,13 +193,14 @@ import BrandPlaybookClient from '../components/brand-playbook/BrandPlaybookClien
     width: 14px;
     height: 14px;
     stroke: #fff;
+    color: #fff;
   }
 
   /* On light surfaces, match minimize-btn--light */
   .agent-toggle.on-light {
     background: rgba(0,0,0,0.08);
   }
-  .agent-toggle.on-light svg { stroke: #000; }
+  .agent-toggle.on-light svg { stroke: #000; color: #000; }
 
   .agent-toggle.flush {
     top: 12px;
@@ -1386,6 +1388,11 @@ import BrandPlaybookClient from '../components/brand-playbook/BrandPlaybookClien
   <!-- Pre-mounted Brand Playbook (hidden until Brand section is zoomed in) -->
   <div id="brand-react-mount" style="display:none; width:100%;">
     <BrandPlaybookClient client:load />
+  </div>
+
+  <!-- Pre-mounted U4I (hidden until U4I section is zoomed in) -->
+  <div id="u4i-react-mount" style="display:none; width:100%;">
+    <U4IClient client:load />
   </div>
 
   <script is:inline>
@@ -3031,49 +3038,36 @@ import BrandPlaybookClient from '../components/brand-playbook/BrandPlaybookClien
 
       <!-- ── U4IHero: Building our future ── -->
       <section class="sumin" style="background:#fff;padding:128px 64px;width:100%;box-sizing:border-box;display:flex;flex-direction:column;min-height:688px;">
-        <h1 class="u4i-hero-h1" style="font-size:140px;line-height:160px;font-weight:700;color:#242424;margin:0;letter-spacing:-0.04em;">
+        <h1 class="u4i-hero-h1" style="font-size:140px;line-height:160px;font-weight:600;color:#242424;margin:0;letter-spacing:-0.04em;">
           <span class="u4i-word" style="--i:0">Building</span> <span class="u4i-word" style="--i:1">our</span> <span class="u4i-word" style="--i:2">future,</span><br>
           <span class="u4i-word" style="--i:3">as</span> <span class="u4i-word" style="--i:4">the</span> <span class="u4i-word" style="--i:5">University</span><br>
-          <span class="u4i-word" style="--i:6">for</span> <span class="u4i-industry"><span class="u4i-industry-bg"></span><span class="u4i-industry-text">Industry</span></span>
+          <span class="u4i-word" style="--i:6">for</span> <span class="u4i-industry"><span class="u4i-industry-bg"></span><span class="u4i-industry-text">Industry.</span></span>
         </h1>
       </section>
 
       <!-- ── U4IManifesto: Poem ── -->
-      <section class="sumin" style="background:#fff;padding:128px 64px 192px;width:100%;box-sizing:border-box;display:flex;gap:10px;">
-        <div style="width:160px;flex-shrink:0;"></div>
-        <div style="display:flex;flex-direction:column;gap:96px;">
-          <p class="manifesto-stanza" style="font-family:'IBM Plex Sans',sans-serif;font-size:48px;line-height:64px;font-weight:400;color:#242424;margin:0;white-space:pre;">The future.
-It is always <span class="manifesto-hover-word" style="cursor:default;">changing</span>.
-A path of endless challenges,
-With possibilities in all <span class="manifesto-hover-word" style="cursor:default;">directions</span>.
-How do we face it?</p>
-          <div style="display:flex;flex-direction:column;">
-            <p class="manifesto-stanza" style="font-family:'IBM Plex Sans',sans-serif;font-size:48px;line-height:64px;font-weight:700;color:#DA291C;margin:0;">Together.</p>
-            <p class="manifesto-stanza" style="font-family:'IBM Plex Sans',sans-serif;font-size:48px;line-height:64px;font-weight:400;color:#242424;margin:0;white-space:pre;">Partnering the best in industry,
-the real <span class="manifesto-hover-word" style="cursor:default;">world</span> becomes our classroom;
-As the world changes, we innovate.
-Through every collaboration,
-<span class="manifesto-hover-word" style="cursor:default;">Visionaries</span> build; <span class="manifesto-hover-word" style="cursor:default;">strategists</span> execute.
-And every learner becomes a practitioner.</p>
+      <section class="sumin" style="background:#fff;padding:128px 64px 192px;width:100%;box-sizing:border-box;">
+        <div style="width:760px;margin:0 auto;display:flex;flex-direction:column;gap:96px;">
+          <div class="manifesto-stanza">
+            <p style="font-family:'IBM Plex Sans',sans-serif;font-size:64px;line-height:70px;font-weight:600;color:#242424;margin:0 0 24px;">The future.</p>
+            <p style="font-family:'IBM Plex Sans',sans-serif;font-size:32px;line-height:48px;font-weight:500;color:#242424;margin:0;">It is always changing.<br>A path of endless challenges,<br>With possibilities in all directions.<br>How do we face it?</p>
           </div>
-          <p class="manifesto-stanza" style="font-family:'IBM Plex Sans',sans-serif;font-size:48px;line-height:64px;font-weight:400;color:#242424;margin:0;white-space:pre;">This is the Singapore Institute of Technology.
-Where every lab, every project,
-is a <span class="manifesto-hover-word" style="cursor:default;">launchpad</span>.</p>
-          <p class="manifesto-stanza" style="font-family:'IBM Plex Sans',sans-serif;font-size:48px;line-height:64px;font-weight:400;color:#242424;margin:0;white-space:pre;">We don't just study challenges.
-We co-create solutions.
-Action-oriented. Market-tested.
-This is where visionaries bring their ideas to life.</p>
-          <p class="manifesto-stanza" style="font-family:'IBM Plex Sans',sans-serif;font-size:48px;line-height:64px;font-weight:400;color:#242424;margin:0;white-space:pre;">We are the University for Industry.
-Moving forward at the <span class="manifesto-hover-word" style="cursor:default;">cutting</span> edge.
-We put theories into action.
-And turn possibilities into reality.</p>
-          <div style="display:flex;flex-direction:column;">
-            <p class="manifesto-stanza" style="font-family:'IBM Plex Sans',sans-serif;font-size:48px;line-height:64px;font-weight:400;color:#242424;margin:0;white-space:pre;">The future. It is always changing,
-But we don't just wait for it.
-We <span class="manifesto-hover-word" style="cursor:default;">chase</span> it. Uniting industry <span class="manifesto-hover-word" style="cursor:default;">trailblazers</span>
-With hands-on learners,
-We are building a future we can call our <span class="manifesto-hover-word" style="cursor:default;">own</span>.</p>
-            <p class="manifesto-stanza" style="font-family:'IBM Plex Sans',sans-serif;font-size:48px;line-height:64px;font-weight:700;color:#DA291C;margin:0;">Together.</p>
+          <div class="manifesto-stanza">
+            <p style="font-family:'IBM Plex Sans',sans-serif;font-size:64px;line-height:70px;font-weight:600;color:#242424;margin:0 0 24px;">Together.</p>
+            <p style="font-family:'IBM Plex Sans',sans-serif;font-size:32px;line-height:48px;font-weight:500;color:#242424;margin:0;">Partnering the best in industry,<br>the real world becomes our classroom;<br>As the world changes, we innovate.<br>Through every collaboration,<br>Visionaries build; strategists execute.<br>And every learner becomes a practitioner.</p>
+          </div>
+          <div class="manifesto-stanza">
+            <p style="font-family:'IBM Plex Sans',sans-serif;font-size:32px;line-height:48px;font-weight:500;color:#242424;margin:0;">This is the Singapore Institute of Technology.<br>Where every lab, every project,<br>is a launchpad.</p>
+          </div>
+          <div class="manifesto-stanza">
+            <p style="font-family:'IBM Plex Sans',sans-serif;font-size:32px;line-height:48px;font-weight:500;color:#242424;margin:0;">We don't just study challenges.<br>We co-create solutions.<br>Action-oriented. Market-tested.<br>This is where visionaries bring their ideas to life.</p>
+          </div>
+          <div class="manifesto-stanza">
+            <p style="font-family:'IBM Plex Sans',sans-serif;font-size:32px;line-height:48px;font-weight:500;color:#242424;margin:0;">We are the University for Industry.<br>Moving forward at the cutting edge.<br>We put theories into action.<br>And turn possibilities into reality.</p>
+          </div>
+          <div class="manifesto-stanza">
+            <p style="font-family:'IBM Plex Sans',sans-serif;font-size:32px;line-height:48px;font-weight:500;color:#242424;margin:0 0 24px;">The future. It is always changing,<br>But we don't just wait for it.<br>We chase it. Uniting industry trailblazers<br>With hands-on learners,<br>We are building a future we can call our own.</p>
+            <p style="font-family:'IBM Plex Sans',sans-serif;font-size:64px;line-height:70px;font-weight:600;color:#242424;margin:0;">Together.</p>
           </div>
         </div>
       </section>
@@ -3432,6 +3426,8 @@ We are building a future we can call our <span class="manifesto-hover-word" styl
       title: 'Brand Playbook',
       body: 'Our brand identity, values, voice and visual language — the specification sheet for how SIT looks, speaks and shows up in the world.',
       cta: 'Open the playbook',
+      link: '/downloads/sit-brand-playbook-v5.pdf',
+      download: true,
     },
     {
       num: '02',
@@ -3445,19 +3441,23 @@ We are building a future we can call our <span class="manifesto-hover-word" styl
       title: 'SIT MCP',
       body: 'A Model Context Protocol server that gives AI agents structured access to the SIT knowledge base. Read-only, static, composable — your agent\'s own LLM does the thinking.',
       cta: 'Connect an agent',
+      link: '/tools/mcp',
     },
     {
       num: '04',
       title: 'Design Systems',
       body: 'Reusable blocks, UI components, tokens and patterns. Everything needed to ship anything that feels coherently SIT, on any surface, in any framework.',
       cta: 'Open the system',
+      link: 'https://www.figma.com/design/Ads2TI5rEfXnMoSphaebyZ/-EXTERNAL--SIT_DESIGN-SYSTEM?node-id=1-2',
     },
   ];
 
   function renderToolsContent() {
     const cardsHTML = TOOLKITS.map(t => {
       const tag = t.link ? 'a' : 'div';
-      const attrs = t.link ? ` href="${t.link}"` : '';
+      const attrs = t.link
+        ? ` href="${t.link}"${t.download ? ' download target="_blank"' : ''}`
+        : '';
       return `
       <${tag} class="editorial-toolkit"${attrs}>
         <div class="editorial-toolkit__num">${t.num}</div>
@@ -3679,6 +3679,7 @@ We are building a future we can call our <span class="manifesto-hover-word" styl
       snakeControlled = (section === 'brand' && !agentMode);
       requestAnimationFrame(() => renderZoomedCanvas());
       content.addEventListener('scroll', onZoomedScroll);
+      requestAnimationFrame(() => updateButtonContrast());
     }, 560);
   }
 
@@ -3729,66 +3730,30 @@ We are building a future we can call our <span class="manifesto-hover-word" styl
       const brandMount = document.getElementById('brand-react-mount');
       brandMount.style.display = 'block';
       content.appendChild(brandMount);
+      // Fire a scroll event so scroll-listener components initialise their state
+      requestAnimationFrame(() => content.dispatchEvent(new Event('scroll')));
       content._brandTiltCleanup = () => {
         brandMount.style.display = 'none';
         document.body.appendChild(brandMount);
       };
     } else if (section === 'u4i') {
       content.classList.add('editorial-body');
-      content.innerHTML = renderU4IContent();
-      // Trigger word-by-word animation when Building our future scrolls into view
-      const u4iH1 = content.querySelector('.u4i-hero-h1');
-      if (u4iH1) {
-        const obs = new IntersectionObserver((entries) => {
-          if (entries[0].isIntersecting) { u4iH1.classList.add('is-visible'); obs.disconnect(); }
-        }, { root: content, threshold: 0.5 });
-        obs.observe(u4iH1);
-      }
-
-      // Manifesto stanza reveal — fade in each stanza as it scrolls into view
-      const stanzas = content.querySelectorAll('.manifesto-stanza');
-      if (stanzas.length) {
-        const stanzaObs = new IntersectionObserver((entries) => {
-          entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('is-visible'); } });
-        }, { root: content, rootMargin: '0px 0px -50% 0px', threshold: 0 });
-        stanzas.forEach(s => stanzaObs.observe(s));
-        content._manifestoObsCleanup = () => stanzaObs.disconnect();
-      }
-
-      // Manifesto gif overlay — fades in on .manifesto-hover-word hover
-      const gifMap = {
-        changing:    '/images/university-for-industry/changing.gif',
-        directions:  '/images/university-for-industry/directions.gif',
-        world:       '/images/university-for-industry/world.gif',
-        visionaries: '/images/university-for-industry/visionaries.gif',
-        strategists: '/images/university-for-industry/strategists.gif',
-        launchpad:   '/images/university-for-industry/launchpad.gif',
-        cutting:     '/images/university-for-industry/cutting.gif',
-        action:      '/images/university-for-industry/action.jpeg',
-        reality:     '/images/university-for-industry/reality.gif',
-        chase:       '/images/university-for-industry/chase.jpeg',
-        trailblazers:'/images/university-for-industry/trailblazers.jpeg',
-        own:         '/images/university-for-industry/own.jpeg',
+      // Canvas hero header only — React mount provides all content below
+      content.innerHTML = `
+        <div class="section-hero" style="position:relative;overflow:hidden;background:#fff;">
+          <canvas id="canvas-zoomed" style="position:absolute;inset:0;width:100%;height:100%;z-index:0;"></canvas>
+          <h1 style="position:relative;z-index:1;color:#1a1a1a;">The University<br>for Industry.</h1>
+          <p class="hero-sub" style="position:absolute;bottom:36px;left:50%;transform:translateX(-50%);margin:0;color:rgba(26,26,26,0.7);">Singapore Institute of Technology · 2034 Vision</p>
+        </div>
+      `;
+      const u4iMount = document.getElementById('u4i-react-mount');
+      u4iMount.style.display = 'block';
+      content.appendChild(u4iMount);
+      requestAnimationFrame(() => content.dispatchEvent(new Event('scroll')));
+      content._u4iEmbedCleanup = () => {
+        u4iMount.style.display = 'none';
+        document.body.appendChild(u4iMount);
       };
-      const chrome = document.getElementById('zoomedChrome');
-      const gifEl = document.createElement('img');
-      gifEl.className = 'manifesto-gif';
-      gifEl.alt = '';
-      chrome.appendChild(gifEl);
-      const hoverWords = content.querySelectorAll('.manifesto-hover-word');
-      const showGif = (word) => {
-        const key = word.textContent.trim().toLowerCase();
-        const src = gifMap[key];
-        if (src) { gifEl.src = src; gifEl.style.background = 'none'; }
-        else      { gifEl.src = ''; gifEl.style.background = 'rgba(0,0,0,0.08)'; }
-        gifEl.classList.add('visible');
-      };
-      const hideGif = () => gifEl.classList.remove('visible');
-      hoverWords.forEach(w => {
-        w.addEventListener('mouseenter', () => showGif(w));
-        w.addEventListener('mouseleave', hideGif);
-      });
-      content._manifestoGifCleanup = () => { gifEl.remove(); };
 
     } else if (section === 'foc') {
       content.classList.add('editorial-body');
@@ -3832,6 +3797,58 @@ We are building a future we can call our <span class="manifesto-hover-word" styl
     }
   }
 
+  function getZoomedBgColor() {
+    // Sample background at both button corners to determine contrast
+    const btn = document.getElementById('minimizeBtn');
+    const agentBtn = document.getElementById('agentToggle');
+    if (!btn) return null;
+
+    // Sample center of the content area (below the buttons, avoids button overlap)
+    const samplePoints = [
+      [btn.getBoundingClientRect().left + btn.offsetWidth / 2, btn.getBoundingClientRect().top + btn.offsetHeight / 2],
+      [agentBtn.getBoundingClientRect().left + agentBtn.offsetWidth / 2, agentBtn.getBoundingClientRect().top + agentBtn.offsetHeight / 2],
+    ];
+
+    // Temporarily hide buttons so elementFromPoint returns the element below
+    btn.style.pointerEvents = 'none';
+    agentBtn.style.pointerEvents = 'none';
+
+    const colors = samplePoints.map(([x, y]) => {
+      const els = document.elementsFromPoint(x, y);
+      for (const el of els) {
+        if (el === btn || el === agentBtn) continue;
+        const bg = window.getComputedStyle(el).backgroundColor;
+        if (bg && bg !== 'rgba(0, 0, 0, 0)' && bg !== 'transparent') return bg;
+      }
+      return null;
+    });
+
+    btn.style.pointerEvents = '';
+    agentBtn.style.pointerEvents = '';
+
+    return colors[0] || colors[1];
+  }
+
+  function isLightColor(color) {
+    if (!color) return true;
+    const m = color.match(/rgba?\((\d+),\s*(\d+),\s*(\d+)/);
+    if (!m) return true;
+    const [r, g, b] = [+m[1], +m[2], +m[3]];
+    return (r * 299 + g * 587 + b * 114) / 1000 > 140;
+  }
+
+  function updateButtonContrast() {
+    const btn = document.getElementById('minimizeBtn');
+    if (!btn || !btn.classList.contains('visible')) return;
+    const bg = getZoomedBgColor();
+    const light = isLightColor(bg);
+    // Swap only the color modifier class, preserve visible/flush
+    btn.className = btn.className
+      .replace(/\bminimize-btn--(light|dark|red|redark)\b/g, '')
+      .trim() + ` ${light ? 'minimize-btn--light' : 'minimize-btn--dark'}`;
+    setToggleSurface(light);
+  }
+
   function onZoomedScroll() {
     const content = document.getElementById('zoomedContent');
     const chrome = document.getElementById('zoomedChrome');
@@ -3851,6 +3868,8 @@ We are building a future we can call our <span class="manifesto-hover-word" styl
       btn.classList.remove('flush');
       agentBtn.classList.remove('flush');
     }
+
+    updateButtonContrast();
   }
 
   function zoomOut() {
@@ -3868,6 +3887,7 @@ We are building a future we can call our <span class="manifesto-hover-word" styl
     if (content._manifestoObsCleanup) { content._manifestoObsCleanup(); content._manifestoObsCleanup = null; }
     if (content._manifestoGifCleanup) { content._manifestoGifCleanup(); content._manifestoGifCleanup = null; }
     if (content._focEmbedCleanup) { content._focEmbedCleanup(); content._focEmbedCleanup = null; }
+    if (content._u4iEmbedCleanup) { content._u4iEmbedCleanup(); content._u4iEmbedCleanup = null; }
 
     content.classList.remove('brand-body');
     content.classList.remove('editorial-body');

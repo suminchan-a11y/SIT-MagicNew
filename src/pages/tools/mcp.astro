@@ -1,0 +1,597 @@
+---
+export const prerender = true;
+---
+
+<!doctype html>
+<html lang="en" data-view-mode="human">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SIT Magic MCP — Tools</title>
+  <link rel="icon" href="/favicon.ico" />
+</head>
+<body>
+
+  <div class="human-content">
+    <header class="top-bar">
+      <a href="/" class="back">← Back</a>
+      <span class="breadcrumb">Tools / MCP Server</span>
+    </header>
+
+    <section class="hero">
+      <p class="hero-eyebrow">03 · SIT MCP</p>
+      <h1>One line of config.<br>Your agent gains<br><span class="red">a library.</span></h1>
+      <p class="hero-sub">A Model Context Protocol server. One line of config and your agent has full context — brand strategy, communication frameworks, synthetic personas — ready to build from immediately.</p>
+    </section>
+
+    <section class="library">
+      <div class="library__inner">
+        <p class="label">What's inside</p>
+        <div class="library__grid">
+          <div class="library__item">
+            <div class="library__num">01</div>
+            <h3>Skills</h3>
+            <p>Instruction sets your agent reads and runs locally. Voice checking, tone calibration, compliance review — no compute on our side.</p>
+            <div class="library__tags">
+              <span class="tag">voice-checker</span>
+              <span class="tag">tone-calibrator</span>
+              <span class="tag">compliance-checker</span>
+            </div>
+          </div>
+          <div class="library__item">
+            <div class="library__num">02</div>
+            <h3>Knowledge</h3>
+            <p>SIT's full strategy and brand documentation. U4I vision, Future of Comms framework, brand voice, and terminology — all readable by your agent.</p>
+            <div class="library__tags">
+              <span class="tag">u4i</span>
+              <span class="tag">foc</span>
+              <span class="tag">brand</span>
+            </div>
+          </div>
+          <div class="library__item">
+            <div class="library__num">03</div>
+            <h3>Personas</h3>
+            <p>Six synthetic personas derived from real usability interviews. PET and CET archetypes with full behavioural blueprints for simulation and copy testing.</p>
+            <div class="library__tags">
+              <span class="tag">3 PET</span>
+              <span class="tag">3 CET</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="connect">
+      <div class="connect__inner">
+        <p class="label">How to connect</p>
+
+        <div class="step">
+          <div class="step__num">01</div>
+          <div class="step__body">
+            <h3>Download the server</h3>
+            <p>Two files. No repo clone needed — the server fetches all content live from this site.</p>
+            <div class="code-block">
+              <pre><code>curl -O https://sit-magic.pages.dev/mcp/mcp-server.ts
+curl -O https://sit-magic.pages.dev/mcp/package.json
+npm install</code></pre>
+            </div>
+            <div class="download-row">
+              <a class="download-btn" href="https://sit-magic.pages.dev/mcp/mcp-server.ts" download="mcp-server.ts">↓ mcp-server.ts</a>
+              <a class="download-btn" href="https://sit-magic.pages.dev/mcp/package.json" download="package.json">↓ package.json</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="step__num">02</div>
+          <div class="step__body">
+            <h3>Add to your MCP config</h3>
+            <p>Point your client at the downloaded file. Works in Claude Code, Claude Desktop, Cursor, Codex, and any MCP-compatible host.</p>
+            <p class="config-label">Claude Code — <code>~/.claude/mcp.json</code></p>
+            <div class="code-block">
+              <pre><code>{`{
+  "mcpServers": {
+    "sit-magic": {
+      "command": "npx",
+      "args": ["tsx", "/path/to/mcp-server.ts"]
+    }
+  }
+}`}</code></pre>
+            </div>
+            <p class="config-label">Cursor — <code>.cursor/mcp.json</code></p>
+            <div class="code-block">
+              <pre><code>{`{
+  "mcpServers": {
+    "sit-magic": {
+      "command": "npx",
+      "args": ["tsx", "/path/to/mcp-server.ts"]
+    }
+  }
+}`}</code></pre>
+            </div>
+            <p class="config-label">Claude Desktop — open the app, go to <strong>Settings → Developer → Edit Config</strong>, then merge in:</p>
+            <div class="code-block">
+              <pre><code>{`{
+  "mcpServers": {
+    "sit-magic": {
+      "command": "npx",
+      "args": ["tsx", "/path/to/mcp-server.ts"]
+    }
+  }
+}`}</code></pre>
+            </div>
+            <p class="config-label">Claude.ai org plugin — <strong>Settings → Your organisation → Integrations</strong>, add remote MCP server:</p>
+            <div class="code-block">
+              <pre><code>https://sit-magic.ethan-choo.workers.dev/api/mcp</code></pre>
+            </div>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="step__num">03</div>
+          <div class="step__body">
+            <h3>You're connected</h3>
+            <p>Restart your client and the <code>sit-magic</code> server appears in your tool list. Your agent can now discover and pull any resource on demand.</p>
+            <div class="code-block verify">
+              <pre><code>list_skills()     // → 4 instruction sets
+list_knowledge()  // → 6 strategy docs
+list_personas()   // → 6 persona blueprints</code></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="tools-ref">
+      <div class="tools-ref__inner">
+        <p class="label">Tool reference</p>
+        <div class="tools-table">
+          <div class="row row--header">
+            <span>Tool</span>
+            <span>Input</span>
+            <span>Returns</span>
+          </div>
+          <div class="row"><span class="tool-name">list_skills</span><span class="tool-input">—</span><span>Skill catalogue with IDs and descriptions</span></div>
+          <div class="row"><span class="tool-name">get_skill</span><span class="tool-input">id</span><span>Full instruction set markdown (e.g. <code>voice-checker</code>)</span></div>
+          <div class="row"><span class="tool-name">list_knowledge</span><span class="tool-input">—</span><span>Knowledge doc index with availability</span></div>
+          <div class="row"><span class="tool-name">get_knowledge</span><span class="tool-input">id</span><span>Full doc content (e.g. <code>foc</code>, <code>brand</code>)</span></div>
+          <div class="row"><span class="tool-name">list_personas</span><span class="tool-input">—</span><span>Persona catalogue with cohort, name, kicker</span></div>
+          <div class="row row--last"><span class="tool-name">get_persona</span><span class="tool-input">id</span><span>Full persona blueprint JSON</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="workflow">
+      <div class="workflow__inner">
+        <p class="label">Agent workflow</p>
+        <div class="workflow__steps">
+          <div class="wf-step"><span class="wf-verb">Learn</span><span class="wf-detail">Read knowledge docs — SIT strategy, brand, positioning</span></div>
+          <div class="wf-arrow">→</div>
+          <div class="wf-step"><span class="wf-verb">Create</span><span class="wf-detail">Generate copy or campaigns with your own LLM</span></div>
+          <div class="wf-arrow">→</div>
+          <div class="wf-step"><span class="wf-verb">Validate</span><span class="wf-detail">Run instruction sets — voice, tone, compliance</span></div>
+          <div class="wf-arrow">→</div>
+          <div class="wf-step"><span class="wf-verb">Simulate</span><span class="wf-detail">Role-play as personas to pressure-test with real archetypes</span></div>
+        </div>
+      </div>
+    </section>
+
+<footer class="page-footer">
+      <div class="footer-big">One config line.<br>Your agent knows <span class="red">all of SIT.</span></div>
+      <div class="footer-meta">SIT Magic · MCP Server · v1 · 2026</div>
+    </footer>
+  </div>
+
+  <!-- Agent mode -->
+  <div class="agent-content">
+    <div style="max-width:48rem;margin:0 auto;padding:5rem 1.5rem;font-family:'IBM Plex Mono',monospace;font-size:0.875rem;color:rgba(229,229,229,0.6);">
+      <p style="margin:0 0 8px"># sit-magic / tools / mcp</p>
+      <p style="margin:0 0 8px">MCP server — static skill library. Full SIT context in one shot.</p>
+      <br/>
+      <p style="margin:0 0 8px">## Tools</p>
+      <p style="margin:0 0 4px">list_skills / get_skill(id)</p>
+      <p style="margin:0 0 4px">list_knowledge / get_knowledge(id)</p>
+      <p style="margin:0 0 4px">list_personas / get_persona(id)</p>
+      <br/>
+      <p style="margin:0">→ <a href="/llms.txt" style="color:#E4002B">/llms.txt</a></p>
+    </div>
+  </div>
+
+</body>
+</html>
+
+<style is:global>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: #fff !important;
+    color: #1a1a1a !important;
+    font-family: 'IBM Plex Sans', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  @font-face {
+    font-family: 'IBM Plex Sans';
+    src: url('/assets/fonts/IBMPlexSans-Regular.woff2') format('woff2');
+    font-weight: 400; font-display: swap;
+  }
+  @font-face {
+    font-family: 'IBM Plex Sans';
+    src: url('/assets/fonts/IBMPlexSans-Medium.woff2') format('woff2');
+    font-weight: 500; font-display: swap;
+  }
+  @font-face {
+    font-family: 'IBM Plex Sans';
+    src: url('/assets/fonts/IBMPlexSans-SemiBold.woff2') format('woff2');
+    font-weight: 600; font-display: swap;
+  }
+  @font-face {
+    font-family: 'IBM Plex Mono';
+    src: url('/assets/fonts/IBMPlexMono-Regular.woff2') format('woff2');
+    font-weight: 400; font-display: swap;
+  }
+  @font-face {
+    font-family: 'IBM Plex Mono';
+    src: url('/assets/fonts/IBMPlexMono-SemiBold.woff2') format('woff2');
+    font-weight: 600; font-display: swap;
+  }
+
+  /* Mode switch */
+  html[data-view-mode="agent"] .human-content { display: none; }
+  html[data-view-mode="agent"] .agent-content { display: block; }
+  html[data-view-mode="human"] .agent-content { display: none; }
+  .agent-content { display: none; }
+
+  .red { color: #E4002B; }
+
+  /* Top bar */
+  .top-bar {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 32px;
+    border-bottom: 1px solid rgba(0,0,0,0.08);
+    background: rgba(255,255,255,0.95);
+    backdrop-filter: blur(12px);
+    z-index: 100;
+  }
+
+  .back {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    color: rgba(26,26,26,0.4);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .back:hover { color: #1a1a1a; }
+
+  .breadcrumb {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(26,26,26,0.25);
+  }
+
+  /* Shared label */
+  .label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(26,26,26,0.3);
+    margin-bottom: 32px;
+  }
+
+  /* Hero */
+  .hero {
+    padding: 120px 64px 96px;
+    border-bottom: 1px solid rgba(0,0,0,0.07);
+    max-width: 1100px;
+  }
+
+  .hero-eyebrow {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    color: #E4002B;
+    margin-bottom: 28px;
+  }
+
+  .hero h1 {
+    font-size: clamp(40px, 6vw, 80px);
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: -0.025em;
+    color: #1a1a1a;
+    margin-bottom: 32px;
+  }
+
+  .hero-sub {
+    font-size: 18px;
+    line-height: 1.65;
+    color: rgba(26,26,26,0.5);
+    max-width: 560px;
+  }
+
+  /* Library */
+  .library { border-bottom: 1px solid rgba(0,0,0,0.07); padding: 72px 64px; }
+  .library__inner { max-width: 1100px; }
+
+  .library__grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: rgba(0,0,0,0.07);
+    border: 1px solid rgba(0,0,0,0.07);
+  }
+
+  .library__item {
+    padding: 40px 36px;
+    background: #fff;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .library__num {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    color: #E4002B;
+  }
+
+  .library__item h3 {
+    font-size: 22px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: #1a1a1a;
+  }
+
+  .library__item p {
+    font-size: 14px;
+    line-height: 1.65;
+    color: rgba(26,26,26,0.5);
+    flex: 1;
+  }
+
+  .library__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 8px;
+  }
+
+  .tag {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.06em;
+    color: rgba(26,26,26,0.45);
+    border: 1px solid rgba(0,0,0,0.12);
+    padding: 3px 8px;
+    border-radius: 2px;
+  }
+
+  /* Connect */
+  .connect { border-bottom: 1px solid rgba(0,0,0,0.07); padding: 72px 64px; }
+  .connect__inner { max-width: 800px; display: flex; flex-direction: column; gap: 56px; }
+
+  .step {
+    display: grid;
+    grid-template-columns: 48px 1fr;
+    gap: 24px;
+    align-items: start;
+  }
+
+  .step__num {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    color: rgba(26,26,26,0.25);
+    padding-top: 4px;
+  }
+
+  .step__body h3 {
+    font-size: 18px;
+    font-weight: 600;
+    color: #1a1a1a;
+    margin-bottom: 10px;
+  }
+
+  .step__body p {
+    font-size: 14px;
+    line-height: 1.65;
+    color: rgba(26,26,26,0.5);
+    margin-bottom: 16px;
+  }
+
+  .config-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    color: rgba(26,26,26,0.35);
+    margin: 20px 0 8px;
+  }
+
+  .config-label code { color: rgba(26,26,26,0.5); }
+
+  .code-block {
+    background: #f5f5f5;
+    border: 1px solid rgba(0,0,0,0.08);
+    padding: 16px 20px;
+    overflow-x: auto;
+    margin-bottom: 4px;
+  }
+
+  .code-block.verify {
+    border-color: rgba(228,0,43,0.15);
+    background: rgba(228,0,43,0.03);
+  }
+
+  .code-block pre { margin: 0; }
+
+  .code-block code {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    line-height: 1.8;
+    color: rgba(26,26,26,0.6);
+    white-space: pre;
+  }
+
+  .download-row {
+    display: flex;
+    gap: 8px;
+    margin-top: 10px;
+  }
+
+  .download-btn {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.04em;
+    color: #E4002B;
+    text-decoration: none;
+    border: 1px solid rgba(228,0,43,0.25);
+    padding: 5px 12px;
+    transition: background 0.15s, border-color 0.15s;
+  }
+
+  .download-btn:hover {
+    background: rgba(228,0,43,0.05);
+    border-color: rgba(228,0,43,0.5);
+  }
+
+  /* Tools ref */
+  .tools-ref { border-bottom: 1px solid rgba(0,0,0,0.07); padding: 72px 64px; }
+  .tools-ref__inner { max-width: 900px; }
+
+  .tools-table { border: 1px solid rgba(0,0,0,0.08); }
+
+  .row {
+    display: grid;
+    grid-template-columns: 160px 72px 1fr;
+    gap: 16px;
+    padding: 12px 20px;
+    border-bottom: 1px solid rgba(0,0,0,0.05);
+    align-items: center;
+    font-size: 13px;
+    color: rgba(26,26,26,0.5);
+  }
+
+  .row--last { border-bottom: none; }
+
+  .row--header {
+    background: #f5f5f5;
+    padding: 10px 20px;
+  }
+
+  .row--header span {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: rgba(26,26,26,0.3);
+  }
+
+  .tool-name {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    color: #E4002B;
+  }
+
+  .tool-input {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    color: rgba(26,26,26,0.3);
+  }
+
+  .row code {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    color: rgba(26,26,26,0.4);
+  }
+
+  /* Workflow */
+  .workflow { border-bottom: 1px solid rgba(0,0,0,0.07); padding: 72px 64px; }
+  .workflow__inner { max-width: 1100px; }
+
+  .workflow__steps {
+    display: flex;
+    align-items: flex-start;
+    gap: 0;
+    flex-wrap: wrap;
+  }
+
+  .wf-step {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    flex: 1;
+    min-width: 160px;
+  }
+
+  .wf-verb {
+    font-size: 18px;
+    font-weight: 600;
+    color: #1a1a1a;
+    letter-spacing: -0.01em;
+  }
+
+  .wf-detail {
+    font-size: 13px;
+    color: rgba(26,26,26,0.4);
+    line-height: 1.5;
+  }
+
+  .wf-arrow {
+    font-size: 18px;
+    color: rgba(26,26,26,0.15);
+    padding: 0 20px;
+    padding-top: 1px;
+    flex-shrink: 0;
+  }
+
+  /* Footer */
+  .page-footer {
+    padding: 80px 64px 120px;
+    max-width: 1100px;
+  }
+
+  .footer-big {
+    font-size: clamp(32px, 4vw, 56px);
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    line-height: 1.1;
+    color: rgba(26,26,26,0.15);
+    margin-bottom: 20px;
+  }
+
+  .footer-meta {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    color: rgba(26,26,26,0.25);
+  }
+
+  /* Mobile */
+  @media (max-width: 768px) {
+    .hero { padding: 80px 24px 64px; }
+    .library { padding: 48px 24px; }
+    .library__grid { grid-template-columns: 1fr; }
+    .connect { padding: 48px 24px; }
+    .tools-ref { padding: 48px 24px; }
+    .row { grid-template-columns: 1fr; gap: 2px; }
+    .row--header { display: none; }
+    .tool-input { display: none; }
+    .workflow { padding: 48px 24px; }
+    .workflow__steps { flex-direction: column; gap: 20px; }
+    .wf-arrow { display: none; }
+    .ladder { padding: 48px 24px; }
+    .page-footer { padding: 60px 24px 80px; }
+    .top-bar { padding: 0 20px; }
+    .step { grid-template-columns: 1fr; gap: 8px; }
+    .step__num { padding-top: 0; }
+  }
+</style>

@@ -233,14 +233,22 @@ export function SandboxApp() {
 
       if (!res.ok) {
         setIsTyping(false);
+        appendMessage(convId, { role: 'assistant', content: 'Something went wrong — please try again.' });
         return;
       }
 
       if (activeConversation.type === 'focus-group') {
         // Non-streaming: parse **[Name]**\n[text] segments
-        const json = await res.json() as { content: string };
+        const json = await res.json() as { content?: string; error?: string };
         setIsTyping(false);
+
+        if (!json.content) {
+          appendMessage(convId, { role: 'assistant', content: 'The focus group did not respond. Please try again.' });
+          return;
+        }
+
         const segments = json.content.split(/(?=\*\*)/);
+        let parsed = 0;
         for (const seg of segments) {
           const match = seg.match(/^\*\*(.+?)\*\*\s*\n([\s\S]+)/);
           if (match) {
@@ -252,7 +260,12 @@ export function SandboxApp() {
               personaId: persona?.id,
               content: text,
             });
+            parsed++;
           }
+        }
+        // Fallback: if no **Name** format found, show raw content
+        if (parsed === 0) {
+          appendMessage(convId, { role: 'assistant', content: json.content });
         }
       } else {
         // SSE streaming
@@ -287,6 +300,7 @@ export function SandboxApp() {
       }
     } catch {
       setIsTyping(false);
+      appendMessage(convId, { role: 'assistant', content: 'Network error — please check your connection and try again.' });
     }
   }, [activeConversation, appendMessage, updateLastMessage]);
 
@@ -318,20 +332,6 @@ export function SandboxApp() {
           <span style={{ color: '#E4002B' }}>Synthetic Personas</span>{' '}Sandbox
         </div>
         <div style={{ flex: 1 }} />
-        <button
-          onClick={() => setShowMCP(true)}
-          style={{
-            fontFamily: "'IBM Plex Mono', monospace",
-            fontSize: 11, letterSpacing: '0.12em', textTransform: 'uppercase',
-            background: 'rgba(0,0,0,0.05)', border: 'none', borderRadius: 6,
-            padding: '5px 10px', cursor: 'pointer', color: 'rgba(0,0,0,0.5)',
-            transition: 'background 0.12s',
-          }}
-          onMouseEnter={e => (e.currentTarget.style.background = 'rgba(0,0,0,0.09)')}
-          onMouseLeave={e => (e.currentTarget.style.background = 'rgba(0,0,0,0.05)')}
-        >
-          MCP
-        </button>
       </div>
 
       {/* Body */}

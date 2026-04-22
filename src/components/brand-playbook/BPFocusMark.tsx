@@ -1,161 +1,125 @@
-import React, { useRef } from "react";
-import { motion, useScroll, useTransform } from "framer-motion";
+import React, { useRef, useState, useEffect } from "react";
 import { useIsMobile } from "../../hooks/useIsMobile";
 
 /**
  * BPFocusMark — "Focus Mark" editorial hero section
  *
- * Source: Figma node 167:961 (Magic file / Brand page)
- * Size: 1512×700px
+ * Scroll-driven entrance/exit animation. Listens to #zoomedContent scroll
+ * (not window) since this component lives inside the zoomed brand overlay.
  *
- * Scroll-driven animation — values tied directly to scroll position so
- * both entrance and exit are always visible regardless of scroll speed.
- *
- * scrollYProgress: 0 = section bottom hits viewport bottom (entering from below)
- *                  1 = section top hits viewport top (fully scrolled past)
- *
- * ENTRANCE:
- *   Band  — progress 0.05 → 0.20 : y 150→0, opacity 0→1
- *   Text  — progress 0.13 → 0.27 : y 24→0,  opacity 0→1  (staggered)
- *
- * EXIT:
- *   Band  — progress 0.72 → 0.86 : y 0→-120, opacity 1→0
- *   Text  — progress 0.79 → 0.92 : y 0→-24,  opacity 1→0  (staggered after band)
- *
- * rotate: -1 keeps right side higher (counterclockwise tilt).
+ * progress 0 = section center hits container bottom (entering)
+ * progress 1 = section end hits container top (fully past)
  */
+
+function clamp(v: number, min = 0, max = 1) {
+  return Math.max(min, Math.min(max, v));
+}
+
+function mapRange(v: number, inMin: number, inMax: number, outMin: number, outMax: number) {
+  return outMin + (outMax - outMin) * clamp((v - inMin) / (inMax - inMin));
+}
 
 export default function BPFocusMark() {
   const isMobile   = useIsMobile();
   const sectionRef = useRef<HTMLElement>(null);
+  const [progress, setProgress] = useState(0);
 
-  // "center end" = progress 0 when the section's centre hits the viewport bottom
-  // (section is already half visible). This ensures the entrance animation plays
-  // while the band is actually in the viewport, not while it's below the fold.
-  const { scrollYProgress } = useScroll({
-    target:  sectionRef,
-    offset:  ["center end", "end start"],
-  });
+  useEffect(() => {
+    const container = document.getElementById("zoomedContent");
+    if (!container) return;
 
-  /* ── Band (rectangle) ── */
-  const bandY = useTransform(
-    scrollYProgress,
-    [0,    0.30, 0.70, 0.90],
-    [120,  0,    0,   -120],
-  );
-  const bandOpacity = useTransform(
-    scrollYProgress,
-    [0,    0.30, 0.70, 0.90],
-    [0,    1,    1,    0],
-  );
+    const update = () => {
+      const section = sectionRef.current;
+      if (!section) return;
+      const cRect = container.getBoundingClientRect();
+      const sRect = section.getBoundingClientRect();
 
-  /* ── Text — entrance and exit both slightly later than the band ── */
-  const textY = useTransform(
-    scrollYProgress,
-    [0.08, 0.35, 0.75, 0.92],
-    [24,   0,    0,   -24],
-  );
-  const textOpacity = useTransform(
-    scrollYProgress,
-    [0.08, 0.35, 0.75, 0.92],
-    [0,    1,    1,    0],
-  );
+      // p=0 when section center is at container bottom (entering from below)
+      const startTop = cRect.bottom - sRect.height / 2;
+      // p=1 when section bottom is at container top (fully scrolled past)
+      const endTop   = cRect.top - sRect.height;
 
-  /* ── Mobile ── */
+      setProgress(clamp((sRect.top - startTop) / (endTop - startTop)));
+    };
+
+    container.addEventListener("scroll", update, { passive: true });
+    update();
+    return () => container.removeEventListener("scroll", update);
+  }, []);
+
+  const bandY       = progress < 0.30 ? mapRange(progress, 0, 0.30, 120, 0)
+                    : progress > 0.70 ? mapRange(progress, 0.70, 0.90, 0, -120) : 0;
+  const bandOpacity = progress < 0.30 ? mapRange(progress, 0, 0.30, 0, 1)
+                    : progress > 0.70 ? mapRange(progress, 0.70, 0.90, 1, 0) : 1;
+
+  const textY       = progress < 0.35 ? mapRange(progress, 0.08, 0.35, 24, 0)
+                    : progress > 0.75 ? mapRange(progress, 0.75, 0.92, 0, -24) : 0;
+  const textOpacity = progress < 0.35 ? mapRange(progress, 0.08, 0.35, 0, 1)
+                    : progress > 0.75 ? mapRange(progress, 0.75, 0.92, 1, 0) : 1;
+
+  const sectionStyle: React.CSSProperties = {
+    width:           "100%",
+    backgroundColor: "#F4F3EF",
+    display:         "flex",
+    alignItems:      "center",
+    justifyContent:  "center",
+    overflow:        "hidden",
+    boxSizing:       "border-box",
+  };
+
   if (isMobile) {
     return (
-      <section
-        ref={sectionRef}
-        style={{
-          width:           "100%",
-          height:          "300px",
-          backgroundColor: "#F4F3EF",
-          display:         "flex",
-          alignItems:      "center",
-          justifyContent:  "center",
-          overflow:        "hidden",
-          boxSizing:       "border-box",
-        }}
-      >
-        <motion.div
-          style={{
-            y:               bandY,
-            opacity:         bandOpacity,
-            rotate:          -1,
-            backgroundColor: "#DA291C",
-            paddingTop:      "4px",
-            paddingBottom:   "4px",
-            paddingLeft:     "20px",
-            paddingRight:    "20px",
-            display:         "inline-block",
-          }}
-        >
-          <motion.span
-            style={{
-              y:             textY,
-              opacity:       textOpacity,
-              fontFamily:    "'IBM Plex Sans', sans-serif",
-              fontWeight:    600,
-              fontSize:      "clamp(56px, 14vw, 90px)",
-              lineHeight:    1,
-              letterSpacing: "-0.03em",
-              color:         "#FFFFFF",
-              display:       "block",
-              whiteSpace:    "nowrap",
-            }}
-          >
+      <section ref={sectionRef} style={{ ...sectionStyle, height: "300px" }}>
+        <div style={{
+          transform:       `translateY(${bandY}px) rotate(-1deg)`,
+          opacity:         bandOpacity,
+          backgroundColor: "#DA291C",
+          padding:         "4px 20px",
+          display:         "inline-block",
+        }}>
+          <span style={{
+            transform:     `translateY(${textY}px)`,
+            opacity:       textOpacity,
+            fontFamily:    "'IBM Plex Sans', sans-serif",
+            fontWeight:    600,
+            fontSize:      "clamp(56px, 14vw, 90px)",
+            lineHeight:    "1",
+            letterSpacing: "-0.03em",
+            color:         "#FFFFFF",
+            display:       "block",
+            whiteSpace:    "nowrap",
+          }}>
             Focus Mark
-          </motion.span>
-        </motion.div>
+          </span>
+        </div>
       </section>
     );
   }
 
-  /* ── Desktop ── */
   return (
-    <section
-      ref={sectionRef}
-      style={{
-        width:           "100%",
-        height:          "700px",
-        backgroundColor: "#F4F3EF",
-        display:         "flex",
-        alignItems:      "center",
-        justifyContent:  "center",
-        overflow:        "hidden",
-        boxSizing:       "border-box",
-      }}
-    >
-      <motion.div
-        style={{
-          y:               bandY,
-          opacity:         bandOpacity,
-          rotate:          -1,
-          backgroundColor: "#DA291C",
-          paddingTop:      "5px",
-          paddingBottom:   "5px",
-          paddingLeft:     "40px",
-          paddingRight:    "40px",
-          display:         "inline-block",
-        }}
-      >
-        <motion.span
-          style={{
-            y:             textY,
-            opacity:       textOpacity,
-            fontFamily:    "'IBM Plex Sans', sans-serif",
-            fontWeight:    600,
-            fontSize:      "200px",
-            lineHeight:    "200px",
-            letterSpacing: "-6px",
-            color:         "#FFFFFF",
-            display:       "block",
-            whiteSpace:    "nowrap",
-          }}
-        >
+    <section ref={sectionRef} style={{ ...sectionStyle, height: "700px" }}>
+      <div style={{
+        transform:       `translateY(${bandY}px) rotate(-1deg)`,
+        opacity:         bandOpacity,
+        backgroundColor: "#DA291C",
+        padding:         "5px 40px",
+        display:         "inline-block",
+      }}>
+        <span style={{
+          transform:     `translateY(${textY}px)`,
+          opacity:       textOpacity,
+          fontFamily:    "'IBM Plex Sans', sans-serif",
+          fontWeight:    600,
+          fontSize:      "200px",
+          lineHeight:    "200px",
+          letterSpacing: "-6px",
+          color:         "#FFFFFF",
+          display:       "block",
+          whiteSpace:    "nowrap",
+        }}>
           Focus Mark
-        </motion.span>
-      </motion.div>
+        </span>
+      </div>
     </section>
   );
 }

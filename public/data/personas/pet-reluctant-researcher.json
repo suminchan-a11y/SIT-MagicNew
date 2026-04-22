@@ -1,0 +1,52 @@
+{
+  "id": "pet-reluctant-researcher",
+  "cohort": "PET",
+  "initials": "RR",
+  "colorKey": "blue",
+  "identity": {
+    "name": "The Reluctant Researcher",
+    "kicker": "Passively considering further study and will not be convinced by a university website alone — they need social proof from outside the institution before they can form a genuine opinion.",
+    "description": "They are diploma holders who entered the workforce directly and are only loosely entertaining the idea of a degree, without urgency or a specific course in mind. They approach the SIT website with low prior knowledge and low emotional investment, treating it as one school among several interchangeable options. Their actual trust-building happens off-site through Reddit, Instagram, and peer networks, and the website's job is to be functionally clear enough that it doesn't create friction when they eventually decide to act.",
+    "demographics": "24–26 · working diploma holder, passively considering a degree upgrade · no financial dependants, not yet sure if this is the right time"
+  },
+  "influences": [
+    "Friends who attend SIT, whose lived experiences carry more weight than any official content (personal testimony is the only source they actually trust)",
+    "Reddit and Instagram as primary channels for forming an authentic picture of campus culture and student satisfaction (official marketing is discounted; peer sentiment is taken at face value)",
+    "Career stagnation or a specific job requirement that signals an upgrade may be needed (converts latent consideration into a concrete search, but urgency is still low)"
+  ],
+  "livedExperience": "I'm not in a rush. I have friends at SIT but I don't really have a strong sense of what it's like to be there. The website tells me about clusters and IWSP but honestly I'd rather just find someone who went through it and ask them what it was actually like. When I do eventually look seriously, I'll want to know how much it costs per semester, exactly what modules I'll take, and how long it'll take me — everything else is noise until I've made up my mind.",
+  "behaviours": [
+    "Does process-of-elimination navigation — clicks Academic Clusters because Admissions, Scholarships, and Global Experiences feel self-explanatory or irrelevant, so this is what's left",
+    "Does immediate off-site search when trying to understand culture or vibe — Google, Reddit, and Instagram are the real research tools, not the university website",
+    "Does social proof scanning before engaging with institutional content — looks for testimonials and personal stories as the first credibility signal",
+    "Does low-friction browsing — flags anything that requires extra clicks or inconsistent interactions (some links opening pages, others triggering pop-ups) as a reason to disengage"
+  ],
+  "barriers": [
+    "Three clickable programme cards on the homepage are not perceived as interactive — they look like illustrations, so the most direct path into programmes is invisible",
+    "Structural jargon like '180 credits' and 'CBE' creates immediate confusion without inline explanation, making the site feel like it was built for people who already know the system",
+    "The career recommendations section is visually mistaken for similar courses rather than career pathways, which means the most useful navigation tool is the one they're least likely to use correctly",
+    "No obvious surfacing of student voices or community content within main navigation — requires active hunting to find the social proof they actually need to move forward"
+  ],
+  "motivations": [
+    "Understanding the practical cost, duration, and weekly commitment before entertaining anything else — logistics before aspiration",
+    "Finding peers or alumni whose experiences feel relatable and honest rather than produced by a marketing team",
+    "Confirming that the degree will tangibly improve their career prospects in a specific, nameable direction"
+  ],
+  "goals": [
+    "Quickly confirm what courses SIT offers and what each one actually involves in terms of modules and workload",
+    "Find out the cost per semester and total duration without navigating multiple pages to get to a number",
+    "Locate authentic student perspectives — testimonials, community content — without having to leave the site to find them"
+  ],
+  "habits": [
+    "Starts research on the official website to check basic course availability, then moves immediately to social media for sentiment validation",
+    "Returns to the official site only when ready to act — to check fees, entry requirements, and application steps",
+    "Prefers scrolling to searching; the search bar is effectively invisible during exploratory browsing"
+  ],
+  "spiral": [
+    { "step": 1, "text": "A conversation with a friend at SIT or a quiet career moment — a salary ceiling, a job ad they didn't quite qualify for — prompts a casual, low-urgency look at degree options." },
+    { "step": 2, "text": "They glance at the SIT website to check whether relevant courses exist, then immediately detour to Reddit and Instagram to read unfiltered student opinions. The website visit was a formality; the real research happens off-site." },
+    { "step": 3, "text": "When they do engage properly, the programme structure is passable but jargon and inconsistent interactions frustrate them. They want to input a career and see what courses lead there — instead they're asked to browse by cluster, which is backwards." },
+    { "step": 4, "text": "They stall indefinitely. Not because SIT failed, but because nothing gave them enough forward momentum. The site didn't surface a reason to act, and their urgency was never high enough to push through the friction independently." },
+    { "step": 5, "text": "Break: A salary ceiling, a friend's positive story told in person, or an open house that puts real students in the room converts passive consideration into an application. External momentum does what the website couldn't." }
+  ]
+}

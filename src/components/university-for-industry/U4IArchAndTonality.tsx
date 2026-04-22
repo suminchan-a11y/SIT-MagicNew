@@ -47,7 +47,7 @@
 //   BP group:   x:880, top:calc(50% − 211px)  576px wide  (text 112 + 24 gap + image 286 = 422px)
 //   Prop group: x:880, top:calc(50% − 183px)  576px wide  (text 56 + 24 gap + video 286 = 366px)
 
-import { useState, useEffect, useRef, useCallback } from "react";
+import { useState, useRef, useCallback } from "react";
 import { useScrollWhenVisible } from "../../hooks/useScrollWhenVisible";
 import { useIsMobile } from "../../hooks/useIsMobile";
 
@@ -347,7 +347,7 @@ export default function U4IArchAndTonality() {
 
         {/* ── Tonality: text + image as one group ──────────────────────────── */}
         <div style={{
-          position: "absolute", left: 880, top: "calc(50% - 230px)", width: 522,
+          position: "absolute", right: 64, top: "calc(50% - 230px)", width: 522,
           opacity: tonOpacity, transform: `translateY(${tonY.toFixed(2)}px)`,
           willChange: "opacity, transform", zIndex: 2,
         }}>
@@ -358,12 +358,12 @@ export default function U4IArchAndTonality() {
             The voice in which we communicate our messaging.
           </p>
           <img src="/images/university-for-industry/ba-portrait.jpg" alt=""
-            style={{ width: 522, height: 278, objectFit: "cover", display: "block" }} />
+            style={{ width: "100%", height: 278, objectFit: "cover", display: "block" }} />
         </div>
 
         {/* ── SA: Image ────────────────────────────────────────────────────── */}
         <div style={{
-          position: "absolute", left: 880, top: "calc(50% - 34px)", width: 553, height: 281,
+          position: "absolute", right: 64, top: "calc(50% - 34px)", width: 553, height: 281,
           opacity: saImgOpacity, transform: `translateY(${saImgY.toFixed(2)}px)`,
           willChange: "opacity, transform", zIndex: 3,
         }}>
@@ -373,7 +373,7 @@ export default function U4IArchAndTonality() {
 
         {/* ── SA: Headline + body ──────────────────────────────────────────── */}
         <div style={{
-          position: "absolute", left: 880, top: "calc(50% - 248px)", width: 553,
+          position: "absolute", right: 64, top: "calc(50% - 248px)", width: 553,
           opacity: saRightOpacity, transform: `translateY(${saRightY.toFixed(2)}px)`,
           willChange: "opacity, transform", zIndex: 4,
         }}>
@@ -387,7 +387,7 @@ export default function U4IArchAndTonality() {
 
         {/* ── Tagline: 3 lines float up and exit as one group ─────────────── */}
         <div style={{
-          position: "absolute", left: 880, top: "calc(50% - 126px)", zIndex: 2, pointerEvents: "none",
+          position: "absolute", right: 64, top: "calc(50% - 126px)", zIndex: 2, pointerEvents: "none",
           opacity: tagOpacity, transform: `translateY(${tagY.toFixed(2)}px)`,
           willChange: "opacity, transform",
         }}>
@@ -408,7 +408,7 @@ export default function U4IArchAndTonality() {
 
         {/* ── Brand Positioning: text + image as one group (no overlap) ────── */}
         <div style={{
-          position: "absolute", left: 880, top: "calc(50% - 211px)", width: 576,
+          position: "absolute", right: 64, top: "calc(50% - 211px)", width: 576,
           opacity: bpOpacity, transform: `translateY(${bpY.toFixed(2)}px)`,
           willChange: "opacity, transform", zIndex: 2,
         }}>
@@ -422,13 +422,13 @@ export default function U4IArchAndTonality() {
           <img
             src="/images/university-for-industry/bp-main.jpg"
             alt=""
-            style={{ width: 565, height: 286, objectFit: "cover", display: "block" }}
+            style={{ width: "100%", height: 286, objectFit: "cover", display: "block" }}
           />
         </div>
 
         {/* ── Proposition: text + video as one group (no overlap) ───────────── */}
         <div style={{
-          position: "absolute", left: 880, top: "calc(50% - 183px)", width: 576,
+          position: "absolute", right: 64, top: "calc(50% - 183px)", width: 576,
           opacity: propOpacity, transform: `translateY(${propY.toFixed(2)}px)`,
           willChange: "opacity, transform", zIndex: 2,
         }}>
@@ -442,13 +442,13 @@ export default function U4IArchAndTonality() {
           <video
             src="/images/university-for-industry/sit-punggol-cinematic.mp4"
             autoPlay muted loop playsInline
-            style={{ width: 565, height: 286, objectFit: "cover", display: "block" }}
+            style={{ width: "100%", height: 286, objectFit: "cover", display: "block" }}
           />
         </div>
 
         {/* ── Purpose: text-only paragraph, 4 lines ────────────────────────── */}
         <div style={{
-          position: "absolute", left: 880, top: "calc(50% - 62px)", width: 576,
+          position: "absolute", right: 64, top: "calc(50% - 62px)", width: 576,
           opacity: purposeOpacity, transform: `translateY(${purposeY.toFixed(2)}px)`,
           willChange: "opacity, transform", zIndex: 2,
         }}>
@@ -468,7 +468,7 @@ export default function U4IArchAndTonality() {
         {/* Headline: 2 lines × 56px = 112px. Gap 16px. Body ~24px. Total 152px.  */}
         {/* Centred: 152/2 = 76px → top: calc(50% - 76px)                         */}
         <div style={{
-          position: "absolute", left: 880, top: "calc(50% - 76px)", width: 576,
+          position: "absolute", right: 64, top: "calc(50% - 76px)", width: 576,
           opacity: visionOpacity, transform: `translateY(${visionY.toFixed(2)}px)`,
           willChange: "opacity, transform", zIndex: 2,
         }}>
