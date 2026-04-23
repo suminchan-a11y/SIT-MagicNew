@@ -96,7 +96,8 @@ export default function U4IArchAndTonality() {
     const rect = wrapperRef.current.getBoundingClientRect();
     setScrolled(Math.max(0, -rect.top * 100 / window.innerHeight));
   }, []);
-  useScrollWhenVisible(isMobile ? { current: null } : wrapperRef, onScroll);
+  const zoomed = typeof document !== 'undefined' ? document.getElementById('zoomedContent') : null;
+  useScrollWhenVisible(isMobile ? { current: null } : wrapperRef, onScroll, zoomed ?? undefined);
 
   // ── Phase drivers (all thresholds in CSS vh units) ──────────────────────────
 
