@@ -70,8 +70,8 @@ export function NewChatModal({ personas, onStart, onClose }: Props) {
                   style={{
                     display: 'flex', alignItems: 'center', gap: 12,
                     padding: '12px 20px', cursor: 'pointer',
-                    background: isSelected ? 'rgba(228,0,43,0.04)' : 'transparent',
-                    borderLeft: isSelected ? '2px solid #E4002B' : '2px solid transparent',
+                    background: isSelected ? 'rgba(218,41,28,0.04)' : 'transparent',
+                    borderLeft: isSelected ? '2px solid var(--border-emphasis)' : '2px solid transparent',
                   }}
                 >
                   <PersonaAvatar persona={p} />
@@ -107,7 +107,7 @@ export function NewChatModal({ personas, onStart, onClose }: Props) {
           </button>
           <button
             onClick={() => selectedPersona && onStart(selectedPersona.id)}
-            style={{ padding: '8px 16px', borderRadius: 8, border: 'none', background: '#E4002B', color: '#fff', fontSize: 14, fontWeight: 500, cursor: 'pointer', fontFamily: 'inherit' }}
+            style={{ padding: '8px 16px', borderRadius: 8, border: 'none', background: 'var(--bg-brand)', color: '#fff', fontSize: 14, fontWeight: 500, cursor: 'pointer', fontFamily: 'inherit' }}
           >
             Start chat →
           </button>

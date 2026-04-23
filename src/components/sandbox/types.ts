@@ -54,7 +54,7 @@ export interface Conversation {
 
 // Color token lookup
 export const COLOR_MAP: Record<ColorKey, { bg: string; text: string }> = {
-  red:   { bg: 'rgba(228,0,43,0.1)',    text: '#E4002B' },
+  red:   { bg: 'rgba(218,41,28,0.1)',    text: 'var(--text-brand)' },
   blue:  { bg: 'rgba(96,165,250,0.12)', text: '#3b82f6' },
   green: { bg: 'rgba(52,211,153,0.12)', text: '#10b981' },
   slate: { bg: 'rgba(0,0,0,0.06)',      text: 'rgba(0,0,0,0.5)' },

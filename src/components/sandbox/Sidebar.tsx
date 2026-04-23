@@ -63,8 +63,8 @@ export function Sidebar({ conversations, activeId, personas, onSelect, onNewChat
           onClick={onNewChat}
           style={{
             width: '100%', padding: '8px 12px', marginBottom: 6,
-            borderRadius: 8, border: '1.5px solid rgba(228,0,43,0.25)',
-            background: 'rgba(228,0,43,0.04)', color: '#E4002B',
+            borderRadius: 8, border: '1.5px solid rgba(218,41,28,0.25)',
+            background: 'rgba(218,41,28,0.04)', color: 'var(--text-brand)',
             fontSize: 13, fontWeight: 500, cursor: 'pointer', textAlign: 'left' as const,
             display: 'flex', alignItems: 'center', gap: 8, fontFamily: 'inherit',
           }}
@@ -101,8 +101,8 @@ export function Sidebar({ conversations, activeId, personas, onSelect, onNewChat
               onClick={() => onSelect(conv.id)}
               style={{
                 padding: '10px 14px', cursor: 'pointer',
-                borderLeft: isActive ? '2px solid #E4002B' : '2px solid transparent',
-                background: isActive ? 'rgba(228,0,43,0.04)' : 'transparent',
+                borderLeft: isActive ? '2px solid var(--border-emphasis)' : '2px solid transparent',
+                background: isActive ? 'rgba(218,41,28,0.04)' : 'transparent',
               }}
             >
               <div style={{

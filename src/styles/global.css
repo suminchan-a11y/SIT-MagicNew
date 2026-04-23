@@ -2,7 +2,7 @@
 
 @theme {
   /* SIT brand colors */
-  --color-sit-red: #E4002B;
+  --color-sit-red: var(--color-sit-red-500); /* #DA291C — aligns with tokens.css */
   --color-slate-dark: #0c0c0e;
   --color-surface: rgba(255, 255, 255, 0.03);
   --color-surface-border: rgba(255, 255, 255, 0.08);
