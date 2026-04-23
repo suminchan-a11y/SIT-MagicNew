@@ -4,6 +4,41 @@
 
 ---
 
+## Logo
+
+The official SIT logo is available via the MCP server. Call `get_asset('sit-logo')` to receive a base64 data URL you can use directly in `<img src="...">` or CSS. Do not draw or approximate the logo — always fetch the real asset.
+
+---
+
+## Focus Mark
+
+The Focus Mark is SIT's red highlight band used to emphasise 1–4 words in a heading.
+
+**Implementation rules (non-negotiable):**
+- **Angle:** Always `rotate(-1deg)` — this exact tilt is mandatory. A flat (0°) rectangle is incorrect.
+- **Colour:** Background `#DA291C` (SIT Red), text `#FFFFFF`
+- **Scope:** Headings and subheadings only — never body copy, never the tagline
+- **Word count:** Maximum 4 words per mark
+
+**HTML/CSS pattern:**
+```html
+<h1>Numbers that <span class="focus-mark">mean business.</span></h1>
+```
+```css
+.focus-mark {
+  display: inline;
+  background: #DA291C;
+  color: #FFFFFF;
+  transform: rotate(-1deg);
+  display: inline-block;
+  padding: 0.1em 0.3em;
+}
+```
+
+> The 1° tilt is a signature detail — always apply it. Without it the mark looks generic and violates the brand spec.
+
+---
+
 ## Breakpoints
 
 Device tokens for responsive layouts. Use default values to adapt components across screen sizes.

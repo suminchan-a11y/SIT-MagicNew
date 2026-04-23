@@ -29,13 +29,55 @@ import {
   CallToolRequestSchema,
   ListToolsRequestSchema,
 } from '@modelcontextprotocol/sdk/types.js';
+import { readFile } from 'node:fs/promises';
+import { join, dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
-const BASE_URL = 'https://sit-magic.pages.dev';
+const ROOT = dirname(fileURLToPath(import.meta.url));
 
 async function fetchDoc(path: string): Promise<string> {
-  const res = await fetch(`${BASE_URL}${path}`);
-  if (!res.ok) throw new Error(`HTTP ${res.status} fetching ${path}`);
-  return res.text();
+  // path looks like /docs/brand.md or /data/personas/foo.json
+  // public/ mirrors what gets deployed, so try public/ first, then fall back to root
+  const candidates = [
+    join(ROOT, 'public', path),
+    join(ROOT, path.replace(/^\//, '')),
+  ];
+  for (const candidate of candidates) {
+    try {
+      return await readFile(candidate, 'utf8');
+    } catch {
+      // try next
+    }
+  }
+  throw new Error(`File not found for path: ${path}`);
+}
+
+// ── Assets ─────────────────────────────────────────────────────────────────────
+
+const ASSETS_CATALOGUE = [
+  {
+    id: 'sit-logo',
+    name: 'SIT Primary Logo',
+    description: 'Full-colour SIT logomark + wordmark. PNG with transparency. Use for all branded applications.',
+    path: '/images/brand-playbook/sit-logo.png',
+    mimeType: 'image/png',
+  },
+];
+
+async function fetchAsset(path: string, mimeType: string): Promise<string> {
+  const candidates = [
+    join(ROOT, 'public', path),
+    join(ROOT, path.replace(/^\//, '')),
+  ];
+  for (const candidate of candidates) {
+    try {
+      const buf = await readFile(candidate);
+      return `data:${mimeType};base64,${buf.toString('base64')}`;
+    } catch {
+      // try next
+    }
+  }
+  throw new Error(`Asset not found for path: ${path}`);
 }
 
 // ── Skills ─────────────────────────────────────────────────────────────────────
@@ -131,6 +173,25 @@ const server = new Server(
 server.setRequestHandler(ListToolsRequestSchema, async () => ({
   tools: [
     {
+      name: 'list_assets',
+      description: 'List available SIT brand asset files (logos, marks). Returns ID, name, and description for each asset.',
+      inputSchema: { type: 'object' as const, properties: {}, required: [] },
+    },
+    {
+      name: 'get_asset',
+      description: 'Get a SIT brand asset as a base64 data URL (suitable for embedding in HTML <img src="...">, CSS, or passing to image tools). Call list_assets first to see available IDs.',
+      inputSchema: {
+        type: 'object' as const,
+        properties: {
+          id: {
+            type: 'string',
+            description: 'Asset ID from list_assets (e.g. "sit-logo")',
+          },
+        },
+        required: ['id'],
+      },
+    },
+    {
       name: 'list_skills',
       description:
         'List available SIT skill instruction sets. Skills are markdown files that tell an agent how to perform a task — e.g. voice checking, tone calibration, compliance checking.',
@@ -201,6 +262,24 @@ server.setRequestHandler(CallToolRequestSchema, async (request) => {
 
   try {
     switch (name) {
+      case 'list_assets':
+        return {
+          content: [{ type: 'text', text: JSON.stringify(ASSETS_CATALOGUE.map(({ id, name, description, mimeType }) => ({ id, name, description, mimeType })), null, 2) }],
+        };
+
+      case 'get_asset': {
+        const id = arg?.id ?? '';
+        const entry = ASSETS_CATALOGUE.find(a => a.id === id);
+        if (!entry) {
+          return {
+            content: [{ type: 'text', text: `Asset not found: ${id}. Use list_assets to see available options.` }],
+            isError: true,
+          };
+        }
+        const dataUrl = await fetchAsset(entry.path, entry.mimeType);
+        return { content: [{ type: 'text', text: dataUrl }] };
+      }
+
       case 'list_skills':
         return { content: [{ type: 'text', text: JSON.stringify(SKILLS_CATALOGUE, null, 2) }] };
 

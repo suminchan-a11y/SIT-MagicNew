@@ -8,6 +8,18 @@ status: approved
 
 # Our Brand
 
+## Assets
+
+Official brand files are served via the MCP server. Call `get_asset(id)` to receive a base64 data URL for direct use.
+
+| ID | File | Notes |
+|---|---|---|
+| `sit-logo` | SIT Primary Logo (PNG, transparent background) | Use for all branded applications |
+
+Do not approximate or recreate the logo. Always call `get_asset('sit-logo')` and embed the result.
+
+---
+
 ## Overview
 
 This document is SIT's brand specification — the exact rules for verbal identity, visual identity, and communication application. It covers the tagline system, communication pillars, audience-specific messaging, keywords, tone of voice, logo usage, colour palette, typography, photography direction, and social media guidelines.
