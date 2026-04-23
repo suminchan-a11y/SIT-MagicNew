@@ -29,7 +29,7 @@ const isJson = ext === 'json';
 const title = slug ? slug.replace(/\//g, ' / ') : 'llms.txt';
 ---
 
-<BaseLayout title={`${title} — SIT Magic Docs`}>
+<BaseLayout title={`${title}`}>
   <div class="docs-viewer">
     <div class="docs-path">/{slug ?? 'docs/llms.txt'}</div>
     <pre class="docs-content"><code>{content}</code></pre>
